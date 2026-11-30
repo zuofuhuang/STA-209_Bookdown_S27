@@ -1,0 +1,25 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+  
+# Course schedule {-}
+
+This PDF is an approximate day-to-day overview of the course schedule, and is subject to change.
+
+<iframe src="pics/schedule.pdf"
+        width="100%"
+        height="600px">
+</iframe>
+
+
