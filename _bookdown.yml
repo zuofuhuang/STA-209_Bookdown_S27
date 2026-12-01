@@ -2,6 +2,6 @@ book_filename: "STA-209_Bookdown_S27"
 delete_merged_file: true
 language:
   ui:
-    chapter_name: "Chapter "
-rmd_files: ['index.Rmd', 'schedule.Rmd']
+    chapter_name: "Lecture "
+rmd_files: ['index.Rmd', 'schedule.Rmd', '1_first_day.Rmd', '2_intro_to_R.Rmd']
 output_dir: "docs"

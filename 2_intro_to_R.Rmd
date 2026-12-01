@@ -1,0 +1,181 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+
+# (PART) What does data look like? {-}
+
+# Intro to R
+
+Follow Zuofu on the screen:
+
+  + Create a folder
+  
+  + Create the first R Markdown document
+  
+  + Work on the R Markdown document
+
+
+****
+
+## In-class activity {-}
+
+
+
+#### 1. Create a new Rmd and knit! {-}
+
+1. Open a new .Rmd file (File -> New file -> R Markdown).
+
+2. Change the title to something that describes the document.
+
+3. Knit it to HTML! (You can also knit to PDF, but PDF does not do a good job at starting new lines of code.)
+
+
+#### 2. Edit text {-}
+
+We can use .Rmd files to write, just as we would in a word document. (And you would think: Then why are we doing this.)
+
++ You can use a pair of one *asterisk* to make your text appear in italics, and a pair of two **asterisks** to make your text bold.
+
++ Headers can be created using `#`. The more `#` you have, the smaller the title will be. Remember to leave a space between the `#` and the text of the header.
+
++ Lists can be created too! Start new lines with sequential numbres for ordered lists, and use `*`, `-` or `+` for unordered lists. If you indent, you can make nested lists too.
+
++ Use a line of at least 3 stars to create horizontal dividers.
+
++ If you have taken a math class and are familiar with LaTeX, use a pair of `$`s to surround the mathematical symbols.
+
+**Exercise:**
+
+1. Type: This is my *first* STAT 209 document and it’s **exciting**! Put it between two horizontal dividers.
+
+2. Create a header. Below the header, order `fruits`, `ice cream`, `vegetables` from your favorite to least favorite. And within the `vegetables`, create an unordered list of two vegetables that you dislike.
+
+3. Knit!
+
+
+
+#### 3. Create a chunk {-}
+
+**Exercise:**
+
+Within your Rmd, start a new R chunk.
+
+1. Calculate the sum of 194 and 15.
+
+2. Give things a name.
+
+
+```{r eval = FALSE}
+# Store your age as "my_age"
+# Storing things is a good way to save & use later!
+my_age <- ___
+
+# Confirm that your age is stored correctly
+my_age
+
+# Calculate how old you will be in 10 years
+my_age + ___
+```
+
+3. Use the `rep` function to repeat number `10` five times.
+
+4. Knit!
+
+
+#### 4. Vectors {-}
+
+Vectors in R are the most basic type of object. The result you just got from the `rep` function is in fact a vector.
+
+```{r eval = FALSE}
+# This is a numeric vector of length 1
+x <- 4
+x
+```
+
+We can create vectors of greater than length one using c(), which is short for “combine”
+
+```{r eval = FALSE}
+y <- c(2, 4, 6, 8, 10)
+y
+## [1]  2  4  6  8 10
+```
+
+Sequences of vectors can also be created with :
+
+```{r eval = FALSE}
+z <- 1:5
+z
+## [1] 1 2 3 4 5
+```
+
+
+Every element of a vector has a position that we can access directly using square brackets `[]` in a process called subsetting. Here, we grab the 3rd element of the vector `w`.
+
+```{r eval = FALSE}
+## The third element of w is '9' not '3'
+w <- c(3, 6, 9, 12)
+w[3]
+## [1] 9
+```
+
+
+**Exercise:**
+
+1. Grab the 2nd and 4th element of `w`.
+
+```{r eval = FALSE}
+w[c(2,4)]
+```
+
+2. Grab the 2nd through 4th element of `w`.
+
+```{r eval = FALSE}
+w[2:4]
+```
+
+
+
+#### 5. Types of vectors {-}
+
+Just as we saw in class that variables can be quantitative or categorical, so it is with vectors in R. There are primarily 3 types of vectors we need to be aware of:
+
++ numeric - for example: x <- c(1, 2, 3)
++ character - for example: y <- c("a", "b", "c")
++ logical - for example: z <- c(TRUE, FALSE, TRUE)
+
+Don’t worry about memorizing everything – we will continue to review them together as they appear in the course. For now, we will be satisfied with simply having made our introductions.
+
+As we mentioned in class, the type of a variable will often dictate what we are able to do with it. For example, it should make sense to take the mean of a numeric variable, but less so with a character vector. We do this using the R function mean():
+
+
+**Exercise:**
+
+1. Take the sum of `x` vector using `sum` function. Does it behave as you expected? How about `y`? `z`?
+
+```{r}
+
+```
+
+2. Try out the following and describe what you see.
+
+```{r eval = FALSE}
+x < 2.5
+
+y == "a"
+```
+
+
+#### 6. Knit the Rmd and submit to Canvas! {-}
+
+

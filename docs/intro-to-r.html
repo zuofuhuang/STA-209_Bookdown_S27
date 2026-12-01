@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Lecture 2 Intro to R | STA-209 Applied Statistics</title>
+  <meta name="description" content="Lecture 2 Intro to R | STA-209 Applied Statistics" />
+  <meta name="generator" content="bookdown 0.48.1 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Lecture 2 Intro to R | STA-209 Applied Statistics" />
+  <meta property="og:type" content="book" />
+  
+  
+  <meta name="github-repo" content="zuofuhuang/STA-209_Bookdown_S27" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Lecture 2 Intro to R | STA-209 Applied Statistics" />
+  
+  
+  
+
+<meta name="author" content="Spring 2027, Grinnell College" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="first-day.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Hello!</a></li>
+<li class="chapter" data-level="" data-path="course-schedule.html"><a href="course-schedule.html"><i class="fa fa-check"></i>Course schedule</a></li>
+<li class="chapter" data-level="1" data-path="first-day.html"><a href="first-day.html"><i class="fa fa-check"></i><b>1</b> First day</a></li>
+<li class="part"><span><b>I What does data look like?</b></span></li>
+<li class="chapter" data-level="2" data-path="intro-to-r.html"><a href="intro-to-r.html"><i class="fa fa-check"></i><b>2</b> Intro to R</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">STA-209 Applied Statistics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="intro-to-r" class="section level1 hasAnchor" number="2">
+<h1><span class="header-section-number">Lecture 2</span> Intro to R<a href="intro-to-r.html#intro-to-r" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Follow Zuofu on the screen:</p>
+<ul>
+<li><p>Create a folder</p></li>
+<li><p>Create the first R Markdown document</p></li>
+<li><p>Work on the R Markdown document</p></li>
+</ul>
+<hr />
+<div id="in-class-activity" class="section level2 unnumbered hasAnchor">
+<h2>In-class activity<a href="intro-to-r.html#in-class-activity" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="create-a-new-rmd-and-knit" class="section level4 unnumbered hasAnchor">
+<h4>1. Create a new Rmd and knit!<a href="intro-to-r.html#create-a-new-rmd-and-knit" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<ol style="list-style-type: decimal">
+<li><p>Open a new .Rmd file (File -&gt; New file -&gt; R Markdown).</p></li>
+<li><p>Change the title to something that describes the document.</p></li>
+<li><p>Knit it to HTML! (You can also knit to PDF, but PDF does not do a good job at starting new lines of code.)</p></li>
+</ol>
+</div>
+<div id="edit-text" class="section level4 unnumbered hasAnchor">
+<h4>2. Edit text<a href="intro-to-r.html#edit-text" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>We can use .Rmd files to write, just as we would in a word document. (And you would think: Then why are we doing this.)</p>
+<ul>
+<li><p>You can use a pair of one <em>asterisk</em> to make your text appear in italics, and a pair of two <strong>asterisks</strong> to make your text bold.</p></li>
+<li><p>Headers can be created using <code>#</code>. The more <code>#</code> you have, the smaller the title will be. Remember to leave a space between the <code>#</code> and the text of the header.</p></li>
+<li><p>Lists can be created too! Start new lines with sequential numbres for ordered lists, and use <code>*</code>, <code>-</code> or <code>+</code> for unordered lists. If you indent, you can make nested lists too.</p></li>
+<li><p>Use a line of at least 3 stars to create horizontal dividers.</p></li>
+<li><p>If you have taken a math class and are familiar with LaTeX, use a pair of <code>$</code>s to surround the mathematical symbols.</p></li>
+</ul>
+<p><strong>Exercise:</strong></p>
+<ol style="list-style-type: decimal">
+<li><p>Type: This is my <em>first</em> STAT 209 document and it’s <strong>exciting</strong>! Put it between two horizontal dividers.</p></li>
+<li><p>Create a header. Below the header, order <code>fruits</code>, <code>ice cream</code>, <code>vegetables</code> from your favorite to least favorite. And within the <code>vegetables</code>, create an unordered list of two vegetables that you dislike.</p></li>
+<li><p>Knit!</p></li>
+</ol>
+</div>
+<div id="create-a-chunk" class="section level4 unnumbered hasAnchor">
+<h4>3. Create a chunk<a href="intro-to-r.html#create-a-chunk" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p><strong>Exercise:</strong></p>
+<p>Within your Rmd, start a new R chunk.</p>
+<ol style="list-style-type: decimal">
+<li><p>Calculate the sum of 194 and 15.</p></li>
+<li><p>Give things a name.</p></li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="intro-to-r.html#cb1-1" tabindex="-1"></a><span class="co"># Store your age as &quot;my_age&quot;</span></span>
+<span id="cb1-2"><a href="intro-to-r.html#cb1-2" tabindex="-1"></a><span class="co"># Storing things is a good way to save &amp; use later!</span></span>
+<span id="cb1-3"><a href="intro-to-r.html#cb1-3" tabindex="-1"></a>my_age <span class="ot">&lt;-</span> ___</span>
+<span id="cb1-4"><a href="intro-to-r.html#cb1-4" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="intro-to-r.html#cb1-5" tabindex="-1"></a><span class="co"># Confirm that your age is stored correctly</span></span>
+<span id="cb1-6"><a href="intro-to-r.html#cb1-6" tabindex="-1"></a>my_age</span>
+<span id="cb1-7"><a href="intro-to-r.html#cb1-7" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="intro-to-r.html#cb1-8" tabindex="-1"></a><span class="co"># Calculate how old you will be in 10 years</span></span>
+<span id="cb1-9"><a href="intro-to-r.html#cb1-9" tabindex="-1"></a>my_age <span class="sc">+</span> ___</span></code></pre></div>
+<ol start="3" style="list-style-type: decimal">
+<li><p>Use the <code>rep</code> function to repeat number <code>10</code> five times.</p></li>
+<li><p>Knit!</p></li>
+</ol>
+</div>
+<div id="vectors" class="section level4 unnumbered hasAnchor">
+<h4>4. Vectors<a href="intro-to-r.html#vectors" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Vectors in R are the most basic type of object. The result you just got from the <code>rep</code> function is in fact a vector.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="intro-to-r.html#cb2-1" tabindex="-1"></a><span class="co"># This is a numeric vector of length 1</span></span>
+<span id="cb2-2"><a href="intro-to-r.html#cb2-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb2-3"><a href="intro-to-r.html#cb2-3" tabindex="-1"></a>x</span></code></pre></div>
+<p>We can create vectors of greater than length one using c(), which is short for “combine”</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="intro-to-r.html#cb3-1" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">10</span>)</span>
+<span id="cb3-2"><a href="intro-to-r.html#cb3-2" tabindex="-1"></a>y</span>
+<span id="cb3-3"><a href="intro-to-r.html#cb3-3" tabindex="-1"></a><span class="do">## [1]  2  4  6  8 10</span></span></code></pre></div>
+<p>Sequences of vectors can also be created with :</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="intro-to-r.html#cb4-1" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span></span>
+<span id="cb4-2"><a href="intro-to-r.html#cb4-2" tabindex="-1"></a>z</span>
+<span id="cb4-3"><a href="intro-to-r.html#cb4-3" tabindex="-1"></a><span class="do">## [1] 1 2 3 4 5</span></span></code></pre></div>
+<p>Every element of a vector has a position that we can access directly using square brackets <code>[]</code> in a process called subsetting. Here, we grab the 3rd element of the vector <code>w</code>.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="intro-to-r.html#cb5-1" tabindex="-1"></a><span class="do">## The third element of w is &#39;9&#39; not &#39;3&#39;</span></span>
+<span id="cb5-2"><a href="intro-to-r.html#cb5-2" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">9</span>, <span class="dv">12</span>)</span>
+<span id="cb5-3"><a href="intro-to-r.html#cb5-3" tabindex="-1"></a>w[<span class="dv">3</span>]</span>
+<span id="cb5-4"><a href="intro-to-r.html#cb5-4" tabindex="-1"></a><span class="do">## [1] 9</span></span></code></pre></div>
+<p><strong>Exercise:</strong></p>
+<ol style="list-style-type: decimal">
+<li>Grab the 2nd and 4th element of <code>w</code>.</li>
+</ol>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="intro-to-r.html#cb6-1" tabindex="-1"></a>w[<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">4</span>)]</span></code></pre></div>
+<ol start="2" style="list-style-type: decimal">
+<li>Grab the 2nd through 4th element of <code>w</code>.</li>
+</ol>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="intro-to-r.html#cb7-1" tabindex="-1"></a>w[<span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
+</div>
+<div id="types-of-vectors" class="section level4 unnumbered hasAnchor">
+<h4>5. Types of vectors<a href="intro-to-r.html#types-of-vectors" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Just as we saw in class that variables can be quantitative or categorical, so it is with vectors in R. There are primarily 3 types of vectors we need to be aware of:</p>
+<ul>
+<li>numeric - for example: x &lt;- c(1, 2, 3)</li>
+<li>character - for example: y &lt;- c(“a”, “b”, “c”)</li>
+<li>logical - for example: z &lt;- c(TRUE, FALSE, TRUE)</li>
+</ul>
+<p>Don’t worry about memorizing everything – we will continue to review them together as they appear in the course. For now, we will be satisfied with simply having made our introductions.</p>
+<p>As we mentioned in class, the type of a variable will often dictate what we are able to do with it. For example, it should make sense to take the mean of a numeric variable, but less so with a character vector. We do this using the R function mean():</p>
+<p><strong>Exercise:</strong></p>
+<ol style="list-style-type: decimal">
+<li><p>Take the sum of <code>x</code> vector using <code>sum</code> function. Does it behave as you expected? How about <code>y</code>? <code>z</code>?</p></li>
+<li><p>Try out the following and describe what you see.</p></li>
+</ol>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="intro-to-r.html#cb8-1" tabindex="-1"></a>x <span class="sc">&lt;</span> <span class="fl">2.5</span></span>
+<span id="cb8-2"><a href="intro-to-r.html#cb8-2" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="intro-to-r.html#cb8-3" tabindex="-1"></a>y <span class="sc">==</span> <span class="st">&quot;a&quot;</span></span></code></pre></div>
+</div>
+<div id="knit-the-rmd-and-submit-to-canvas" class="section level4 unnumbered hasAnchor">
+<h4>6. Knit the Rmd and submit to Canvas!<a href="intro-to-r.html#knit-the-rmd-and-submit-to-canvas" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="first-day.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "chapter",
+    "scroll_highlight": true
+  }
+});
+});
+</script>
+
+</body>
+
+</html>
