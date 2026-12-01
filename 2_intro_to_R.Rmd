@@ -17,6 +17,10 @@ github-repo: zuofuhuang/STA-209_Bookdown_S27
 
 # Intro to R
 
+## Step 1: Short lecture {-}
+
+## Step 2: Your turn! {-}
+
 Follow Zuofu on the screen:
 
   + Create a folder
@@ -29,7 +33,6 @@ Follow Zuofu on the screen:
 ****
 
 ## In-class activity {-}
-
 
 
 #### 1. Create a new Rmd and knit! {-}

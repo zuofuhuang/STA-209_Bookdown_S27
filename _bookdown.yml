@@ -3,5 +3,5 @@ delete_merged_file: true
 language:
   ui:
     chapter_name: "Lecture "
-rmd_files: ['index.Rmd', 'schedule.Rmd', '1_first_day.Rmd', '2_intro_to_R.Rmd']
+rmd_files: ['index.Rmd', 'schedule.Rmd', '1_first_day.Rmd', '2_intro_to_R.Rmd', "Lab_1.Rmd"]
 output_dir: "docs"

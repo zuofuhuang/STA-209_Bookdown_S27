@@ -1,2 +1,4 @@
 first-day
 intro-to-r
+labs
+lab-1

@@ -1,0 +1,125 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+
+# (PART) Labs {-}
+
+# Lab 1 {-}
+
+#### 1. Mean and Standard deviation {-}
+
+Suppose `x` is a vector with `n` entries. `x_i` represents the `i`th element of the `x` vector.
+
++ **Mean** takes the average of a bunch of numbers.
+  
+  + Mean = $\frac{\sum_{i=1}^n x_i}{n}$
+  
++ **Variance** and **standard deviation** (SD) measures how spread out the data is from its average.
+
+  + Higher variance and SD = More variability in our data
+  
+  + You will never be asked to calculate these by hand (at least in this class).
+  
+  + ![](pics/variance.png)
+
++ **Z-score** is a quick-and-dirty way to quantify where a value is situated in a bunch of values.
+
+  + Z-score = how many standard deviations a value is above/below the mean.
+  
+  + $Z = \frac{Value - Mean}{SD}$
+
++ **Standard deviation is not the same as standard error!** SE is a sample estimate and we will talk about it later in the semester.
+
+
+**Exercise:**
+
+1. Create a vector of all the odd integers between 11 and 51, and give it a name.
+
+```{r eval = FALSE}
+a <- seq(11,51,2)
+```
+
+2. Use R to calculate the Z-score of 40 with respect to the vector `a`.
+
+3. Calculate the mean and standard deviation of this vector using `mean`, `var` and `sd` functions (ignoring whether it's from the population or sample). Confirm that the variance is the square of SD.
+
+4. That's a function... Try to discover a function yourself.
+
+
+#### 2. Packages {-}
+
+
+
+
+
+
+#### 3. Data! {-}
+
+As opposed to a general purpose programming language such as Python, R is a language built by statisticians for statisticians. (This part is my personal opinion.) Handling data, data visualizations and a wide variety of statistical functions are some of its strengths.
+
+**Exercise:** 
+
+1. Start a new chunk, and store the data under name `spotify`.
+
++ Here, we used `read.csv` to read in this file. Depending on the format or location, some other ways to load the data may be appropriate. For now, let's load the data directly from the Internet.
+
++ What happens when you run this code?
+
+```{r eval = FALSE}
+spotify <- read.csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-01-21/spotify_songs.csv")
+```
+
+
+2. Get to know the data - Part I
+
++ How many rows and columns are in this dataset?
+
++ In this tidy dataset, what is the unit of observation? That is, what is represented in each row of the dataset?
+
+
+3. Get to know the data: Part II
+
+Try out each function below. Identify what each function tells you about the spotify data and note this in the ???:
+
+```{r eval = FALSE}
+# ??? 
+dim(spotify)
+
+# ???
+nrow(spotify)
+
+# ???
+head(spotify)
+
+# ???
+names(spotify)
+```
+
+4. Knit!
+
+
+#### 4. Data II! {-}
+
+
+
+
+
+
+#### 5. Get something from data
+
+Talk about 2-D stuff
+
+
+
+
