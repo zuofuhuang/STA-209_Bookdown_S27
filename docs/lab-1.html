@@ -141,7 +141,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="1" data-path="first-day.html"><a href="first-day.html"><i class="fa fa-check"></i><b>1</b> First day</a></li>
 <li class="part"><span><b>I What does data look like?</b></span></li>
 <li class="chapter" data-level="2" data-path="intro-to-r.html"><a href="intro-to-r.html"><i class="fa fa-check"></i><b>2</b> Intro to R</a></li>
-<li class="part"><span><b>II Labs</b></span></li>
+<li class="part"><span><b>II Hypothesis testing</b></span></li>
+<li class="part"><span><b>III Regression</b></span></li>
+<li class="part"><span><b>IV Labs</b></span></li>
 <li class="chapter" data-level="" data-path="lab-1.html"><a href="lab-1.html"><i class="fa fa-check"></i>Lab 1</a></li>
 </ul>
 
@@ -162,6 +164,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
             <section class="normal" id="section-">
 <div id="lab-1" class="section level1 unnumbered hasAnchor">
 <h1>Lab 1<a href="lab-1.html#lab-1" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Please hand in a single HTML file that is knitted from R Markdown.</p>
 <div id="mean-and-standard-deviation" class="section level4 unnumbered hasAnchor">
 <h4>1. Mean and Standard deviation<a href="lab-1.html#mean-and-standard-deviation" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>Suppose <code>x</code> is a vector with <code>n</code> entries. <code>x_i</code> represents the <code>i</code>th element of the <code>x</code> vector.</p>
@@ -187,15 +190,26 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ol style="list-style-type: decimal">
 <li>Create a vector of all the odd integers between 11 and 51, and give it a name.</li>
 </ol>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="lab-1.html#cb1-1" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">11</span>,<span class="dv">51</span>,<span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="lab-1.html#cb9-1" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">11</span>,<span class="dv">51</span>,<span class="dv">2</span>)</span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li><p>Use R to calculate the Z-score of 40 with respect to the vector <code>a</code>.</p></li>
 <li><p>Calculate the mean and standard deviation of this vector using <code>mean</code>, <code>var</code> and <code>sd</code> functions (ignoring whether it’s from the population or sample). Confirm that the variance is the square of SD.</p></li>
 <li><p>That’s a function… Try to discover a function yourself.</p></li>
 </ol>
+<p> </p>
+<p> </p>
 </div>
 <div id="packages" class="section level4 unnumbered hasAnchor">
 <h4>2. Packages<a href="lab-1.html#packages" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>A big reason why <code>R</code> is so powerful is due to its packages! Packages contain different functions such as pretty plots, fancy statistical tools and tools for other packages. <code>R</code> comes with a couple of basic packages, but we often encounter the situation of needing some functionality in other packages. Here we will learn to install and load some useful ones.</p>
+<p><strong>You only need to install a particular package once on your machine.</strong> The most common situation where you need to reinstall is after you installed a new R version (updating RStudio does not require reinstallation.)</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="lab-1.html#cb10-1" tabindex="-1"></a><span class="co"># Uncomment the following line and run this first!</span></span>
+<span id="cb10-2"><a href="lab-1.html#cb10-2" tabindex="-1"></a><span class="co"># install.packages(c(&quot;ggplot2&quot;,&quot;dplyr&quot;,&quot;tinytex&quot;))</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="lab-1.html#cb11-1" tabindex="-1"></a><span class="co"># Then run this. They need to be included in each Rmd before using their functions.</span></span>
+<span id="cb11-2"><a href="lab-1.html#cb11-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co"># Mostly for plots</span></span>
+<span id="cb11-3"><a href="lab-1.html#cb11-3" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># For handling data</span></span></code></pre></div>
+<p> </p>
+<p> </p>
 </div>
 <div id="data" class="section level4 unnumbered hasAnchor">
 <h4>3. Data!<a href="lab-1.html#data" class="anchor-section" aria-label="Anchor link to header"></a></h4>
@@ -208,7 +222,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><p>Here, we used <code>read.csv</code> to read in this file. Depending on the format or location, some other ways to load the data may be appropriate. For now, let’s load the data directly from the Internet.</p></li>
 <li><p>What happens when you run this code?</p></li>
 </ul>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="lab-1.html#cb2-1" tabindex="-1"></a>spotify <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-01-21/spotify_songs.csv&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="lab-1.html#cb12-1" tabindex="-1"></a>spotify <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-01-21/spotify_songs.csv&quot;</span>)</span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li>Get to know the data - Part I</li>
 </ol>
@@ -220,23 +234,135 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li>Get to know the data: Part II</li>
 </ol>
 <p>Try out each function below. Identify what each function tells you about the spotify data and note this in the ???:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="lab-1.html#cb3-1" tabindex="-1"></a><span class="co"># ??? </span></span>
-<span id="cb3-2"><a href="lab-1.html#cb3-2" tabindex="-1"></a><span class="fu">dim</span>(spotify)</span>
-<span id="cb3-3"><a href="lab-1.html#cb3-3" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="lab-1.html#cb3-4" tabindex="-1"></a><span class="co"># ???</span></span>
-<span id="cb3-5"><a href="lab-1.html#cb3-5" tabindex="-1"></a><span class="fu">nrow</span>(spotify)</span>
-<span id="cb3-6"><a href="lab-1.html#cb3-6" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="lab-1.html#cb3-7" tabindex="-1"></a><span class="co"># ???</span></span>
-<span id="cb3-8"><a href="lab-1.html#cb3-8" tabindex="-1"></a><span class="fu">head</span>(spotify)</span>
-<span id="cb3-9"><a href="lab-1.html#cb3-9" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="lab-1.html#cb3-10" tabindex="-1"></a><span class="co"># ???</span></span>
-<span id="cb3-11"><a href="lab-1.html#cb3-11" tabindex="-1"></a><span class="fu">names</span>(spotify)</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="lab-1.html#cb13-1" tabindex="-1"></a><span class="co"># ??? </span></span>
+<span id="cb13-2"><a href="lab-1.html#cb13-2" tabindex="-1"></a><span class="fu">dim</span>(spotify)</span>
+<span id="cb13-3"><a href="lab-1.html#cb13-3" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="lab-1.html#cb13-4" tabindex="-1"></a><span class="co"># ???</span></span>
+<span id="cb13-5"><a href="lab-1.html#cb13-5" tabindex="-1"></a><span class="fu">nrow</span>(spotify)</span>
+<span id="cb13-6"><a href="lab-1.html#cb13-6" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="lab-1.html#cb13-7" tabindex="-1"></a><span class="co"># ???</span></span>
+<span id="cb13-8"><a href="lab-1.html#cb13-8" tabindex="-1"></a><span class="fu">head</span>(spotify)</span>
+<span id="cb13-9"><a href="lab-1.html#cb13-9" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="lab-1.html#cb13-10" tabindex="-1"></a><span class="co"># ???</span></span>
+<span id="cb13-11"><a href="lab-1.html#cb13-11" tabindex="-1"></a><span class="fu">names</span>(spotify)</span></code></pre></div>
 <ol start="4" style="list-style-type: decimal">
 <li>Knit!</li>
 </ol>
+<p> </p>
+<p> </p>
 </div>
 <div id="data-ii" class="section level4 unnumbered hasAnchor">
-<h4>Data II!<a href="lab-1.html#data-ii" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<h4>4. Data II!<a href="lab-1.html#data-ii" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>In Section 3, we loaded data directly from a URL. More often, you will download a dataset onto your computer and load it locally into R.</p>
+<ul>
+<li><p><strong>Same folder:</strong> If the <code>.csv</code> file is saved in the <strong>exact same folder</strong> as your <code>.Rmd</code> file, you only need to type the file name in quotes.</p></li>
+<li><p><strong>Different folder:</strong> If the file is stored somewhere else (for example, inside a <code>data</code> subfolder or your <code>Downloads</code> folder), you need to tell R the exact file path to get there.</p></li>
+</ul>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="lab-1.html#cb14-1" tabindex="-1"></a><span class="co"># If diabetes_risk.csv is in the same folder as your .Rmd file:</span></span>
+<span id="cb14-2"><a href="lab-1.html#cb14-2" tabindex="-1"></a>diabetes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;diabetes_risk.csv&quot;</span>)</span>
+<span id="cb14-3"><a href="lab-1.html#cb14-3" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="lab-1.html#cb14-4" tabindex="-1"></a><span class="co"># If it is inside a subfolder called &quot;data&quot;:</span></span>
+<span id="cb14-5"><a href="lab-1.html#cb14-5" tabindex="-1"></a>diabetes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/diabetes_risk.csv&quot;</span>)</span></code></pre></div>
+<p><strong>Exercise:</strong></p>
+<ol style="list-style-type: decimal">
+<li><p>Download <code>diabetes_risk.csv</code> and save it in the same folder as your <code>Lab_1.Rmd</code> file.</p></li>
+<li><p>Load it into R and store it under the name <code>diabetes</code>.</p></li>
+<li><p>Use <code>dim()</code> and <code>names()</code> to check how many rows and columns it has, and see what variables are inside.</p></li>
+</ol>
+<p> </p>
+<p> </p>
+</div>
+<div id="the-class-function" class="section level4 unnumbered hasAnchor">
+<h4>5. The <code>class()</code> function<a href="lab-1.html#the-class-function" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Every object in R has a <strong>class</strong> (or data type). Knowing an object’s class is important because certain functions only work on certain classes—for example, you can take the <code>mean()</code> of numbers, but not of words!</p>
+<p>Common classes you will see in this class:</p>
+<ul>
+<li><p><code>numeric</code> or <code>integer</code>: Numbers (e.g., <code>26.5</code>, <code>47</code>)</p></li>
+<li><p><code>character</code>: Text/strings, always wrapped in quotes (e.g., <code>"Female"</code>, <code>"Mumbai"</code>)</p></li>
+<li><p><code>logical</code>: <code>TRUE</code> or <code>FALSE</code></p></li>
+<li><p><code>data.frame</code>: A table of data (like <code>spotify</code> or <code>diabetes</code>)</p></li>
+</ul>
+<p><strong>Exercise:</strong></p>
+<ol style="list-style-type: decimal">
+<li>Run the code below and note what <code>class()</code> returns for each object.</li>
+</ol>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="lab-1.html#cb15-1" tabindex="-1"></a><span class="fu">class</span>(diabetes)</span>
+<span id="cb15-2"><a href="lab-1.html#cb15-2" tabindex="-1"></a><span class="fu">class</span>(a)</span>
+<span id="cb15-3"><a href="lab-1.html#cb15-3" tabindex="-1"></a><span class="fu">class</span>(<span class="st">&quot;Grinnell&quot;</span>)</span>
+<span id="cb15-4"><a href="lab-1.html#cb15-4" tabindex="-1"></a><span class="fu">class</span>(<span class="cn">TRUE</span>)</span></code></pre></div>
+<ol start="2" style="list-style-type: decimal">
+<li>What happens if you try to run <code>mean("Grinnell")</code>? Why?</li>
+</ol>
+<p> </p>
+<p> </p>
+</div>
+<div id="getting-specific-rows-and-columns" class="section level4 unnumbered hasAnchor">
+<h4>6. Getting specific rows and columns<a href="lab-1.html#getting-specific-rows-and-columns" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Once your data is loaded as a <code>data.frame</code>, you will often want to pull out a specific variable (column), a specific observation (row), or a single value.</p>
+<ul>
+<li><p><strong>The dollar sign (<code>$</code>):</strong> Use <code>dataset$column_name</code> to extract an entire column as a vector.</p></li>
+<li><p><strong>Square brackets (<code>[row, column]</code>):</strong> Because a dataset is 2-dimensional, we use <code>[row, col]</code> to grab specific combinations of rows and columns.</p>
+<ul>
+<li><p>Leaving the row or column spot <strong>blank</strong> means “give me all of them.”</p></li>
+<li><p><code>diabetes[2, ]</code> gives the entire 2nd row.</p></li>
+<li><p><code>diabetes[, 3]</code> gives the entire 3rd column.</p></li>
+<li><p><code>diabetes[2, 3]</code> gives the single value in the 2nd row, 3rd column.</p></li>
+</ul></li>
+</ul>
+<p><strong>Exercise:</strong></p>
+<ol style="list-style-type: decimal">
+<li>Use the <code>$</code> sign to extract the <code>age</code> column from <code>diabetes</code>, and calculate its mean and class.</li>
+</ol>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="lab-1.html#cb16-1" tabindex="-1"></a><span class="fu">mean</span>(diabetes<span class="sc">$</span>age)</span>
+<span id="cb16-2"><a href="lab-1.html#cb16-2" tabindex="-1"></a><span class="fu">class</span>(diabetes<span class="sc">$</span>age)</span></code></pre></div>
+<ol start="2" style="list-style-type: decimal">
+<li><p>What is the <code>class()</code> of <code>diabetes$city</code>?</p></li>
+<li><p>Try running each line below and note what it gives you:</p></li>
+</ol>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="lab-1.html#cb17-1" tabindex="-1"></a>diabetes[<span class="dv">1</span>, ]</span>
+<span id="cb17-2"><a href="lab-1.html#cb17-2" tabindex="-1"></a>diabetes[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">2</span>]</span>
+<span id="cb17-3"><a href="lab-1.html#cb17-3" tabindex="-1"></a>diabetes[<span class="dv">3</span>, <span class="dv">5</span>]</span>
+<span id="cb17-4"><a href="lab-1.html#cb17-4" tabindex="-1"></a>diabetes[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>)]</span></code></pre></div>
+<ol start="4" style="list-style-type: decimal">
+<li>Write a line of code using <code>[,]</code> to get the <code>bmi</code> (5th column) of the 10th patient.</li>
+</ol>
+<p> </p>
+<p> </p>
+</div>
+<div id="embedding-pictures" class="section level4 unnumbered hasAnchor">
+<h4>7. Embedding pictures<a href="lab-1.html#embedding-pictures" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>In R Markdown, you can embed images directly into your knitted document using the following syntax (outside of an R code chunk):</p>
+<p><code>![Optional caption goes here](path/to/your/image.png)</code></p>
+<ul>
+<li><p>Just like loading local data in Section 4, if the image is in the same folder as your <code>.Rmd</code> file, you just write <code>![](my_picture.png)</code>.</p></li>
+<li><p>If it is in a subfolder called <code>pics</code>, you write <code>![](pics/my_picture.png)</code>.</p></li>
+</ul>
+<p><strong>Exercise:</strong></p>
+<ol style="list-style-type: decimal">
+<li><p>Find any image on your computer (or download one), place it in the same folder as your <code>Lab_1.Rmd</code> file, and embed it below using <code>![]()</code>.</p></li>
+<li><p>Knit your document to make sure the image shows up!</p></li>
+</ol>
+<p> </p>
+<p> </p>
+</div>
+<div id="intro-to-filter-and-mutate" class="section level4 unnumbered hasAnchor">
+<h4>8. Intro to <code>%&gt;%</code>, <code>filter()</code>, and <code>mutate()</code><a href="lab-1.html#intro-to-filter-and-mutate" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>When we loaded the <code>dplyr</code> package in Section 2, we unlocked a cleaner way to manipulate data.</p>
+<ul>
+<li><p><strong>The pipe (<code>%&gt;%</code>):</strong> You can read <code>%&gt;%</code> as <strong>“and then”</strong>. It takes whatever is on the left and passes it into the function on the right.</p></li>
+<li><p><strong><code>filter()</code>:</strong> Keeps only the <strong>rows</strong> that meet a specific condition (e.g., <code>==</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>).</p></li>
+<li><p><strong><code>mutate()</code>:</strong> Creates a <strong>new column</strong> (or modifies an existing one) based on existing columns.</p></li>
+</ul>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="lab-1.html#cb18-1" tabindex="-1"></a><span class="co"># Example: Keep only patients older than 50, AND THEN create a new column for systolic - diastolic BP</span></span>
+<span id="cb18-2"><a href="lab-1.html#cb18-2" tabindex="-1"></a>older_patients <span class="ot">&lt;-</span> diabetes <span class="sc">%&gt;%</span></span>
+<span id="cb18-3"><a href="lab-1.html#cb18-3" tabindex="-1"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;</span> <span class="dv">50</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb18-4"><a href="lab-1.html#cb18-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">bp_diff =</span> blood_pressure_systolic <span class="sc">-</span> blood_pressure_diastolic)</span></code></pre></div>
+<p><strong>Exercise:</strong></p>
+<ol style="list-style-type: decimal">
+<li><p>Using <code>%&gt;%</code> and <code>filter()</code>, create a new dataset called <code>mumbai_data</code> that only contains patients where <code>city == "Mumbai"</code>. How many rows are in <code>mumbai_data</code>?</p></li>
+<li><p>Using <code>%&gt;%</code> and <code>mutate()</code>, create a new column in <code>diabetes</code> called <code>sleep_minutes</code> that converts <code>hours_sleep_per_night</code> into minutes (<code>hours_sleep_per_night * 60</code>).</p></li>
+<li><p>Combine both! Start with <code>diabetes</code>, filter for patients with <code>diabetes_risk == "High"</code>, and then use <code>mutate()</code> to create <code>sleep_minutes</code>. Check the first few rows using <code>head()</code>.</p></li>
+</ol>
 
 </div>
 </div>

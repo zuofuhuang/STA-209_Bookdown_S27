@@ -17,6 +17,8 @@ github-repo: zuofuhuang/STA-209_Bookdown_S27
 
 # Lab 1 {-}
 
+Please hand in a single HTML file that is knitted from R Markdown.
+
 #### 1. Mean and Standard deviation {-}
 
 Suppose `x` is a vector with `n` entries. `x_i` represents the `i`th element of the `x` vector.
@@ -56,13 +58,30 @@ a <- seq(11,51,2)
 
 4. That's a function... Try to discover a function yourself.
 
+&nbsp;
+
+&nbsp;
 
 #### 2. Packages {-}
 
+A big reason why `R` is so powerful is due to its packages! Packages contain different functions such as pretty plots, fancy statistical tools and tools for other packages. `R` comes with a couple of basic packages, but we often encounter the situation of needing some functionality in other packages. Here we will learn to install and load some useful ones.
 
+**You only need to install a particular package once on your machine.** The most common situation where you need to reinstall is after you installed a new R version (updating RStudio does not require reinstallation.)
 
+```{r message=FALSE}
+# Uncomment the following line and run this first!
+# install.packages(c("ggplot2","dplyr","tinytex"))
+```
 
+```{r message=FALSE}
+# Then run this. They need to be included in each Rmd before using their functions.
+library(ggplot2) # Mostly for plots
+library(dplyr) # For handling data
+```
 
+&nbsp;
+
+&nbsp;
 
 #### 3. Data! {-}
 
@@ -108,18 +127,152 @@ names(spotify)
 
 4. Knit!
 
+&nbsp;
+
+&nbsp;
 
 #### 4. Data II! {-}
 
+In Section 3, we loaded data directly from a URL. More often, you will download a dataset onto your computer and load it locally into R.
 
++ **Same folder:** If the `.csv` file is saved in the **exact same folder** as your `.Rmd` file, you only need to type the file name in quotes.
 
++ **Different folder:** If the file is stored somewhere else (for example, inside a `data` subfolder or your `Downloads` folder), you need to tell R the exact file path to get there.
 
+```{r eval = FALSE}
+# If diabetes_risk.csv is in the same folder as your .Rmd file:
+diabetes <- read.csv("diabetes_risk.csv")
 
+# If it is inside a subfolder called "data":
+diabetes <- read.csv("data/diabetes_risk.csv")
+```
 
-#### 5. Get something from data
+**Exercise:**
 
-Talk about 2-D stuff
+1. Download `diabetes_risk.csv` and save it in the same folder as your `Lab_1.Rmd` file.
 
+2. Load it into R and store it under the name `diabetes`.
 
+3. Use `dim()` and `names()` to check how many rows and columns it has, and see what variables are inside.
 
+&nbsp;
 
+&nbsp;
+
+#### 5. The `class()` function {-}
+
+Every object in R has a **class** (or data type). Knowing an object's class is important because certain functions only work on certain classes—for example, you can take the `mean()` of numbers, but not of words!
+
+Common classes you will see in this class:
+
++ `numeric` or `integer`: Numbers (e.g., `26.5`, `47`)
+
++ `character`: Text/strings, always wrapped in quotes (e.g., `"Female"`, `"Mumbai"`)
+
++ `logical`: `TRUE` or `FALSE`
+
++ `data.frame`: A table of data (like `spotify` or `diabetes`)
+
+**Exercise:**
+
+1. Run the code below and note what `class()` returns for each object.
+
+```{r eval = FALSE}
+class(diabetes)
+class(a)
+class("Grinnell")
+class(TRUE)
+```
+
+2. What happens if you try to run `mean("Grinnell")`? Why?
+
+&nbsp;
+
+&nbsp;
+
+#### 6. Getting specific rows and columns {-}
+
+Once your data is loaded as a `data.frame`, you will often want to pull out a specific variable (column), a specific observation (row), or a single value.
+
++ **The dollar sign (`$`):** Use `dataset$column_name` to extract an entire column as a vector.
+
++ **Square brackets (`[row, column]`):** Because a dataset is 2-dimensional, we use `[row, col]` to grab specific combinations of rows and columns.
+
+  + Leaving the row or column spot **blank** means "give me all of them."
+
+  + `diabetes[2, ]` gives the entire 2nd row.
+
+  + `diabetes[, 3]` gives the entire 3rd column.
+
+  + `diabetes[2, 3]` gives the single value in the 2nd row, 3rd column.
+
+**Exercise:**
+
+1. Use the `$` sign to extract the `age` column from `diabetes`, and calculate its mean and class.
+
+```{r eval = FALSE}
+mean(diabetes$age)
+class(diabetes$age)
+```
+
+2. What is the `class()` of `diabetes$city`?
+
+3. Try running each line below and note what it gives you:
+
+```{r eval = FALSE}
+diabetes[1, ]
+diabetes[1:5, 2]
+diabetes[3, 5]
+diabetes[1:3, c(1, 2, 5)]
+```
+
+4. Write a line of code using `[,]` to get the `bmi` (5th column) of the 10th patient.
+
+&nbsp;
+
+&nbsp;
+
+#### 7. Embedding pictures {-}
+
+In R Markdown, you can embed images directly into your knitted document using the following syntax (outside of an R code chunk):
+
+`![Optional caption goes here](path/to/your/image.png)`
+
++ Just like loading local data in Section 4, if the image is in the same folder as your `.Rmd` file, you just write `![](my_picture.png)`.
+
++ If it is in a subfolder called `pics`, you write `![](pics/my_picture.png)`.
+
+**Exercise:**
+
+1. Find any image on your computer (or download one), place it in the same folder as your `Lab_1.Rmd` file, and embed it below using `![]()`.
+
+2. Knit your document to make sure the image shows up!
+
+&nbsp;
+
+&nbsp;
+
+#### 8. Intro to `%>%`, `filter()`, and `mutate()` {-}
+
+When we loaded the `dplyr` package in Section 2, we unlocked a cleaner way to manipulate data.
+
++ **The pipe (`%>%`):** You can read `%>%` as **"and then"**. It takes whatever is on the left and passes it into the function on the right.
+
++ **`filter()`:** Keeps only the **rows** that meet a specific condition (e.g., `==`, `>`, `<`, `>=`, `<=`).
+
++ **`mutate()`:** Creates a **new column** (or modifies an existing one) based on existing columns.
+
+```{r eval = FALSE}
+# Example: Keep only patients older than 50, AND THEN create a new column for systolic - diastolic BP
+older_patients <- diabetes %>%
+  filter(age > 50) %>%
+  mutate(bp_diff = blood_pressure_systolic - blood_pressure_diastolic)
+```
+
+**Exercise:**
+
+1. Using `%>%` and `filter()`, create a new dataset called `mumbai_data` that only contains patients where `city == "Mumbai"`. How many rows are in `mumbai_data`?
+
+2. Using `%>%` and `mutate()`, create a new column in `diabetes` called `sleep_minutes` that converts `hours_sleep_per_night` into minutes (`hours_sleep_per_night * 60`).
+
+3. Combine both! Start with `diabetes`, filter for patients with `diabetes_risk == "High"`, and then use `mutate()` to create `sleep_minutes`. Check the first few rows using `head()`.
