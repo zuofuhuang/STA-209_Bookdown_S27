@@ -1,0 +1,4 @@
+.example-box { background-color: #f6f8fa; border-left: 5px solid #4F81BD; padding: 15px 20px; margin: 20px 0; border-radius: 6px; }
+.key-box { background-color: #eef8f0; border-left: 5px solid #5f9e6e; padding: 15px 20px; margin: 20px 0; border-radius: 6px; }
+.question-box { background-color: #fff3e8; border-left: 5px solid #e67e22; padding: 15px 20px; margin: 20px 0; border-radius: 6px; }
+.task-box { display: inline-flex; align-items: center; justify-content: center; border: 2px solid #000; padding: 8px 15px 0px 1px; margin: 12px 0; border-radius: 4px; font-weight: bold; font-size: 1.17em; line-height: 1.2; }

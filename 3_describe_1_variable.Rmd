@@ -14,3 +14,242 @@ github-repo: zuofuhuang/STA-209_Bookdown_S27
 ---
 
 # Describe 1 variable
+
+****
+
+## In-class activity {-}
+
+## 1. Categorical Variable {-}
+
+### Using one-way tables {-}
+
+For this lab we will be using the `Titanic` dataset built into R, providing information on the fate of the passengers on the fatal maiden voyage of the ocean liner Titanic summarized according to economic status (class), sex, age, and survival. See `?Titanic` for more details.
+
+As the `Titanic` dataset in R is stored as a 4-dimensional array, we will start by transforming it into a data frame. Copy the chunk below into your own document to load the data into your environment:
+
+```{r message=FALSE}
+library(ggplot2)
+library(dplyr)
+
+data(Titanic)
+titanic <- as.data.frame(Titanic)
+titanic <- titanic[rep(1:nrow(titanic), times = titanic$Freq), ]
+titanic$Freq <- NULL
+```
+
+```{r}
+## head() shows us the first 6 rows of a data.frame
+head(titanic)
+```
+
+#### Count up the variable {-}
+
+```{r}
+table(titanic$Survived)
+```
+
+#### Add sum to the table {-}
+
+```{r }
+table(titanic$Survived) %>%
+  addmargins()
+```
+
+#### Calculate the proportions {-}
+
+```{r}
+table(titanic$Survived) %>%
+  proportions() %>%
+  addmargins()
+```
+
+#### Sort the table {-}
+
+```{r}
+sort(table(titanic$Class))
+```
+
+
+We can also specify the direction that we want it to go:
+
+```{r}
+sort(table(titanic$Class), decreasing = TRUE)
+```
+
+::: {.question-box}
+
+**Exercise:**
+
+1. Create a frequency table that finds how many children and adults were on board Titanic.
+
+2. What percentage of passengers on board were adults?
+
+:::
+
+
+
+
+### Using bar plots {-}
+
+Starting here, we will be using the `ggplot2` package to make beautiful plots! The code mostly starts with the function calling `ggplot`.
+
++ `data = ` lets us specify the dataset we like to use.
+
++ `aes()` specifies the variables you would like involved in the dataset.
+
+```{r}
+ggplot(data = titanic, aes(x = Sex)) +
+  geom_bar()
+```
+
+&nbsp;
+
+&nbsp;
+
+## 2. Quantitative variable {-}
+
+When it comes to quantitative variables, there are three popular choices: histogram, density plot, and boxplot.
+
+The `titanic` dataset does not have a quantitative variable, so here we will use the `spotify` dataset that we touched on last time. We will primarily use the `liveness` variable in the dataset (which I assume describe how lively the music is? IDK. As much as I love music, I am tone deaf.)
+
+```{r}
+spotify <- read.csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-01-21/spotify_songs.csv")
+```
+
+
+### Histogram {-}
+
+```{r }
+ggplot(data = spotify, aes(x = liveness)) +
+  geom_histogram()
+```
+
+
+### Density plot {-}
+
+```{r }
+ggplot(data = spotify, aes(x = liveness)) +
+  geom_density()
+```
+
+::: {.question-box}
+
+**Exercise:**
+
+3. What does this density plot seem to do? Hint: Compare it with the histogram and/or use the `?` feature!
+
+:::
+
+
+### Boxplot {-}
+
+Run the following code to get a boxplot. How does that give overlapping/unique information compared to the histogram or density plot?
+
+```{r }
+ggplot(data = spotify, aes(x = liveness)) +
+  geom_boxplot()
+```
+
+&nbsp;
+
+&nbsp;
+
+Boxplots deserve a bit more attention because it contains a lot of quantitative information.
+
++ The left side of the box represents Q1 (25th percentile)
+
++ The dark vertical line inside the box represents the median (50th percentile)
+
++ The right edge of the box represents Q3 (75th percentile)
+
++ Outliers are defined as data that are more than 1.5 * IQR below the 25th percentile or above the 75th percentile
+
+  + The whiskers on both sides extend to the furthest observation that's not classified as an outlier
+  
+  + The outliers are represented in dots (or sometimes look like a line if there are a lot of them)
+
+
+::: {.question-box}
+
+**Exercise:**
+
+4. What does that tell you about outliers? Are they incorrect or bad data?
+
+:::
+
+<!-- (Potentially on the exam: Given a boxplot, what would be a plausible density/histogram plot?) -->
+
+&nbsp;
+
+&nbsp;
+
+## 3. Additional features of ggplot {-}
+
+But the plots all look surprisingly dull. What are some ways to change around the plot a bit?
+
+You can think of the `ggplot(data = ???, aes(x = ???))` as the ingredients. The `geom_XXX` command is how you will cook the ingredients. Now it's time to decorate the dish!
+
++ Disclaimer 1: It's also possible to put `data = ???, aes(x = ???)` inside `geom_XXX()`, which is more common when the plot gets complicated.
+
++ Disclaimer 2: There are really TONS of things you could individualize on the plot. In fact, I have never met a situation where I want the plot to look a particular way, and cannot find a corresponding `ggplot` code to achieve that.
+
+::: {.question-box}
+
+**Exercise: Let's try something on the histogram!**
+
+5. What does the following code do?
+
+```{r eval = F}
+ggplot(data = spotify, aes(x = liveness)) +
+  geom_histogram(color = 'black', fill = 'gray')
+```
+
+6. What does the following code add to the plot?
+
+```{r eval = F}
+ggplot(data = spotify, aes(x = liveness)) +
+  geom_histogram(color = 'black', fill = 'gray') + 
+  theme(axis.text.x = element_text(angle = 45, vjust = 10))
+```
+
+7. Why is something on the same line as `geom_histogram()` and other things on a separate line?
+
+8. If I want to change the bin width of the histogram, could you guess where I should put it?
+
+:::
+
+
+### Change titles and axis labels {-}
+
+By default, plots made with `ggplot2` do not include a title, and the labels for the axes came from the names of the variable in your `aes()`. But sometimes the variables are not quite readable or in the style we wanted, so it's important to be able to change them.
+
+```{r}
+ggplot(data = spotify, aes(x = liveness)) +
+  geom_histogram(color = 'black', fill = 'gray') + 
+  ggtitle("Liveness of music") + 
+  xlab("LIVENESSSSS") + 
+  ylab("Number of songs")
+```
+
+Note that just like in the first lab, we can add subsequent components with `+`. But it is common to create a new line for each layer for readability.
+
+As is typically the case with ggplots, there are multiple ways to accomplish the same goal. The `labs()` function allows us to modify multiple labels at once by specifying them with an argument.
+
+
+```{r}
+ggplot(data = spotify, aes(x = liveness)) +
+  geom_histogram(color = 'black', fill = 'gray') + 
+  labs(x = "LIVENESSSSS", y = "Number of songs", title = "Liveness of music") 
+```
+
+::: {.question-box}
+
+**Exercise:**
+
+9. Make a plot about the `key` using the `spotify` dataset. Remember to add in some aesthetics.
+
+10. Make a plot about the `tempo` using the `spotify` dataset. Remember to add in some aesthetics.
+
+11. Try some other aesthetics for your plot using `?geom_XX()` in your console. Don't be afraid; you will not break the plot!
+
+:::

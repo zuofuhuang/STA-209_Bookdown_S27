@@ -5,6 +5,7 @@ site: bookdown::bookdown_site
 output: 
   bookdown::gitbook:
     toc_depth: 1
+    css: style.css
     split_by: chapter
     config:
       toc:
