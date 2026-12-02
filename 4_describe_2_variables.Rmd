@@ -25,10 +25,7 @@ github-repo: zuofuhuang/STA-209_Bookdown_S27
 ```{r message=FALSE}
 library(ggplot2) # Mostly for plots
 library(dplyr) # For handling data
-# library(tinytex)
 ```
-
-&nbsp;
 
 &nbsp;
 
@@ -132,7 +129,7 @@ ggplot(titanic, aes(x = Sex, fill = Survived)) +
 
 <div class="question-box">
 
-Question 1: 
+**Question 1:** 
 
 + Try adding `position = "dodge"` inside the parenthesis of `geom_bar` function. What do you notice? Which one do you prefer and why?
 
@@ -166,9 +163,7 @@ Pay attention to what changed in the code chunk.
 
 <div class="question-box">
 
-Question 2: 
-
-+ Currently the survivors are in blue color, and the non-survivors are in red color. What code should we change to show the color based on passenger sex instead? If you were explaining to someone who hasn't taken STA-209 before, how would you justify your choice in changing the code?
+**Question 2:** 
 
 + Create a `facet_wrap()`ped bar plot with `Class` and one other variable of your choosing. Describe what's going on in the plot.
 
@@ -212,7 +207,7 @@ ggplot(data = majors, aes(x = Per_PhD, y = Category)) +
 
 <div class="question-box">
 
-Question 3: 
+**Question 3:** 
 
 + Based on the boxplot, does `Per_PhD` appear to differ across `Category`? Describe the pattern you see in 1–2 sentences.
 
@@ -221,13 +216,11 @@ Question 3:
 
 <div class="question-box">
 
-Question 4: 
+**Question 4:** 
 
 + Create a boxplot between `Per_PhD` and `Category`, by specifying the `Category` variable using different colors. How might you change the plot to improve its aesthetics?
 
 + Create a boxplot between `Per_PhD` and `Category`, by specifying the `Category` variable using `facet_wrap` function. How might you change the plot to improve its aesthetics?
-
-+ Create a plot between `Per_PhD` and `Category` using something else other than a boxplot. How might you change the plot to improve its aesthetics?
 
 </div>
 
@@ -253,7 +246,7 @@ ggplot(data = majors, aes(x = Per_Employed, y = Bach_Med_Income)) +
 
 <div class="question-box">
 
-Question 5: 
+**Question 5:** 
 
 In the last section, we discussed three ways to involve a second variable into our plot:
 
@@ -270,7 +263,7 @@ We just specified the `Bach_Med_Income` variable using the extra `y = XXX`. Try 
 
 <div class="question-box">
 
-Question 6: 
+**Question 6:**
 
 Find a different pair of quantitative variables in the dataset, and make a scatterplot. Adjust the range of the x-axis and y-axis (hint: type `?ggplot2::xlim` into the console and read through examples). Change the color of the dots, such that the color reflects a third variable (either categorical or quantitative).
 
@@ -290,7 +283,7 @@ Find a different pair of quantitative variables in the dataset, and make a scatt
 
 <div class="question-box">
 
-Question 7: 
+**Question 7:** 
 
 + Now that you have made a dozen of plots. What are some features that you think are required in a ggplot? What are the features that are good-to-have? 
 
@@ -330,7 +323,7 @@ Also note how you can easily add multiple modes of the plot (i.e. multiple `geom
 
 <div class="question-box">
 
-Question 8: 
+**Qestion 8:** 
 
 + If you replace `geom_point()` with `geom_line()` (which technically should have made more intuitive sense, since *line* is in the name), what do you see on the plot? What are some situations where we might need that kind of plot?
 
