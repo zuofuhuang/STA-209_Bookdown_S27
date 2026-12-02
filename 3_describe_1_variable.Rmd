@@ -253,3 +253,7 @@ ggplot(data = spotify, aes(x = liveness)) +
 11. Try some other aesthetics for your plot using `?geom_XX()` in your console. Don't be afraid; you will not break the plot!
 
 :::
+
+### Finally, knit the Rmd and submit to Canvas! {-}
+
+

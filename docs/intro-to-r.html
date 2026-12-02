@@ -181,36 +181,44 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="in-class-activity" class="section level2 unnumbered hasAnchor">
 <h2>In-class activity<a href="intro-to-r.html#in-class-activity" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div id="create-a-new-rmd-and-knit" class="section level4 unnumbered hasAnchor">
-<h4>1. Create a new Rmd and knit!<a href="intro-to-r.html#create-a-new-rmd-and-knit" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div id="create-a-new-rmd-and-knit" class="section level3 unnumbered hasAnchor">
+<h3>1. Create a new Rmd and knit!<a href="intro-to-r.html#create-a-new-rmd-and-knit" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="question-box">
 <ol style="list-style-type: decimal">
 <li><p>Open a new .Rmd file (File -&gt; New file -&gt; R Markdown).</p></li>
 <li><p>Change the title to something that describes the document.</p></li>
-<li><p>Knit it to HTML! (You can also knit to PDF, but PDF does not do a good job at starting new lines of code.)</p></li>
+<li><p>Knit it to HTML!</p></li>
 </ol>
 </div>
-<div id="edit-text" class="section level4 unnumbered hasAnchor">
-<h4>2. Edit text<a href="intro-to-r.html#edit-text" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+</div>
+<div id="edit-text" class="section level3 unnumbered hasAnchor">
+<h3>2. Edit text<a href="intro-to-r.html#edit-text" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We can use .Rmd files to write, just as we would in a word document. (And you would think: Then why are we doing this.)</p>
 <ul>
 <li><p>You can use a pair of one <em>asterisk</em> to make your text appear in italics, and a pair of two <strong>asterisks</strong> to make your text bold.</p></li>
-<li><p>Headers can be created using <code>#</code>. The more <code>#</code> you have, the smaller the title will be. Remember to leave a space between the <code>#</code> and the text of the header.</p></li>
-<li><p>Lists can be created too! Start new lines with sequential numbres for ordered lists, and use <code>*</code>, <code>-</code> or <code>+</code> for unordered lists. If you indent, you can make nested lists too.</p></li>
+<li><p>Headers can be created using <code>#</code>. The more <code>#</code> you have, the smaller the title will be. It would be in its own line, and make sure to leave a blank line before and after the header. Also leave a space between the <code>#</code> and the text of the header.</p>
+<ul>
+<li>For example, “## Question 1” would give a header.</li>
+</ul></li>
+<li><p>Lists can be created too! Start new lines with sequential numbers for ordered lists, and use <code>*</code>, <code>-</code> or <code>+</code> for unordered lists. If you indent, you can make nested lists too.</p></li>
 <li><p>Use a line of at least 3 stars to create horizontal dividers.</p></li>
-<li><p>If you have taken a math class and are familiar with LaTeX, use a pair of <code>$</code>s to surround the mathematical symbols.</p></li>
+<li><p>If you have taken a math class and are familiar with LaTeX, use a pair of <code>$</code>s to surround the mathematical symbols.</p>
+<ul>
+<li>For example, <span class="math inline">\(\text{\$\beta\$}\)</span> would give <span class="math inline">\(\beta\)</span>.</li>
+</ul></li>
 </ul>
-<p><strong>Exercise:</strong></p>
-<ol style="list-style-type: decimal">
+<div class="question-box">
+<ol start="4" style="list-style-type: decimal">
 <li><p>Type: This is my <em>first</em> STAT 209 document and it’s <strong>exciting</strong>! Put it between two horizontal dividers.</p></li>
 <li><p>Create a header. Below the header, order <code>fruits</code>, <code>ice cream</code>, <code>vegetables</code> from your favorite to least favorite. And within the <code>vegetables</code>, create an unordered list of two vegetables that you dislike.</p></li>
-<li><p>Knit!</p></li>
 </ol>
 </div>
-<div id="create-a-chunk" class="section level4 unnumbered hasAnchor">
-<h4>3. Create a chunk<a href="intro-to-r.html#create-a-chunk" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<p><strong>Exercise:</strong></p>
-<p>Within your Rmd, start a new R chunk.</p>
-<ol style="list-style-type: decimal">
+</div>
+<div id="create-a-chunk" class="section level3 unnumbered hasAnchor">
+<h3>3. Create a chunk<a href="intro-to-r.html#create-a-chunk" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Within your Rmd, start a new R chunk by clicking the green “C” icon with the plus sign on the top left and then selecting “R”.</p>
+<div class="question-box">
+<ol start="6" style="list-style-type: decimal">
 <li><p>Calculate the sum of 194 and 15.</p></li>
 <li><p>Give things a name.</p></li>
 </ol>
@@ -223,13 +231,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb1-7"><a href="intro-to-r.html#cb1-7" tabindex="-1"></a></span>
 <span id="cb1-8"><a href="intro-to-r.html#cb1-8" tabindex="-1"></a><span class="co"># Calculate how old you will be in 10 years</span></span>
 <span id="cb1-9"><a href="intro-to-r.html#cb1-9" tabindex="-1"></a>my_age <span class="sc">+</span> ___</span></code></pre></div>
-<ol start="3" style="list-style-type: decimal">
-<li><p>Use the <code>rep</code> function to repeat number <code>10</code> five times.</p></li>
-<li><p>Knit!</p></li>
+<ol start="8" style="list-style-type: decimal">
+<li>Use the <code>rep</code> function to repeat number <code>10</code> five times.</li>
 </ol>
 </div>
-<div id="vectors" class="section level4 unnumbered hasAnchor">
-<h4>4. Vectors<a href="intro-to-r.html#vectors" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+</div>
+<div id="vectors" class="section level3 unnumbered hasAnchor">
+<h3>4. Vectors<a href="intro-to-r.html#vectors" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Vectors in R are the most basic type of object. The result you just got from the <code>rep</code> function is in fact a vector.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="intro-to-r.html#cb2-1" tabindex="-1"></a><span class="co"># This is a numeric vector of length 1</span></span>
 <span id="cb2-2"><a href="intro-to-r.html#cb2-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">4</span></span>
@@ -247,18 +255,19 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb5-2"><a href="intro-to-r.html#cb5-2" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">9</span>, <span class="dv">12</span>)</span>
 <span id="cb5-3"><a href="intro-to-r.html#cb5-3" tabindex="-1"></a>w[<span class="dv">3</span>]</span>
 <span id="cb5-4"><a href="intro-to-r.html#cb5-4" tabindex="-1"></a><span class="do">## [1] 9</span></span></code></pre></div>
-<p><strong>Exercise:</strong></p>
-<ol style="list-style-type: decimal">
+<div class="question-box">
+<ol start="9" style="list-style-type: decimal">
 <li>Grab the 2nd and 4th element of <code>w</code>.</li>
 </ol>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="intro-to-r.html#cb6-1" tabindex="-1"></a>w[<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">4</span>)]</span></code></pre></div>
-<ol start="2" style="list-style-type: decimal">
+<ol start="10" style="list-style-type: decimal">
 <li>Grab the 2nd through 4th element of <code>w</code>.</li>
 </ol>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="intro-to-r.html#cb7-1" tabindex="-1"></a>w[<span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div>
 </div>
-<div id="types-of-vectors" class="section level4 unnumbered hasAnchor">
-<h4>5. Types of vectors<a href="intro-to-r.html#types-of-vectors" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+</div>
+<div id="types-of-vectors" class="section level3 unnumbered hasAnchor">
+<h3>5. Types of vectors<a href="intro-to-r.html#types-of-vectors" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Just as we saw in class that variables can be quantitative or categorical, so it is with vectors in R. There are primarily 3 types of vectors we need to be aware of:</p>
 <ul>
 <li>numeric - for example: x &lt;- c(1, 2, 3)</li>
@@ -267,8 +276,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul>
 <p>Don’t worry about memorizing everything – we will continue to review them together as they appear in the course. For now, we will be satisfied with simply having made our introductions.</p>
 <p>As we mentioned in class, the type of a variable will often dictate what we are able to do with it. For example, it should make sense to take the mean of a numeric variable, but less so with a character vector. We do this using the R function mean():</p>
-<p><strong>Exercise:</strong></p>
-<ol style="list-style-type: decimal">
+<div class="question-box">
+<ol start="11" style="list-style-type: decimal">
 <li><p>Take the sum of <code>x</code> vector using <code>sum</code> function. Does it behave as you expected? How about <code>y</code>? <code>z</code>?</p></li>
 <li><p>Try out the following and describe what you see.</p></li>
 </ol>
@@ -276,8 +285,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb8-2"><a href="intro-to-r.html#cb8-2" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="intro-to-r.html#cb8-3" tabindex="-1"></a>y <span class="sc">==</span> <span class="st">&quot;a&quot;</span></span></code></pre></div>
 </div>
-<div id="knit-the-rmd-and-submit-to-canvas" class="section level4 unnumbered hasAnchor">
-<h4>6. Knit the Rmd and submit to Canvas!<a href="intro-to-r.html#knit-the-rmd-and-submit-to-canvas" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+</div>
+<div id="finally-knit-the-rmd-and-submit-to-canvas" class="section level3 unnumbered hasAnchor">
+<h3>Finally, knit the Rmd and submit to Canvas!<a href="intro-to-r.html#finally-knit-the-rmd-and-submit-to-canvas" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 
 </div>
 </div>
