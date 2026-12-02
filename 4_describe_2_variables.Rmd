@@ -1,0 +1,340 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+
+# Describe 2 variables
+
+****
+
+## In-class activity {-}
+
+
+## 0. Load the packages! {-}
+
+```{r message=FALSE}
+library(ggplot2) # Mostly for plots
+library(dplyr) # For handling data
+# library(tinytex)
+```
+
+&nbsp;
+
+&nbsp;
+
+
+## 1. Two categorical variables {-}
+
+To learn how to deal with two categorical variables, we will continue with the `Titanic` dataset built into R. The dataset provides information on the fate of the passengers on the fatal maiden voyage of the ocean liner Titanic summarized according to economic status (class), sex, age, and survival. See `?Titanic` for more details.
+
+Same as last time, copy the following into an R chunk and run the code to turn `titanic` into a data frame. 
+
+```{r}
+data(Titanic)
+titanic <- as.data.frame(Titanic)
+titanic <- titanic[rep(1:nrow(titanic), times = titanic$Freq), ]
+titanic$Freq <- NULL
+
+## head() shows us the first 6 rows of a data.frame
+head(titanic)
+```
+
+
+&nbsp;
+
+### Using two-way tables  {-}
+
+In R, this can be done by passing each of the two vectors in as arguments, with the first vector becoming the rows and the second becoming the column.
+
+```{r}
+table(titanic$Sex, titanic$Survived)
+```
+
+&nbsp;
+
+Of course, we can get the sum of each row and column using the same `addmargins()` function.
+
+```{r}
+table(titanic$Sex, titanic$Survived) %>%
+  addmargins()
+```
+
+&nbsp;
+
+Just as before, we can add the proportions in there too, but we gotta be a little careful. By default, `proportions()` on a two-way table returns absolute proportions, calculated by dividing each of the entries in the two-way table by its total of 2201. This table of proportions tells us, for example, that of all of the passengers who were on the Titanic, 62% of them were males who died.
+
+```{r}
+table(titanic$Sex, titanic$Survived) %>%
+  proportions()
+```
+
+
+If we would like proportions to be taken within the row, we can pass an extra argument called `margin()` to the `proportions()` function. In `R`, 1 refers to rows and 2 refers to columns: in order to compute a table of proportions conditional on the row variable (meaning that proportions are taken within the row). For a peace of mind, we can always roughly add up the rows and columns and see if that equals 1.
+
+```{r}
+table(titanic$Sex, titanic$Survived) %>%
+  proportions(margin = 1)
+```
+
+
+&nbsp;
+
+&nbsp;
+ 
+### Using bar plots {-}
+
+We have used the bar plot for one variable before, and adding the second variable requires adding a separate "layer" to the plot.
+
+```{r}
+ggplot(titanic, aes(x = Sex, fill = Survived)) + 
+  geom_bar()
+```
+
+Now it's the first time we have color on the plot! Changing the colors is a great way to make your plot shine, but it's important to be mindful of the colors you pick. Collin (one of the other stats professors) claimed that "everybody actually uses `scale_color_brewer()` or `scale_fill_brewer()` which comes with a full suite of pre-built palettes for use with discrete variables". I do not think that's true because I have maybe used it exactly three times in my life, but the colors ain't half bad. This is a solid option if you want the plot to look good with minimal effort.
+
+```{r}
+ggplot(titanic, aes(x = Sex, fill = Survived)) + 
+  geom_bar() + 
+  scale_fill_brewer(palette = "Set2")
+```
+
+There is also an increasing trend in the statistics community to use color-blind friendly colors, and we will go over how to do that as well.
+
++ First, there's the color-blind safe palette `viridis`.
+
+```{r}
+ggplot(titanic, aes(x = Sex, fill = Survived)) + 
+  geom_bar() + 
+  scale_fill_viridis_d()
+```
+
++ More commonly, people specify their own color-blind friendly palette. Here's how you can specify the exact colors that go into the plot.
+
+```{r}
+ggplot(titanic, aes(x = Sex, fill = Survived)) + 
+  geom_bar() + 
+  scale_fill_manual(values = c(
+    "No" = "#E76F51",
+    "Yes" = "#2A9D8F"
+  ))
+```
+
+
+<div class="question-box">
+
+Question 1: 
+
++ Try adding `position = "dodge"` inside the parenthesis of `geom_bar` function. What do you notice? Which one do you prefer and why?
+
++ What do you notice when you use `palette = "Spectral"` instead of `palette = "Set2"`?
+
++ If I replace `fill = Survived` with `color = Survived`, what happens to the plot? What are some situations where you may use `fill` versus `color`?
+
++ Find a different set of categorical variables, make a bar plot that includes both variables, and describe your conclusions to the people sitting next to you.
+
+</div>
+
+
+&nbsp;
+
+&nbsp;
+
+
+### Using bar plots, but with a new fancy function {-}
+
+```{r}
+ggplot(titanic, aes(x = Sex, fill = Survived)) + 
+  facet_wrap(~ Survived) +
+  geom_bar()
+```
+
+Pay attention to what changed in the code chunk.
+
+
+`facet_wrap()` *wraps* one panel into a row of panels using the *faceting* variables of your choice. Because the `Survived` variable has two categories, one panel is divided into two. This can come in handy when there are a lot of things going on with the plot, and you are trying to clarify the plot structure. 
+
+
+<div class="question-box">
+
+Question 2: 
+
++ Currently the survivors are in blue color, and the non-survivors are in red color. What code should we change to show the color based on passenger sex instead? If you were explaining to someone who hasn't taken STA-209 before, how would you justify your choice in changing the code?
+
++ Create a `facet_wrap()`ped bar plot with `Class` and one other variable of your choosing. Describe what's going on in the plot.
+
+</div>
+
+
+
+&nbsp;
+
+&nbsp;
+
+
+## 2. One categorical and one quantitative variable {-}
+
+In the case with a single quantitative variable, we were primarily interested in seeing the distribution of a single variable within our dataset. This idea extends naturally with the addition of a categorical variable, where now we are interested in seeing the distribution of a quantitative variable within each category of a categorical variable. In this scenario, we are gonna use a different dataset. In this dataset, we will first look at the percent of PhDs for each `Category` of disciplines.
+
+```{r}
+majors <- read.csv("https://collinn.github.io/data/majors.csv")
+```
+
+
+We are kind of already an expert in finding the distribution of a quantitative variable. We also learned a few ways to add layers that could represent the categorical level.
+
++ Color
+
++ the `facet_wrap` thing
+
++ And we can probably guess that there's something else as well
+
+&nbsp;
+
+&nbsp;
+
+Turns out that you can directly specify the `y = ` variable as well. This is another way to give another "layer" to the plot.
+
+
+```{r}
+ggplot(data = majors, aes(x = Per_PhD, y = Category)) + 
+  geom_boxplot()
+```
+
+<div class="question-box">
+
+Question 3: 
+
++ Based on the boxplot, does `Per_PhD` appear to differ across `Category`? Describe the pattern you see in 1–2 sentences.
+
+</div>
+
+
+<div class="question-box">
+
+Question 4: 
+
++ Create a boxplot between `Per_PhD` and `Category`, by specifying the `Category` variable using different colors. How might you change the plot to improve its aesthetics?
+
++ Create a boxplot between `Per_PhD` and `Category`, by specifying the `Category` variable using `facet_wrap` function. How might you change the plot to improve its aesthetics?
+
++ Create a plot between `Per_PhD` and `Category` using something else other than a boxplot. How might you change the plot to improve its aesthetics?
+
+</div>
+
+
+
+
+&nbsp;
+
+&nbsp;
+
+
+
+## 3. Two quantitative variables {-}
+
+We will continue playing with the `majors` dataset. The relationship between two quantitative variables is overwhelmingly described with a **scatterplot**. Changing the order of the x and y axis will not change the relationship between the variables, though depending on our goals it often makes sense to choose one arrangement over the other. Typically, we will want our explanatory/independent variable on the x-axis, with the response/dependent variable on the y-axis.
+
+```{r}
+ggplot(data = majors, aes(x = Per_Employed, y = Bach_Med_Income)) + 
+  geom_point()
+```
+
+
+
+<div class="question-box">
+
+Question 5: 
+
+In the last section, we discussed three ways to involve a second variable into our plot:
+
++ using different colors
+
++ `facet_wrap()`
+
++ the extra `y = XXX`
+
+We just specified the `Bach_Med_Income` variable using the extra `y = XXX`. Try using the other two options to specify the `Bach_Med_Income` variable and report your findings. 
+
+</div>
+
+
+<div class="question-box">
+
+Question 6: 
+
+Find a different pair of quantitative variables in the dataset, and make a scatterplot. Adjust the range of the x-axis and y-axis (hint: type `?ggplot2::xlim` into the console and read through examples). Change the color of the dots, such that the color reflects a third variable (either categorical or quantitative).
+
+</div>
+
+
+&nbsp;
+
+&nbsp;
+
+
+
+## 4. Last things before you finish {-}
+
+
+### A brief reflection {-}
+
+<div class="question-box">
+
+Question 7: 
+
++ Now that you have made a dozen of plots. What are some features that you think are required in a ggplot? What are the features that are good-to-have? 
+
++ What are some considerations into making a good, informative plot? Alternatively, how might someone with bad intent tweak a plot?
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+### A brief taste of statistical modeling {-}
+
+We will talk about the relationship between two quantitative variables in much more detail later in **Unit 3 - Regression**, and here we will build some intuition (to get you excited!)
+
+I don't know about you, but the first thing I want to do when I see the following plot is to draw a line that goes through the dots.
+
+```{r}
+ggplot(data = majors, aes(x = Per_Employed, y = Bach_Med_Income)) + 
+  geom_point()
+```
+
+
+So here we go!
+
+```{r}
+ggplot(data = majors, aes(x = Per_Employed, y = Bach_Med_Income)) + 
+  geom_point() + 
+  geom_smooth(method = "lm", se = FALSE)
+```
+
+
+In fact, this is a **LEAST-SQUARES REGRESSION** line! This is one of the most common ways that we can quantify relationships between two variables. 
+
+Also note how you can easily add multiple modes of the plot (i.e. multiple `geom_XX`) onto the same plot, without re-specifying the parameters inside `aes()`.
+
+
+<div class="question-box">
+
+Question 8: 
+
++ If you replace `geom_point()` with `geom_line()` (which technically should have made more intuitive sense, since *line* is in the name), what do you see on the plot? What are some situations where we might need that kind of plot?
+
+</div>
+
+
+### Finally, knit the Rmd and submit to Canvas! {-}
