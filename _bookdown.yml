@@ -11,6 +11,6 @@ rmd_files: [
   '3_describe_1_variable.Rmd',
   "11_hypothesis_testing.Rmd", 
   "16_correlation.Rmd", 
-  # "Lab_1.Rmd"
+  "Lab_1.Rmd"
   ]
 output_dir: "docs"
