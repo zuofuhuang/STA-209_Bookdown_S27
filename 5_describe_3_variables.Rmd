@@ -1,0 +1,279 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+
+# Describe 3 variables
+
+
+****
+
+## In-class activity {-}
+
+## 0. Load the packages {-}
+
+```{r message=FALSE}
+library(ggplot2) # Mostly for plots
+library(dplyr) # For handling data
+```
+
+```{r echo = FALSE}
+library(patchwork)
+```
+
+&nbsp;
+
+
+## 1. Three categorical variables {-}
+
+Here comes our old friend, the `titanic` dataset, which contains only categorical variables. As before, please first copy and paste the following chunk into R to create the dataset.
+
+```{r}
+data(Titanic)
+titanic <- as.data.frame(Titanic)
+titanic <- titanic[rep(1:nrow(titanic), times = titanic$Freq), ]
+titanic$Freq <- NULL
+```
+
+### Using three-way tables {-}
+
+Similar to one-way and two-way tables, we can use the same code with little modification to create a three-way table. Because the table only has two dimensions, the third dimension has to be separated out. Note that the last category that is put inside the `table()` function is the one that gets separated out. However, as you can imagine, this looks a lot less neat than the one-way and two-way tables. In practice, this gets used fairly rarely.
+
+```{r}
+with(titanic, table(Sex, Survived, Class))
+```
+
+&nbsp;
+
+&nbsp;
+
+### Using `facet_wrap()` {-}
+
+We have briefly touched this on our lab: A natural extension from what we were doing before is to use `facet_wrap()` to separate out one of the categorical variables and then apply one of the old 2-variable tools.
+
+```{r}
+ggplot(titanic, aes(x = Class, fill = Survived)) + 
+  facet_wrap(~ Sex) + 
+  geom_bar(position = "dodge")
+```
+
+Here we introduce another `ggplot2` function `facet_grid()`; it works just as `facet_wrap()`, except it takes two categorical variables and creates a grid.
+
+```{r}
+ggplot(titanic, aes(x = Class)) + 
+  facet_grid(Survived ~ Sex) + 
+  geom_bar(position = "dodge")
+```
+
+And of course, you can add colors to this one as well:
+
+```{r}
+ggplot(titanic, aes(x = Class, fill = Class)) + 
+  facet_grid(Survived ~ Sex) + 
+  geom_bar(position = "dodge")
+```
+
+Note that you can change which is on the x-axis and which is on the y-axis by switching the order of variables inside the `facet_grid()` function.
+
+```{r}
+ggplot(titanic, aes(x = Class, fill = Class)) + 
+  facet_grid(Sex ~ Survived) + 
+  geom_bar(position = "dodge")
+```
+
+<div class="question-box">
+
+**Exercise:**
+
+1. Create a plot that involves all four categorical variables in the `titanic` dataset. What are pros and cons of a plot like this?
+
+</div>
+
+
+&nbsp;
+
+&nbsp;
+
+
+## 2. Categorical + quantitative variables {-}
+
+Besides `facet_wrap()` and `facet_grid()`, color and shape are some of the common ways to add more layers of information to the plot. And we will use them here as tools to add more variables. For the rest of the activity today, we will use `mpg` dataset, which is built into the `ggplot2` package and contains fuel economy data from 1999 to 2008 for 38 popular car models. First, copy and paste the following chunk into R to get the dataset.
+
+```{r}
+mpg <- as.data.frame(mpg)
+mpg$cyl_cat <- factor(mpg$cyl)
+
+# It's always a good idea to get a sneak peak of the data
+head(mpg)
+```
+
+&nbsp;
+
+
+We have briefly tried to add color to the scatterplot to represent a different layer of information. Again, we use `color = ` here because this dictates the color of the point itself; whereas we primarily use `fill = ` for a barplot because it controls the filling of the bar.
+
+```{r}
+ggplot(data = mpg, aes(x = displ, y = cty, color = cyl_cat)) + 
+  geom_point()
+```
+
+Note here I can also represent the `cyl` (number of cylinders) as a continuous quantitative variable. How does the plot change? This is an illustration of color being treated as either a continuous or discrete scale. 
+
+```{r}
+ggplot(data = mpg, aes(x = displ, y = cty, color = cyl)) + 
+  geom_point()
+```
+
+&nbsp;
+
+
+### Discrete color scale {-}
+
+In the plots below, we revisit some of the ways to add color in a scatterplot to represent a categorical variable, and then go over some ways to change the point itself to make the plot really shine.
+
+```{r}
+ggplot(data = mpg, aes(x = displ, y = cty, color = cyl_cat)) + 
+  geom_point() + 
+  scale_color_brewer(palette = "Spectral")
+```
+
+It's a lot of work, but you can also pass onto your own favorite colors into the plot.
+
+```{r}
+ggplot(mpg, aes(x = displ, y = cty, color = cyl_cat)) +
+  geom_point() + 
+  scale_color_manual(values = c(`4` = "steelblue", `5` = "tomato", `6` = "goldenrod1", `8` = "gray"))
+```
+
+One useful trick for making colors really pop is to change the shape aesthetic of points made by `geom_point()`. Examples of different shapes are given here, but the one we are interested in specifically is *shape 21* in the second plot below. Although this shape does have a color aesthetic, it works more like a bar plot – the color sets the outline, while fill sets the fill. This creates a nice contrast around the edge of the points.
+
+```{r}
+ggplot(mpg, aes(x = displ, y = cty, shape = cyl_cat)) +
+  geom_point()
+```
+
+```{r}
+ggplot(mpg, aes(x = displ, y = cty, fill = cyl_cat)) +
+  geom_point(shape = 21, color = "black", size = 2) +
+  scale_fill_manual(values = c(`4` = "steelblue", `5` = "tomato", `6` = "goldenrod1", `8` = "gray"))
+```
+
+&nbsp;
+
+&nbsp;
+
+
+
+### Continuous color scale {-}
+
+There are primarily two types of continuous color scales we will concern ourselves with in `ggplot`: `gradient` and `viridis`. As you can see below, the choice depends on what we are trying to demonstrate.
+
+```{r}
+g1 <- ggplot(mpg, aes(displ, hwy, color = cty)) +
+  geom_point() + 
+  scale_color_continuous(type = "gradient")
+  
+
+g2 <- ggplot(mpg, aes(displ, hwy, color = cty)) +
+  geom_point() + 
+  scale_color_continuous(type = "viridis")
+
+# The following way to arrange the plots was made possible by the "patchwork" library. By default, the plots will show up one by one.
+(g1 + g2) + 
+  plot_layout(guides = "collect") &
+  theme(legend.position = "bottom")
+```
+
+
+### *gradient*
+
+The gradient color type is pretty straight forward, though the colors are typically manually specified (which can be tricky to get to look nice). You can specify a high and low value, indicating the range of colors on which you wish to gradient. Choosing colors that are on the opposite ends of a color wheel will give you the best contrast.
+
+```{r}
+ggplot(mpg, aes(displ, hwy, color = cty)) +
+  geom_point() + 
+  scale_color_continuous(type = "gradient", high = "orange", low = "blue")
+```
+
+### *viridis*
+
+Alternatively, the `viridis` scales constitute a set of different color maps that are designed with a few thoughts in mind:
+
++ Colorful with a wide palette, making differences easy to see
+
++ Perceptually uniform, so that values close together have similar colors
+
++ Robust to colorblindness, meaning they also do well when printed in black and white
+
+You can read more about `viridis` scales here: https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html
+
+A range of different `viridis` scales are provided in `ggplot`, though their description is not particularly well documented. You can select different scales by passing an additional argument option with options available for A-H. Here are a few for illustration:
+
+```{r echo = FALSE}
+g3 <- ggplot(mpg, aes(displ, hwy, color = cty)) +
+  geom_point() + 
+  scale_color_continuous(type = "viridis", option = "A") + 
+  ggtitle("Magma")
+
+g4 <- ggplot(mpg, aes(displ, hwy, color = cty)) +
+  geom_point() + 
+  scale_color_continuous(type = "viridis", option = "D") + 
+  ggtitle("Viridis")
+
+g5 <- ggplot(mpg, aes(displ, hwy, color = cty)) +
+  geom_point() + 
+  scale_color_continuous(type = "viridis", option = "E") + 
+  ggtitle("Cividis")
+
+g6 <- ggplot(mpg, aes(displ, hwy, color = cty)) +
+  geom_point() + 
+  scale_color_continuous(type = "viridis", option = "H") + 
+  ggtitle("Turbo")
+
+(g3 + g4 + g5 + g6) +
+  plot_layout(guides = "collect") &
+  theme(legend.position = "none")
+```
+
+
+
+&nbsp;
+
+&nbsp;
+
+<div class="question-box">
+
+**Exercise:**
+
+2. Create a plot that involves one categorical and two quantitative variables in the `mpg` dataset. Briefly describe what you see from the plot.
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+
+## 3. Final remark {-}
+
+In the past few activities, we introduced some basic types of plots and aesthetics. As you may imagine, there are countless possibilities with `ggplot2` using a combination of shapes, colors, plot types, `facet_grid/wrap()` and so on. It really is a playground. 
+
+I often get asked: What type of plot should I use? In many cases, there is no single right answer, especially when multiple variables and multiple layers are involved. As long as the plot fairly represents the data and looks aesthetically pleasing (which is also subjective), it's a good plot! 
+
+
+
+
+### Finally, knit the Rmd and submit to Canvas! {-}
+
+
+

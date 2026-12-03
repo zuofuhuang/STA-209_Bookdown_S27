@@ -2,3 +2,6 @@ first-day
 intro-to-r
 describe-1-variable
 describe-2-variables
+describe-3-variables
+gradient
+viridis
