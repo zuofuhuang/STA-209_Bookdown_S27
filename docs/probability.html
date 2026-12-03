@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Lecture 6 Probability | STA-209 Applied Statistics</title>
+  <meta name="description" content="Lecture 6 Probability | STA-209 Applied Statistics" />
+  <meta name="generator" content="bookdown 0.48.1 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Lecture 6 Probability | STA-209 Applied Statistics" />
+  <meta property="og:type" content="book" />
+  
+  
+  <meta name="github-repo" content="zuofuhuang/STA-209_Bookdown_S27" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Lecture 6 Probability | STA-209 Applied Statistics" />
+  
+  
+  
+
+<meta name="author" content="Spring 2027, Grinnell College" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="describe-3-variables.html"/>
+<link rel="next" href="lab-1.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Hello!</a></li>
+<li class="chapter" data-level="" data-path="course-schedule.html"><a href="course-schedule.html"><i class="fa fa-check"></i>Course schedule</a></li>
+<li class="chapter" data-level="1" data-path="first-day.html"><a href="first-day.html"><i class="fa fa-check"></i><b>1</b> First day</a></li>
+<li class="part"><span><b>I What does data look like?</b></span></li>
+<li class="chapter" data-level="2" data-path="intro-to-r.html"><a href="intro-to-r.html"><i class="fa fa-check"></i><b>2</b> Intro to R</a></li>
+<li class="chapter" data-level="3" data-path="describe-1-variable.html"><a href="describe-1-variable.html"><i class="fa fa-check"></i><b>3</b> Describe 1 variable</a></li>
+<li class="chapter" data-level="4" data-path="describe-2-variables.html"><a href="describe-2-variables.html"><i class="fa fa-check"></i><b>4</b> Describe 2 variables</a></li>
+<li class="chapter" data-level="5" data-path="describe-3-variables.html"><a href="describe-3-variables.html"><i class="fa fa-check"></i><b>5</b> Describe 3 variables</a></li>
+<li class="chapter" data-level="6" data-path="probability.html"><a href="probability.html"><i class="fa fa-check"></i><b>6</b> Probability</a></li>
+<li class="part"><span><b>II Hypothesis testing</b></span></li>
+<li class="part"><span><b>III Regression</b></span></li>
+<li class="part"><span><b>IV Labs</b></span></li>
+<li class="chapter" data-level="" data-path="lab-1.html"><a href="lab-1.html"><i class="fa fa-check"></i>Lab 1</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">STA-209 Applied Statistics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="probability" class="section level1 hasAnchor" number="6">
+<h1><span class="header-section-number">Lecture 6</span> Probability<a href="probability.html#probability" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="learning-goals" class="section level2 unnumbered hasAnchor">
+<h2>Learning Goals<a href="probability.html#learning-goals" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left"><strong>Understand the Concept</strong></th>
+<th align="left"><strong>Apply the Concept in R</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">1. Explain what probability means <br> • Identify outcomes, events, and the sample space. <br> • Apply the basic rules of probability.</td>
+<td align="left">1. Use R to generate simple random outcomes. <br></td>
+</tr>
+<tr class="even">
+<td align="left">2. Explain conditional probability <br> • Understand that new information changes the sample space in conditional probability.</td>
+<td align="left"></td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+</div>
+<div id="terms-in-the-kingdom-of-probability" class="section level2 hasAnchor" number="6.1">
+<h2><span class="header-section-number">6.1</span> Terms in the Kingdom of Probability<a href="probability.html#terms-in-the-kingdom-of-probability" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>(This is not an actual term)</p>
+<div id="why-probability" class="section level3 unnumbered hasAnchor">
+<h3>Why probability?<a href="probability.html#why-probability" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Many questions in everyday life involve uncertainty.</p>
+<p>Examples include</p>
+<ul>
+<li>Will it rain tomorrow?</li>
+<li>Will the next customer buy coffee?</li>
+<li>Will your favorite team win tonight?</li>
+<li>If you randomly select one student in this class, what is the probability they own a pet?</li>
+</ul>
+<p>Probability provides a mathematical way to measure uncertainty.</p>
+<p>Throughout this course, probability will provide the foundation for statistical inference.</p>
+<p> </p>
+<p> </p>
+</div>
+<div id="random-experiments" class="section level3 unnumbered hasAnchor">
+<h3>Random Experiments<a href="probability.html#random-experiments" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>A <strong>random experiment</strong> is a process whose outcome cannot be predicted with certainty before it occurs.</p>
+<p>Examples include</p>
+<ul>
+<li>Flipping a coin</li>
+<li>Rolling a die</li>
+<li>Drawing a card</li>
+<li>Selecting one student at random</li>
+</ul>
+<p>Although we cannot predict the outcome, we know all possible outcomes.</p>
+<p> </p>
+<p> </p>
+</div>
+<div id="outcomes" class="section level3 unnumbered hasAnchor">
+<h3>Outcomes<a href="probability.html#outcomes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>An <strong>outcome</strong> is one possible result of a random experiment.</p>
+<div class="example-box">
+<ul>
+<li><strong>Coin flip:</strong> Heads</li>
+<li><strong>Roll a die:</strong> 4</li>
+<li><strong>Draw a card:</strong> Ace of Hearts</li>
+</ul>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="sample-space" class="section level3 unnumbered hasAnchor">
+<h3>Sample Space<a href="probability.html#sample-space" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The <strong>sample space</strong> is the set of all possible outcomes.</p>
+<p>We usually denote the sample space by</p>
+<p><span class="math display">\[
+S
+\]</span></p>
+<div class="example-box">
+<p>Flip one coin.</p>
+<p><span class="math display">\[
+S=\{H,T\}
+\]</span></p>
+</div>
+<div class="example-box">
+<p>Roll one die.</p>
+<p><span class="math display">\[
+S=\{1,2,3,4,5,6\}
+\]</span></p>
+</div>
+<div class="question-box">
+<p>Suppose we flip <strong>two coins</strong>.</p>
+<p>Take one minute and list the sample space.</p>
+<details>
+<summary>
+Click to show answer using R.
+</summary>
+<p>Order matters. There are four equally likely outcomes.</p>
+<p><span class="math display">\[
+S=\{HH,HT,TH,TT\}
+\]</span></p>
+</details>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="events" class="section level3 unnumbered hasAnchor">
+<h3>Events<a href="probability.html#events" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>An <strong>event</strong> is any collection of outcomes from the sample space.</p>
+<p>Events are usually represented by capital letters.</p>
+<div class="example-box">
+<p>Roll one die.</p>
+<p>Let</p>
+<p><span class="math display">\[
+A=\text{rolling an even number}
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+A=\{2,4,6\}
+\]</span></p>
+<p>Let</p>
+<p><span class="math display">\[
+B=\text{rolling a number greater than 4}
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+B=\{5,6\}
+\]</span></p>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="empty-set" class="section level3 unnumbered hasAnchor">
+<h3>Empty set<a href="probability.html#empty-set" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>An <strong>empty set</strong> is an event with no possible outcome.</p>
+<div class="example-box">
+<p>Roll one die.</p>
+<p>Let</p>
+<p><span class="math display">\[
+A=\text{rolling an even number}
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+A=\{2,4,6\}
+\]</span></p>
+<p>Let</p>
+<p><span class="math display">\[
+B=\text{rolling an odd number}
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+B=\{1, 3, 5\}
+\]</span></p>
+<p>A and B cannot happen at the same time, so <span class="math inline">\(A \cap B\)</span> has no possible outcome. We can write <span class="math inline">\(A \cap B = \emptyset\)</span>.</p>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="set-notation" class="section level3 unnumbered hasAnchor">
+<h3>Set notation<a href="probability.html#set-notation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li><p><span class="math inline">\(\cup\)</span> means union (<span class="math inline">\(A \cup B\)</span> means A or B, at least one is good)</p></li>
+<li><p><span class="math inline">\(\cap\)</span> means intersection (<span class="math inline">\(A \cap B\)</span> means A and B, both need to be true)</p></li>
+<li><p><span class="math inline">\(A^c\)</span> means not A</p></li>
+</ul>
+<p> </p>
+<p> </p>
+<p> </p>
+</div>
+</div>
+<div id="probability-rules" class="section level2 hasAnchor" number="6.2">
+<h2><span class="header-section-number">6.2</span> Probability Rules<a href="probability.html#probability-rules" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Many probability problems can be solved quickly using a few simple rules.</p>
+<div id="rule-0" class="section level3 unnumbered hasAnchor">
+<h3>Rule 0<a href="probability.html#rule-0" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Every probability satisfies</p>
+<p><span class="math display">\[
+0\le P(A)\le1.
+\]</span></p>
+<ul>
+<li>0 means impossible.</li>
+<li>1 means certain.</li>
+</ul>
+<p> </p>
+<p> </p>
+</div>
+<div id="rule-1-complement-rule" class="section level3 unnumbered hasAnchor">
+<h3>Rule 1: Complement Rule<a href="probability.html#rule-1-complement-rule" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Sometimes it is easier to calculate the probability that an event <strong>does not occur</strong>.</p>
+<p>If</p>
+<p><span class="math display">\[
+A^c
+\]</span></p>
+<p>is the complement of event <span class="math inline">\(A\)</span>, then</p>
+<p><span class="math display">\[
+P(A^c)=1-P(A).
+\]</span></p>
+<div class="example-box">
+<p>Roll one die.</p>
+<p>What is the probability of <strong>not</strong> rolling a 6?</p>
+<p>Instead of counting five outcomes,</p>
+<p><span class="math display">\[
+P(\text{not }6)
+=
+1-\frac16
+=
+\frac56.
+\]</span></p>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="rule-2-addition-rule-for-mutually-exclusive-events" class="section level3 unnumbered hasAnchor">
+<h3>Rule 2: Addition Rule for Mutually Exclusive Events<a href="probability.html#rule-2-addition-rule-for-mutually-exclusive-events" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Two events are <strong>mutually exclusive</strong> if they cannot happen at the same time.</p>
+<p>Examples</p>
+<ul>
+<li>Rolling a 2 and a 5</li>
+<li>Drawing both a King and a Queen on one draw</li>
+</ul>
+<p>For mutually exclusive events,</p>
+<p><span class="math display">\[
+P(A\cup B)
+=
+P(A)+P(B).
+\]</span></p>
+<div class="example-box">
+<p>Roll one die.</p>
+<p>Find</p>
+<p><span class="math display">\[
+P(2\text{ or }5).
+\]</span></p>
+<p>Since the events cannot occur together,</p>
+<p><span class="math display">\[
+P(2\text{ or }5)
+=
+\frac16+\frac16
+=
+\frac13.
+\]</span></p>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="rule-3-general-addition-rule" class="section level3 unnumbered hasAnchor">
+<h3>Rule 3: General Addition Rule<a href="probability.html#rule-3-general-addition-rule" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Sometimes events overlap.</p>
+<p>If we simply add the probabilities, we count the overlap twice.</p>
+<p>To avoid double-counting,</p>
+<p><span class="math display">\[
+P(A\cup B)
+=
+P(A)
++
+P(B)
+-
+P(A\cap B).
+\]</span></p>
+<div class="example-box">
+<p>Roll one die.</p>
+<p>Let</p>
+<p><span class="math display">\[
+A=\text{even}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+B=\text{greater than 3}.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+A=\{2,4,6\}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+B=\{4,5,6\}.
+\]</span></p>
+<p>Notice that 4 and 6 belong to both events. Therefore,</p>
+<p><span class="math display">\[
+P(A)
+=
+\frac36,
+\]</span></p>
+<p><span class="math display">\[
+P(B)
+=
+\frac36,
+\]</span></p>
+<p><span class="math display">\[
+P(A\cap B)
+=
+\frac26.
+\]</span></p>
+<p>So,</p>
+<p><span class="math display">\[
+P(A\cup B)
+=
+\frac36
++
+\frac36
+-
+\frac26
+=
+\frac46
+=
+\frac23.
+\]</span></p>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="rule-4-independence" class="section level3 unnumbered hasAnchor">
+<h3>Rule 4: Independence<a href="probability.html#rule-4-independence" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><span class="math display">\[P(A \cap B) = P(A \text{ and } B) = P(A) \times P(B)\]</span> if <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are independent.</p>
+<ul>
+<li><p><span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are independent if <span class="math inline">\(B\)</span> occurring does not affect the probability of <span class="math inline">\(A\)</span> occurring.</p></li>
+<li><p>Draw a card from a deck. If I tell you the card is a Heart, does it change the possibility that the card is Ace?</p></li>
+</ul>
+<p> </p>
+<p> </p>
+<p> </p>
+</div>
+</div>
+<div id="r-and-probability" class="section level2 hasAnchor" number="6.3">
+<h2><span class="header-section-number">6.3</span> R and Probability<a href="probability.html#r-and-probability" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>R can generate random outcomes for us.</p>
+<p>Roll a die ten times.</p>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="probability.html#cb75-1" tabindex="-1"></a><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">size =</span> <span class="dv">10</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>##  [1] 6 1 4 1 1 2 1 5 4 4</code></pre>
+<p>Flip a coin twenty times.</p>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="probability.html#cb77-1" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;H&quot;</span>,<span class="st">&quot;T&quot;</span>), <span class="at">size =</span> <span class="dv">20</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb77-2"><a href="probability.html#cb77-2" tabindex="-1"></a>results</span></code></pre></div>
+<pre><code>##  [1] &quot;H&quot; &quot;H&quot; &quot;T&quot; &quot;H&quot; &quot;H&quot; &quot;T&quot; &quot;H&quot; &quot;T&quot; &quot;T&quot; &quot;T&quot; &quot;T&quot; &quot;H&quot; &quot;T&quot; &quot;H&quot; &quot;T&quot; &quot;H&quot; &quot;T&quot; &quot;T&quot; &quot;H&quot;
+## [20] &quot;T&quot;</code></pre>
+<p>Count the number of Heads and Tails.</p>
+<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="probability.html#cb79-1" tabindex="-1"></a><span class="fu">table</span>(results)</span></code></pre></div>
+<pre><code>## results
+##  H  T 
+##  9 11</code></pre>
+<p>Notice that your answers will differ from your classmates’ answers. Randomness naturally produces variation.</p>
+<p> </p>
+<p>A natural consideration is “Well, I got this answer the last time I run it, but it’s not showing up. You gotta believe me!”. So it’s important to be able to reproduce our work. To this end, we have the <code>set.seed()</code> function. You can specify the seed (a positive integer) inside the parenthesis, and put it before any code that has variability.</p>
+<p>Run this code, what do you see?</p>
+<div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="probability.html#cb81-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb81-2"><a href="probability.html#cb81-2" tabindex="-1"></a></span>
+<span id="cb81-3"><a href="probability.html#cb81-3" tabindex="-1"></a><span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;H&quot;</span>,<span class="st">&quot;T&quot;</span>), <span class="at">size =</span> <span class="dv">20</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb81-4"><a href="probability.html#cb81-4" tabindex="-1"></a></span>
+<span id="cb81-5"><a href="probability.html#cb81-5" tabindex="-1"></a><span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;H&quot;</span>,<span class="st">&quot;T&quot;</span>), <span class="at">size =</span> <span class="dv">20</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p>How about you run this?</p>
+<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="probability.html#cb82-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb82-2"><a href="probability.html#cb82-2" tabindex="-1"></a></span>
+<span id="cb82-3"><a href="probability.html#cb82-3" tabindex="-1"></a><span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;H&quot;</span>,<span class="st">&quot;T&quot;</span>), <span class="at">size =</span> <span class="dv">20</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb82-4"><a href="probability.html#cb82-4" tabindex="-1"></a></span>
+<span id="cb82-5"><a href="probability.html#cb82-5" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb82-6"><a href="probability.html#cb82-6" tabindex="-1"></a></span>
+<span id="cb82-7"><a href="probability.html#cb82-7" tabindex="-1"></a><span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;H&quot;</span>,<span class="st">&quot;T&quot;</span>), <span class="at">size =</span> <span class="dv">20</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p>How about this? What do you conclude?</p>
+<div class="sourceCode" id="cb83"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb83-1"><a href="probability.html#cb83-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb83-2"><a href="probability.html#cb83-2" tabindex="-1"></a></span>
+<span id="cb83-3"><a href="probability.html#cb83-3" tabindex="-1"></a><span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;H&quot;</span>,<span class="st">&quot;T&quot;</span>), <span class="at">size =</span> <span class="dv">20</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb83-4"><a href="probability.html#cb83-4" tabindex="-1"></a></span>
+<span id="cb83-5"><a href="probability.html#cb83-5" tabindex="-1"></a><span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;H&quot;</span>,<span class="st">&quot;T&quot;</span>), <span class="at">size =</span> <span class="dv">20</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb83-6"><a href="probability.html#cb83-6" tabindex="-1"></a></span>
+<span id="cb83-7"><a href="probability.html#cb83-7" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb83-8"><a href="probability.html#cb83-8" tabindex="-1"></a></span>
+<span id="cb83-9"><a href="probability.html#cb83-9" tabindex="-1"></a><span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;H&quot;</span>,<span class="st">&quot;T&quot;</span>), <span class="at">size =</span> <span class="dv">20</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb83-10"><a href="probability.html#cb83-10" tabindex="-1"></a></span>
+<span id="cb83-11"><a href="probability.html#cb83-11" tabindex="-1"></a><span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;H&quot;</span>,<span class="st">&quot;T&quot;</span>), <span class="at">size =</span> <span class="dv">20</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p> </p>
+<p> </p>
+<p> </p>
+</div>
+<div id="conditional-probability" class="section level2 hasAnchor" number="6.4">
+<h2><span class="header-section-number">6.4</span> Conditional Probability<a href="probability.html#conditional-probability" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>So far, every probability problem has been based on the <strong>entire sample space</strong>.</p>
+<p>But what happens if we receive <strong>new information</strong>?</p>
+<p>Sometimes, new information eliminates some outcomes from the sample space. Once the sample space changes, the probability may also change.</p>
+<p>In this section, we will see how probabilities change when additional information becomes available.</p>
+<p> </p>
+<div id="example-1-the-two-children-problem" class="section level3 unnumbered hasAnchor">
+<h3>Example 1: The Two Children Problem<a href="probability.html#example-1-the-two-children-problem" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>A family has two children.</p>
+<p>You are told that <strong>at least one of them is a boy.</strong></p>
+<p>Assuming each child is equally likely to be a boy or a girl, what is the probability that <strong>both children are boys?</strong></p>
+<p>Take one minute to think about your answer. Then discuss with your neighbor.</p>
+<p><strong>Do not calculate yet.</strong></p>
+<p>Vote for one answer.</p>
+<ul>
+<li>A. 1/4</li>
+<li>B. 1/3</li>
+<li>C. 1/2</li>
+<li>D. 2/3</li>
+</ul>
+<p> </p>
+<p> </p>
+<div id="discussion" class="section level4 unnumbered hasAnchor">
+<h4>Discussion<a href="probability.html#discussion" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Many people choose <strong>1/2</strong>.</p>
+<p>Why?</p>
+<p>Spend one minute discussing <strong>why</strong> someone might believe the answer is 1/2.</p>
+<p>There is a very reasonable argument for that answer.</p>
+<p> </p>
+<p> </p>
+</div>
+<div id="solving-the-problem" class="section level4 unnumbered hasAnchor">
+<h4>Solving the Problem<a href="probability.html#solving-the-problem" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>To solve this problem, we first write down the complete sample space.</p>
+<p>Assume that</p>
+<ul>
+<li>each child is equally likely to be a boy or a girl,</li>
+</ul>
+<p>The possible outcomes are <span class="math inline">\(S=\{BB,BG,GB,GG\}\)</span>. Each outcome is equally likely.</p>
+<p>Now incorporate the new information.</p>
+<blockquote>
+<p>At least one child is a boy.</p>
+</blockquote>
+<p>Which outcome is no longer possible?</p>
+<p>Clearly, <span class="math inline">\(GG\)</span> cannot occur. Therefore, the new sample space becomes <span class="math inline">\(S=\{BB,BG,GB\}\)</span>. Notice that there are now <strong>three</strong> equally likely outcomes. Only one of these outcomes contains two boys.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+P(\text{Both boys }|\text{ At least one boy})
+=
+\frac13.
+\]</span></p>
+<p> </p>
+<p> </p>
+</div>
+<div id="why-isnt-the-answer-12" class="section level4 unnumbered hasAnchor">
+<h4>Why Isn’t the Answer 1/2?<a href="probability.html#why-isnt-the-answer-12" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Many students argue:</p>
+<blockquote>
+<p>“If one child is already known to be a boy, then the other child must be either a boy or a girl.”</p>
+</blockquote>
+<p>This reasoning ignores <strong>how the information was obtained</strong>.</p>
+<p>The statement</p>
+<blockquote>
+<p>“At least one child is a boy”</p>
+</blockquote>
+<p>does <strong>not</strong> tell us which child is the boy.</p>
+<p>There are still three equally likely families:</p>
+<ul>
+<li>BB</li>
+<li>BG</li>
+<li>GB</li>
+</ul>
+<p>Only one satisfies the event “both children are boys.”</p>
+</div>
+<div id="the-key-idea" class="section level4 unnumbered hasAnchor">
+<h4>The Key Idea<a href="probability.html#the-key-idea" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>The probability changed because the <strong>sample space changed</strong>.</p>
+<p>Originally,</p>
+<p><span class="math display">\[
+S=\{BB,BG,GB,GG\}
+\]</span></p>
+<p>After learning that at least one child is a boy,</p>
+<p><span class="math display">\[
+S=\{BB,BG,GB\}
+\]</span></p>
+<p>The denominator changed from 4 to 3.</p>
+<p>This is the fundamental idea behind <strong>conditional probability</strong>.</p>
+<blockquote>
+<p><strong>Conditional probability is simply probability calculated using a new sample space.</strong></p>
+</blockquote>
+<p> </p>
+<p> </p>
+</div>
+</div>
+<div id="example-2" class="section level3 unnumbered hasAnchor">
+<h3>Example 2<a href="probability.html#example-2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>A card is drawn from a standard deck.</p>
+<p>Suppose you are told</p>
+<blockquote>
+<p>The card is a face card.</p>
+</blockquote>
+<p>What is the probability that it is a king?</p>
+<div id="solution" class="section level4 unnumbered hasAnchor">
+<h4>Solution<a href="probability.html#solution" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Originally, there are 52 possible cards. However, after learning that the card is a face card, only the face cards remain.</p>
+<p>There are 4 Kings, 4 Queens, 4 Jacks for a total of 12 possible cards.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+P(\text{King}|\text{Face Card})
+=
+\frac4{12}
+=
+\frac13.
+\]</span></p>
+<p>Again, notice that the denominator changed because the sample space changed.</p>
+<p> </p>
+<p> </p>
+</div>
+</div>
+<div id="example-3-a-table" class="section level3 unnumbered hasAnchor">
+<h3>Example 3: A table<a href="probability.html#example-3-a-table" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Suppose a survey of 100 students produced the following results.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th align="right">Coffee</th>
+<th align="right">Tea</th>
+<th align="right">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Freshmen</td>
+<td align="right">30</td>
+<td align="right">20</td>
+<td align="right">50</td>
+</tr>
+<tr class="even">
+<td>Sophomores</td>
+<td align="right">25</td>
+<td align="right">25</td>
+<td align="right">50</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td align="right">55</td>
+<td align="right">45</td>
+<td align="right">100</td>
+</tr>
+</tbody>
+</table>
+<p>Suppose we randomly select one student.</p>
+<div id="step-1" class="section level4 unnumbered hasAnchor">
+<h4>Step 1<a href="probability.html#step-1" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Find</p>
+<p><span class="math display">\[
+P(\text{Tea})
+\]</span></p>
+<details>
+<summary>
+Click to show answer using R.
+</summary>
+<p>There are 45 students who prefer tea. Therefore,</p>
+<p><span class="math display">\[
+P(\text{Tea})
+=
+\frac{45}{100}
+=
+0.45.
+\]</span></p>
+</details>
+<p> </p>
+<p> </p>
+</div>
+<div id="step-2" class="section level4 unnumbered hasAnchor">
+<h4>Step 2<a href="probability.html#step-2" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Now suppose we learn that the student is a <strong>freshman</strong>.</p>
+<p>Find</p>
+<p><span class="math display">\[
+P(\text{Tea}|\text{Freshman}).
+\]</span></p>
+<details>
+<summary>
+Click to show answer using R.
+</summary>
+<p>Once we know the student is a freshman, only the freshman row remains. There are 50 freshmen, and 20 prefer tea. Therefore,</p>
+<p><span class="math display">\[
+P(\text{Tea}|\text{Freshman})
+=
+\frac{20}{50}
+=
+0.40.
+\]</span></p>
+<p>Notice again that the denominator changed.</p>
+</details>
+<p> </p>
+<p> </p>
+</div>
+</div>
+<div id="definition-of-conditional-probability" class="section level3 unnumbered hasAnchor">
+<h3>Definition of conditional probability<a href="probability.html#definition-of-conditional-probability" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Suppose</p>
+<ul>
+<li><span class="math inline">\(A\)</span> is the event of interest.</li>
+<li><span class="math inline">\(B\)</span> is the information we already know.</li>
+</ul>
+<p>Then the conditional probability of <span class="math inline">\(A\)</span> given <span class="math inline">\(B\)</span> is</p>
+<p><span class="math display">\[
+P(A|B)
+=
+\frac{P(A\cap B)}
+{P(B)},
+\]</span></p>
+<p>given that</p>
+<p><span class="math display">\[
+P(B)&gt;0.
+\]</span></p>
+<p>Interpretation:</p>
+<ul>
+<li>The denominator restricts us to outcomes in <span class="math inline">\(B\)</span>.</li>
+<li>The numerator counts the outcomes that satisfy <strong>both</strong> <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>.</li>
+</ul>
+<p> </p>
+<p> </p>
+</div>
+<div id="using-the-formula-to-solve-example-3" class="section level3 unnumbered hasAnchor">
+<h3>Using the Formula to solve Example 3<a href="probability.html#using-the-formula-to-solve-example-3" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Using the student survey,</p>
+<p>let</p>
+<ul>
+<li><span class="math inline">\(A=\)</span> prefers tea</li>
+<li><span class="math inline">\(B=\)</span> freshman</li>
+</ul>
+<p>Then</p>
+<p><span class="math display">\[
+P(A\cap B)
+=
+\frac{20}{100},
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+P(B)
+=
+\frac{50}{100}.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+P(A|B)
+=
+\frac{20/100}{50/100}
+=
+\frac{20}{50}
+=
+0.40.
+\]</span></p>
+<p>Notice that this agrees exactly with the answer obtained directly from the table.</p>
+<p>The formula simply formalizes what we have already been doing by changing the sample space.</p>
+<p> </p>
+<p> </p>
+<p> </p>
+</div>
+</div>
+<div id="the-monty-hall-problem" class="section level2 hasAnchor" number="6.5">
+<h2><span class="header-section-number">6.5</span> The Monty Hall Problem<a href="probability.html#the-monty-hall-problem" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Let’s finish today with one of the most famous probability puzzles.</p>
+<p>Suppose you are a contestant on a game show. There are three closed doors.</p>
+<ul>
+<li>Behind one door is a new car.</li>
+<li>Behind the other two doors are goats.</li>
+</ul>
+<p>You choose one of the three doors.</p>
+<p>At this point, the probability that you selected the car is</p>
+<p><span class="math display">\[
+P(\text{Car behind your chosen door})=\frac13.
+\]</span></p>
+<p>The probability that the car is behind one of the other two doors is</p>
+<p><span class="math display">\[
+\frac23.
+\]</span></p>
+<p>Now the game gets interesting. The host knows where the car is hidden. Before opening your chosen door, the host opens one of the other two doors and reveals a goat. Suppose you originally chose Door 1, and the host opens Door 3. Only two unopened doors remain.</p>
+<ul>
+<li>Door 1 (your original choice)</li>
+<li>Door 2</li>
+</ul>
+<p> </p>
+<p> </p>
+<div id="vote" class="section level3 unnumbered hasAnchor">
+<h3>Vote<a href="probability.html#vote" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Discuss the following question with your neighbor.</p>
+<blockquote>
+<p>If you want to maximize your chance of winning the car, should you stay with Door 1 or switch to Door 2?</p>
+</blockquote>
+<p>Vote for one of the following answers. Do not look up the answer online.</p>
+<ul>
+<li>Stay</li>
+<li>Switch</li>
+<li>It doesn’t matter</li>
+</ul>
+<p> </p>
+<p> </p>
+</div>
+<div id="write" class="section level3 unnumbered hasAnchor">
+<h3>Write<a href="probability.html#write" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="question-box">
+<p>In your R Markdown document, write down the rationale for your choice. Think about what we learned today:</p>
+<ul>
+<li>Did the host’s action provide new information?</li>
+<li>Did the sample space change after a goat was revealed?</li>
+<li>If the sample space changed, should the probabilities also change?</li>
+</ul>
+</div>
+</div>
+<div id="finally-knit-the-rmd-and-submit-to-canvas-4" class="section level3 unnumbered hasAnchor">
+<h3>Finally, knit the Rmd and submit to Canvas!<a href="probability.html#finally-knit-the-rmd-and-submit-to-canvas-4" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+
+</div>
+</div>
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="describe-3-variables.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="lab-1.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "chapter",
+    "scroll_highlight": true
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

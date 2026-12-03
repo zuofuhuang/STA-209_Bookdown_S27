@@ -29,10 +29,11 @@ Follow Zuofu on the screen:
   
   + Work on the R Markdown document
 
-
 ****
 
-## In-class activity {-}
+<span style="font-size: 28px; font-weight: bold;"> In-class Activity </span>
+
+****
 
 
 ### 1. Create a new Rmd and knit! {-}

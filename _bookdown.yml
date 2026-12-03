@@ -11,6 +11,7 @@ rmd_files: [
   '3_describe_1_variable.Rmd',
   '4_describe_2_variables.Rmd',
   '5_describe_3_variables.Rmd',
+  '6_probability.Rmd',
   "11_hypothesis_testing.Rmd", 
   "16_correlation.Rmd", 
   "Lab_1.Rmd"

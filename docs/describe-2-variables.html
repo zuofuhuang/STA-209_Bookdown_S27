@@ -145,6 +145,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="3" data-path="describe-1-variable.html"><a href="describe-1-variable.html"><i class="fa fa-check"></i><b>3</b> Describe 1 variable</a></li>
 <li class="chapter" data-level="4" data-path="describe-2-variables.html"><a href="describe-2-variables.html"><i class="fa fa-check"></i><b>4</b> Describe 2 variables</a></li>
 <li class="chapter" data-level="5" data-path="describe-3-variables.html"><a href="describe-3-variables.html"><i class="fa fa-check"></i><b>5</b> Describe 3 variables</a></li>
+<li class="chapter" data-level="6" data-path="probability.html"><a href="probability.html"><i class="fa fa-check"></i><b>6</b> Probability</a></li>
 <li class="part"><span><b>II Hypothesis testing</b></span></li>
 <li class="part"><span><b>III Regression</b></span></li>
 <li class="part"><span><b>IV Labs</b></span></li>
@@ -169,26 +170,23 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="describe-2-variables" class="section level1 hasAnchor" number="4">
 <h1><span class="header-section-number">Lecture 4</span> Describe 2 variables<a href="describe-2-variables.html#describe-2-variables" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <hr />
-<div id="in-class-activity-2" class="section level2 unnumbered hasAnchor">
-<h2>In-class activity<a href="describe-2-variables.html#in-class-activity-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-</div>
-<div id="load-the-packages" class="section level2 unnumbered hasAnchor">
-<h2>0. Load the packages!<a href="describe-2-variables.html#load-the-packages" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="describe-2-variables.html#cb34-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co"># Mostly for plots</span></span>
-<span id="cb34-2"><a href="describe-2-variables.html#cb34-2" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># For handling data</span></span></code></pre></div>
+<p><span style="font-size: 28px; font-weight: bold;"> In-class Activity </span></p>
+<hr />
+<p><span style="font-size: 28px; font-weight: bold;"> Load the packages! </span></p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="describe-2-variables.html#cb35-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co"># Mostly for plots</span></span>
+<span id="cb35-2"><a href="describe-2-variables.html#cb35-2" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># For handling data</span></span></code></pre></div>
 <p> </p>
-</div>
-<div id="two-categorical-variables" class="section level2 unnumbered hasAnchor">
-<h2>1. Two categorical variables<a href="describe-2-variables.html#two-categorical-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="two-categorical-variables" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Two categorical variables<a href="describe-2-variables.html#two-categorical-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>To learn how to deal with two categorical variables, we will continue with the <code>Titanic</code> dataset built into R. The dataset provides information on the fate of the passengers on the fatal maiden voyage of the ocean liner Titanic summarized according to economic status (class), sex, age, and survival. See <code>?Titanic</code> for more details.</p>
 <p>Same as last time, copy the following into an R chunk and run the code to turn <code>titanic</code> into a data frame.</p>
-<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="describe-2-variables.html#cb35-1" tabindex="-1"></a><span class="fu">data</span>(Titanic)</span>
-<span id="cb35-2"><a href="describe-2-variables.html#cb35-2" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(Titanic)</span>
-<span id="cb35-3"><a href="describe-2-variables.html#cb35-3" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> titanic[<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(titanic), <span class="at">times =</span> titanic<span class="sc">$</span>Freq), ]</span>
-<span id="cb35-4"><a href="describe-2-variables.html#cb35-4" tabindex="-1"></a>titanic<span class="sc">$</span>Freq <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb35-5"><a href="describe-2-variables.html#cb35-5" tabindex="-1"></a></span>
-<span id="cb35-6"><a href="describe-2-variables.html#cb35-6" tabindex="-1"></a><span class="do">## head() shows us the first 6 rows of a data.frame</span></span>
-<span id="cb35-7"><a href="describe-2-variables.html#cb35-7" tabindex="-1"></a><span class="fu">head</span>(titanic)</span></code></pre></div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="describe-2-variables.html#cb36-1" tabindex="-1"></a><span class="fu">data</span>(Titanic)</span>
+<span id="cb36-2"><a href="describe-2-variables.html#cb36-2" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(Titanic)</span>
+<span id="cb36-3"><a href="describe-2-variables.html#cb36-3" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> titanic[<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(titanic), <span class="at">times =</span> titanic<span class="sc">$</span>Freq), ]</span>
+<span id="cb36-4"><a href="describe-2-variables.html#cb36-4" tabindex="-1"></a>titanic<span class="sc">$</span>Freq <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb36-5"><a href="describe-2-variables.html#cb36-5" tabindex="-1"></a></span>
+<span id="cb36-6"><a href="describe-2-variables.html#cb36-6" tabindex="-1"></a><span class="do">## head() shows us the first 6 rows of a data.frame</span></span>
+<span id="cb36-7"><a href="describe-2-variables.html#cb36-7" tabindex="-1"></a><span class="fu">head</span>(titanic)</span></code></pre></div>
 <pre><code>##     Class  Sex   Age Survived
 ## 3     3rd Male Child       No
 ## 3.1   3rd Male Child       No
@@ -200,15 +198,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="using-two-way-tables" class="section level3 unnumbered hasAnchor">
 <h3>Using two-way tables<a href="describe-2-variables.html#using-two-way-tables" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>In R, this can be done by passing each of the two vectors in as arguments, with the first vector becoming the rows and the second becoming the column.</p>
-<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="describe-2-variables.html#cb37-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Sex, titanic<span class="sc">$</span>Survived)</span></code></pre></div>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="describe-2-variables.html#cb38-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Sex, titanic<span class="sc">$</span>Survived)</span></code></pre></div>
 <pre><code>##         
 ##            No  Yes
 ##   Male   1364  367
 ##   Female  126  344</code></pre>
 <p> </p>
 <p>Of course, we can get the sum of each row and column using the same <code>addmargins()</code> function.</p>
-<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="describe-2-variables.html#cb39-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Sex, titanic<span class="sc">$</span>Survived) <span class="sc">%&gt;%</span></span>
-<span id="cb39-2"><a href="describe-2-variables.html#cb39-2" tabindex="-1"></a>  <span class="fu">addmargins</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="describe-2-variables.html#cb40-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Sex, titanic<span class="sc">$</span>Survived) <span class="sc">%&gt;%</span></span>
+<span id="cb40-2"><a href="describe-2-variables.html#cb40-2" tabindex="-1"></a>  <span class="fu">addmargins</span>()</span></code></pre></div>
 <pre><code>##         
 ##            No  Yes  Sum
 ##   Male   1364  367 1731
@@ -216,15 +214,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ##   Sum    1490  711 2201</code></pre>
 <p> </p>
 <p>Just as before, we can add the proportions in there too, but we gotta be a little careful. By default, <code>proportions()</code> on a two-way table returns absolute proportions, calculated by dividing each of the entries in the two-way table by its total of 2201. This table of proportions tells us, for example, that of all of the passengers who were on the Titanic, 62% of them were males who died.</p>
-<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="describe-2-variables.html#cb41-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Sex, titanic<span class="sc">$</span>Survived) <span class="sc">%&gt;%</span></span>
-<span id="cb41-2"><a href="describe-2-variables.html#cb41-2" tabindex="-1"></a>  <span class="fu">proportions</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="describe-2-variables.html#cb42-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Sex, titanic<span class="sc">$</span>Survived) <span class="sc">%&gt;%</span></span>
+<span id="cb42-2"><a href="describe-2-variables.html#cb42-2" tabindex="-1"></a>  <span class="fu">proportions</span>()</span></code></pre></div>
 <pre><code>##         
 ##                  No        Yes
 ##   Male   0.61971831 0.16674239
 ##   Female 0.05724671 0.15629259</code></pre>
 <p>If we would like proportions to be taken within the row, we can pass an extra argument called <code>margin()</code> to the <code>proportions()</code> function. In <code>R</code>, 1 refers to rows and 2 refers to columns: in order to compute a table of proportions conditional on the row variable (meaning that proportions are taken within the row). For a peace of mind, we can always roughly add up the rows and columns and see if that equals 1.</p>
-<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="describe-2-variables.html#cb43-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Sex, titanic<span class="sc">$</span>Survived) <span class="sc">%&gt;%</span></span>
-<span id="cb43-2"><a href="describe-2-variables.html#cb43-2" tabindex="-1"></a>  <span class="fu">proportions</span>(<span class="at">margin =</span> <span class="dv">1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="describe-2-variables.html#cb44-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Sex, titanic<span class="sc">$</span>Survived) <span class="sc">%&gt;%</span></span>
+<span id="cb44-2"><a href="describe-2-variables.html#cb44-2" tabindex="-1"></a>  <span class="fu">proportions</span>(<span class="at">margin =</span> <span class="dv">1</span>)</span></code></pre></div>
 <pre><code>##         
 ##                 No       Yes
 ##   Male   0.7879838 0.2120162
@@ -235,32 +233,32 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="using-bar-plots-1" class="section level3 unnumbered hasAnchor">
 <h3>Using bar plots<a href="describe-2-variables.html#using-bar-plots-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We have used the bar plot for one variable before, and adding the second variable requires adding a separate “layer” to the plot.</p>
-<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="describe-2-variables.html#cb45-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Sex, <span class="at">fill =</span> Survived)) <span class="sc">+</span> </span>
-<span id="cb45-2"><a href="describe-2-variables.html#cb45-2" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-32-1.png" alt="" width="672" /></p>
-<p>Now it’s the first time we have color on the plot! Changing the colors is a great way to make your plot shine, but it’s important to be mindful of the colors you pick. Collin (one of the other stats professors) claimed that “everybody actually uses <code>scale_color_brewer()</code> or <code>scale_fill_brewer()</code> which comes with a full suite of pre-built palettes for use with discrete variables”. I do not think that’s true because I have maybe used it exactly three times in my life, but the colors ain’t half bad. This is a solid option if you want the plot to look good with minimal effort.</p>
 <div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="describe-2-variables.html#cb46-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Sex, <span class="at">fill =</span> Survived)) <span class="sc">+</span> </span>
-<span id="cb46-2"><a href="describe-2-variables.html#cb46-2" tabindex="-1"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span> </span>
-<span id="cb46-3"><a href="describe-2-variables.html#cb46-3" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">&quot;Set2&quot;</span>)</span></code></pre></div>
+<span id="cb46-2"><a href="describe-2-variables.html#cb46-2" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-33-1.png" alt="" width="672" /></p>
+<p>Now it’s the first time we have color on the plot! Changing the colors is a great way to make your plot shine, but it’s important to be mindful of the colors you pick. Collin (one of the other stats professors) claimed that “everybody actually uses <code>scale_color_brewer()</code> or <code>scale_fill_brewer()</code> which comes with a full suite of pre-built palettes for use with discrete variables”. I do not think that’s true because I have maybe used it exactly three times in my life, but the colors ain’t half bad. This is a solid option if you want the plot to look good with minimal effort.</p>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="describe-2-variables.html#cb47-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Sex, <span class="at">fill =</span> Survived)) <span class="sc">+</span> </span>
+<span id="cb47-2"><a href="describe-2-variables.html#cb47-2" tabindex="-1"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span> </span>
+<span id="cb47-3"><a href="describe-2-variables.html#cb47-3" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">&quot;Set2&quot;</span>)</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-34-1.png" alt="" width="672" /></p>
 <p>There is also an increasing trend in the statistics community to use color-blind friendly colors, and we will go over how to do that as well.</p>
 <ul>
 <li>First, there’s the color-blind safe palette <code>viridis</code>.</li>
 </ul>
-<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="describe-2-variables.html#cb47-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Sex, <span class="at">fill =</span> Survived)) <span class="sc">+</span> </span>
-<span id="cb47-2"><a href="describe-2-variables.html#cb47-2" tabindex="-1"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span> </span>
-<span id="cb47-3"><a href="describe-2-variables.html#cb47-3" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_d</span>()</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-34-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="describe-2-variables.html#cb48-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Sex, <span class="at">fill =</span> Survived)) <span class="sc">+</span> </span>
+<span id="cb48-2"><a href="describe-2-variables.html#cb48-2" tabindex="-1"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span> </span>
+<span id="cb48-3"><a href="describe-2-variables.html#cb48-3" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_d</span>()</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-35-1.png" alt="" width="672" /></p>
 <ul>
 <li>More commonly, people specify their own color-blind friendly palette. Here’s how you can specify the exact colors that go into the plot.</li>
 </ul>
-<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="describe-2-variables.html#cb48-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Sex, <span class="at">fill =</span> Survived)) <span class="sc">+</span> </span>
-<span id="cb48-2"><a href="describe-2-variables.html#cb48-2" tabindex="-1"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span> </span>
-<span id="cb48-3"><a href="describe-2-variables.html#cb48-3" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb48-4"><a href="describe-2-variables.html#cb48-4" tabindex="-1"></a>    <span class="st">&quot;No&quot;</span> <span class="ot">=</span> <span class="st">&quot;#E76F51&quot;</span>,</span>
-<span id="cb48-5"><a href="describe-2-variables.html#cb48-5" tabindex="-1"></a>    <span class="st">&quot;Yes&quot;</span> <span class="ot">=</span> <span class="st">&quot;#2A9D8F&quot;</span></span>
-<span id="cb48-6"><a href="describe-2-variables.html#cb48-6" tabindex="-1"></a>  ))</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-35-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="describe-2-variables.html#cb49-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Sex, <span class="at">fill =</span> Survived)) <span class="sc">+</span> </span>
+<span id="cb49-2"><a href="describe-2-variables.html#cb49-2" tabindex="-1"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span> </span>
+<span id="cb49-3"><a href="describe-2-variables.html#cb49-3" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb49-4"><a href="describe-2-variables.html#cb49-4" tabindex="-1"></a>    <span class="st">&quot;No&quot;</span> <span class="ot">=</span> <span class="st">&quot;#E76F51&quot;</span>,</span>
+<span id="cb49-5"><a href="describe-2-variables.html#cb49-5" tabindex="-1"></a>    <span class="st">&quot;Yes&quot;</span> <span class="ot">=</span> <span class="st">&quot;#2A9D8F&quot;</span></span>
+<span id="cb49-6"><a href="describe-2-variables.html#cb49-6" tabindex="-1"></a>  ))</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-36-1.png" alt="" width="672" /></p>
 <div class="question-box">
 <p><strong>Question 1:</strong></p>
 <ul>
@@ -275,10 +273,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="using-bar-plots-but-with-a-new-fancy-function" class="section level3 unnumbered hasAnchor">
 <h3>Using bar plots, but with a new fancy function<a href="describe-2-variables.html#using-bar-plots-but-with-a-new-fancy-function" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="describe-2-variables.html#cb49-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Sex, <span class="at">fill =</span> Survived)) <span class="sc">+</span> </span>
-<span id="cb49-2"><a href="describe-2-variables.html#cb49-2" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Survived) <span class="sc">+</span></span>
-<span id="cb49-3"><a href="describe-2-variables.html#cb49-3" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-36-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="describe-2-variables.html#cb50-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Sex, <span class="at">fill =</span> Survived)) <span class="sc">+</span> </span>
+<span id="cb50-2"><a href="describe-2-variables.html#cb50-2" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Survived) <span class="sc">+</span></span>
+<span id="cb50-3"><a href="describe-2-variables.html#cb50-3" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-37-1.png" alt="" width="672" /></p>
 <p>Pay attention to what changed in the code chunk.</p>
 <p><code>facet_wrap()</code> <em>wraps</em> one panel into a row of panels using the <em>faceting</em> variables of your choice. Because the <code>Survived</code> variable has two categories, one panel is divided into two. This can come in handy when there are a lot of things going on with the plot, and you are trying to clarify the plot structure.</p>
 <div class="question-box">
@@ -291,10 +289,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p> </p>
 </div>
 </div>
-<div id="one-categorical-and-one-quantitative-variable" class="section level2 unnumbered hasAnchor">
-<h2>2. One categorical and one quantitative variable<a href="describe-2-variables.html#one-categorical-and-one-quantitative-variable" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="one-categorical-and-one-quantitative-variable" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> One categorical and one quantitative variable<a href="describe-2-variables.html#one-categorical-and-one-quantitative-variable" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>In the case with a single quantitative variable, we were primarily interested in seeing the distribution of a single variable within our dataset. This idea extends naturally with the addition of a categorical variable, where now we are interested in seeing the distribution of a quantitative variable within each category of a categorical variable. In this scenario, we are gonna use a different dataset. In this dataset, we will first look at the percent of PhDs for each <code>Category</code> of disciplines.</p>
-<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="describe-2-variables.html#cb50-1" tabindex="-1"></a>majors <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://collinn.github.io/data/majors.csv&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="describe-2-variables.html#cb51-1" tabindex="-1"></a>majors <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://collinn.github.io/data/majors.csv&quot;</span>)</span></code></pre></div>
 <p>We are kind of already an expert in finding the distribution of a quantitative variable. We also learned a few ways to add layers that could represent the categorical level.</p>
 <ul>
 <li><p>Color</p></li>
@@ -304,9 +302,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p> </p>
 <p> </p>
 <p>Turns out that you can directly specify the <code>y =</code> variable as well. This is another way to give another “layer” to the plot.</p>
-<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="describe-2-variables.html#cb51-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> majors, <span class="fu">aes</span>(<span class="at">x =</span> Per_PhD, <span class="at">y =</span> Category)) <span class="sc">+</span> </span>
-<span id="cb51-2"><a href="describe-2-variables.html#cb51-2" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-38-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="describe-2-variables.html#cb52-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> majors, <span class="fu">aes</span>(<span class="at">x =</span> Per_PhD, <span class="at">y =</span> Category)) <span class="sc">+</span> </span>
+<span id="cb52-2"><a href="describe-2-variables.html#cb52-2" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-39-1.png" alt="" width="672" /></p>
 <div class="question-box">
 <p><strong>Question 3:</strong></p>
 <ul>
@@ -323,12 +321,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p> </p>
 <p> </p>
 </div>
-<div id="two-quantitative-variables" class="section level2 unnumbered hasAnchor">
-<h2>3. Two quantitative variables<a href="describe-2-variables.html#two-quantitative-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="two-quantitative-variables" class="section level2 hasAnchor" number="4.3">
+<h2><span class="header-section-number">4.3</span> Two quantitative variables<a href="describe-2-variables.html#two-quantitative-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>We will continue playing with the <code>majors</code> dataset. The relationship between two quantitative variables is overwhelmingly described with a <strong>scatterplot</strong>. Changing the order of the x and y axis will not change the relationship between the variables, though depending on our goals it often makes sense to choose one arrangement over the other. Typically, we will want our explanatory/independent variable on the x-axis, with the response/dependent variable on the y-axis.</p>
-<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="describe-2-variables.html#cb52-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> majors, <span class="fu">aes</span>(<span class="at">x =</span> Per_Employed, <span class="at">y =</span> Bach_Med_Income)) <span class="sc">+</span> </span>
-<span id="cb52-2"><a href="describe-2-variables.html#cb52-2" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-39-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="describe-2-variables.html#cb53-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> majors, <span class="fu">aes</span>(<span class="at">x =</span> Per_Employed, <span class="at">y =</span> Bach_Med_Income)) <span class="sc">+</span> </span>
+<span id="cb53-2"><a href="describe-2-variables.html#cb53-2" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-40-1.png" alt="" width="672" /></p>
 <div class="question-box">
 <p><strong>Question 5:</strong></p>
 <p>In the last section, we discussed three ways to involve a second variable into our plot:</p>
@@ -346,8 +344,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p> </p>
 <p> </p>
 </div>
-<div id="last-things-before-you-finish" class="section level2 unnumbered hasAnchor">
-<h2>4. Last things before you finish<a href="describe-2-variables.html#last-things-before-you-finish" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="last-things-before-you-finish" class="section level2 hasAnchor" number="4.4">
+<h2><span class="header-section-number">4.4</span> Last things before you finish<a href="describe-2-variables.html#last-things-before-you-finish" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="a-brief-reflection" class="section level3 unnumbered hasAnchor">
 <h3>A brief reflection<a href="describe-2-variables.html#a-brief-reflection" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="question-box">
@@ -364,15 +362,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h3>A brief taste of statistical modeling<a href="describe-2-variables.html#a-brief-taste-of-statistical-modeling" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We will talk about the relationship between two quantitative variables in much more detail later in <strong>Unit 3 - Regression</strong>, and here we will build some intuition (to get you excited!)</p>
 <p>I don’t know about you, but the first thing I want to do when I see the following plot is to draw a line that goes through the dots.</p>
-<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="describe-2-variables.html#cb53-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> majors, <span class="fu">aes</span>(<span class="at">x =</span> Per_Employed, <span class="at">y =</span> Bach_Med_Income)) <span class="sc">+</span> </span>
-<span id="cb53-2"><a href="describe-2-variables.html#cb53-2" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-40-1.png" alt="" width="672" /></p>
-<p>So here we go!</p>
 <div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="describe-2-variables.html#cb54-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> majors, <span class="fu">aes</span>(<span class="at">x =</span> Per_Employed, <span class="at">y =</span> Bach_Med_Income)) <span class="sc">+</span> </span>
-<span id="cb54-2"><a href="describe-2-variables.html#cb54-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb54-3"><a href="describe-2-variables.html#cb54-3" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
-<pre><code>## `geom_smooth()` using formula = &#39;y ~ x&#39;</code></pre>
+<span id="cb54-2"><a href="describe-2-variables.html#cb54-2" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-41-1.png" alt="" width="672" /></p>
+<p>So here we go!</p>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="describe-2-variables.html#cb55-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> majors, <span class="fu">aes</span>(<span class="at">x =</span> Per_Employed, <span class="at">y =</span> Bach_Med_Income)) <span class="sc">+</span> </span>
+<span id="cb55-2"><a href="describe-2-variables.html#cb55-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb55-3"><a href="describe-2-variables.html#cb55-3" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<pre><code>## `geom_smooth()` using formula = &#39;y ~ x&#39;</code></pre>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-42-1.png" alt="" width="672" /></p>
 <p>In fact, this is a <strong>LEAST-SQUARES REGRESSION</strong> line! This is one of the most common ways that we can quantify relationships between two variables.</p>
 <p>Also note how you can easily add multiple modes of the plot (i.e. multiple <code>geom_XX</code>) onto the same plot, without re-specifying the parameters inside <code>aes()</code>.</p>
 <div class="question-box">

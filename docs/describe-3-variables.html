@@ -30,7 +30,7 @@
   
   
 <link rel="prev" href="describe-2-variables.html"/>
-<link rel="next" href="lab-1.html"/>
+<link rel="next" href="probability.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -145,6 +145,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="3" data-path="describe-1-variable.html"><a href="describe-1-variable.html"><i class="fa fa-check"></i><b>3</b> Describe 1 variable</a></li>
 <li class="chapter" data-level="4" data-path="describe-2-variables.html"><a href="describe-2-variables.html"><i class="fa fa-check"></i><b>4</b> Describe 2 variables</a></li>
 <li class="chapter" data-level="5" data-path="describe-3-variables.html"><a href="describe-3-variables.html"><i class="fa fa-check"></i><b>5</b> Describe 3 variables</a></li>
+<li class="chapter" data-level="6" data-path="probability.html"><a href="probability.html"><i class="fa fa-check"></i><b>6</b> Probability</a></li>
 <li class="part"><span><b>II Hypothesis testing</b></span></li>
 <li class="part"><span><b>III Regression</b></span></li>
 <li class="part"><span><b>IV Labs</b></span></li>
@@ -169,26 +170,23 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="describe-3-variables" class="section level1 hasAnchor" number="5">
 <h1><span class="header-section-number">Lecture 5</span> Describe 3 variables<a href="describe-3-variables.html#describe-3-variables" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <hr />
-<div id="in-class-activity-3" class="section level2 unnumbered hasAnchor">
-<h2>In-class activity<a href="describe-3-variables.html#in-class-activity-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-</div>
-<div id="load-the-packages-1" class="section level2 unnumbered hasAnchor">
-<h2>0. Load the packages<a href="describe-3-variables.html#load-the-packages-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="describe-3-variables.html#cb56-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co"># Mostly for plots</span></span>
-<span id="cb56-2"><a href="describe-3-variables.html#cb56-2" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># For handling data</span></span></code></pre></div>
+<p><span style="font-size: 28px; font-weight: bold;"> In-class Activity </span></p>
+<hr />
+<p><span style="font-size: 28px; font-weight: bold;"> Load the packages! </span></p>
+<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="describe-3-variables.html#cb57-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co"># Mostly for plots</span></span>
+<span id="cb57-2"><a href="describe-3-variables.html#cb57-2" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># For handling data</span></span></code></pre></div>
 <p> </p>
-</div>
-<div id="three-categorical-variables" class="section level2 unnumbered hasAnchor">
-<h2>1. Three categorical variables<a href="describe-3-variables.html#three-categorical-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="three-categorical-variables" class="section level2 hasAnchor" number="5.1">
+<h2><span class="header-section-number">5.1</span> Three categorical variables<a href="describe-3-variables.html#three-categorical-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Here comes our old friend, the <code>titanic</code> dataset, which contains only categorical variables. As before, please first copy and paste the following chunk into R to create the dataset.</p>
-<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="describe-3-variables.html#cb57-1" tabindex="-1"></a><span class="fu">data</span>(Titanic)</span>
-<span id="cb57-2"><a href="describe-3-variables.html#cb57-2" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(Titanic)</span>
-<span id="cb57-3"><a href="describe-3-variables.html#cb57-3" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> titanic[<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(titanic), <span class="at">times =</span> titanic<span class="sc">$</span>Freq), ]</span>
-<span id="cb57-4"><a href="describe-3-variables.html#cb57-4" tabindex="-1"></a>titanic<span class="sc">$</span>Freq <span class="ot">&lt;-</span> <span class="cn">NULL</span></span></code></pre></div>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="describe-3-variables.html#cb58-1" tabindex="-1"></a><span class="fu">data</span>(Titanic)</span>
+<span id="cb58-2"><a href="describe-3-variables.html#cb58-2" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(Titanic)</span>
+<span id="cb58-3"><a href="describe-3-variables.html#cb58-3" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> titanic[<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(titanic), <span class="at">times =</span> titanic<span class="sc">$</span>Freq), ]</span>
+<span id="cb58-4"><a href="describe-3-variables.html#cb58-4" tabindex="-1"></a>titanic<span class="sc">$</span>Freq <span class="ot">&lt;-</span> <span class="cn">NULL</span></span></code></pre></div>
 <div id="using-three-way-tables" class="section level3 unnumbered hasAnchor">
 <h3>Using three-way tables<a href="describe-3-variables.html#using-three-way-tables" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Similar to one-way and two-way tables, we can use the same code with little modification to create a three-way table. Because the table only has two dimensions, the third dimension has to be separated out. Note that the last category that is put inside the <code>table()</code> function is the one that gets separated out. However, as you can imagine, this looks a lot less neat than the one-way and two-way tables. In practice, this gets used fairly rarely.</p>
-<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="describe-3-variables.html#cb58-1" tabindex="-1"></a><span class="fu">with</span>(titanic, <span class="fu">table</span>(Sex, Survived, Class))</span></code></pre></div>
+<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="describe-3-variables.html#cb59-1" tabindex="-1"></a><span class="fu">with</span>(titanic, <span class="fu">table</span>(Sex, Survived, Class))</span></code></pre></div>
 <pre><code>## , , Class = 1st
 ## 
 ##         Survived
@@ -222,25 +220,25 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="using-facet_wrap" class="section level3 unnumbered hasAnchor">
 <h3>Using <code>facet_wrap()</code><a href="describe-3-variables.html#using-facet_wrap" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We have briefly touched this on our lab: A natural extension from what we were doing before is to use <code>facet_wrap()</code> to separate out one of the categorical variables and then apply one of the old 2-variable tools.</p>
-<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="describe-3-variables.html#cb60-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Class, <span class="at">fill =</span> Survived)) <span class="sc">+</span> </span>
-<span id="cb60-2"><a href="describe-3-variables.html#cb60-2" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Sex) <span class="sc">+</span> </span>
-<span id="cb60-3"><a href="describe-3-variables.html#cb60-3" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">&quot;dodge&quot;</span>)</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-46-1.png" alt="" width="672" /></p>
-<p>Here we introduce another <code>ggplot2</code> function <code>facet_grid()</code>; it works just as <code>facet_wrap()</code>, except it takes two categorical variables and creates a grid.</p>
-<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="describe-3-variables.html#cb61-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Class)) <span class="sc">+</span> </span>
-<span id="cb61-2"><a href="describe-3-variables.html#cb61-2" tabindex="-1"></a>  <span class="fu">facet_grid</span>(Survived <span class="sc">~</span> Sex) <span class="sc">+</span> </span>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="describe-3-variables.html#cb61-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Class, <span class="at">fill =</span> Survived)) <span class="sc">+</span> </span>
+<span id="cb61-2"><a href="describe-3-variables.html#cb61-2" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Sex) <span class="sc">+</span> </span>
 <span id="cb61-3"><a href="describe-3-variables.html#cb61-3" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">&quot;dodge&quot;</span>)</span></code></pre></div>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-47-1.png" alt="" width="672" /></p>
-<p>And of course, you can add colors to this one as well:</p>
-<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="describe-3-variables.html#cb62-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Class, <span class="at">fill =</span> Class)) <span class="sc">+</span> </span>
+<p>Here we introduce another <code>ggplot2</code> function <code>facet_grid()</code>; it works just as <code>facet_wrap()</code>, except it takes two categorical variables and creates a grid.</p>
+<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="describe-3-variables.html#cb62-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Class)) <span class="sc">+</span> </span>
 <span id="cb62-2"><a href="describe-3-variables.html#cb62-2" tabindex="-1"></a>  <span class="fu">facet_grid</span>(Survived <span class="sc">~</span> Sex) <span class="sc">+</span> </span>
 <span id="cb62-3"><a href="describe-3-variables.html#cb62-3" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">&quot;dodge&quot;</span>)</span></code></pre></div>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-48-1.png" alt="" width="672" /></p>
-<p>Note that you can change which is on the x-axis and which is on the y-axis by switching the order of variables inside the <code>facet_grid()</code> function.</p>
+<p>And of course, you can add colors to this one as well:</p>
 <div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="describe-3-variables.html#cb63-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Class, <span class="at">fill =</span> Class)) <span class="sc">+</span> </span>
-<span id="cb63-2"><a href="describe-3-variables.html#cb63-2" tabindex="-1"></a>  <span class="fu">facet_grid</span>(Sex <span class="sc">~</span> Survived) <span class="sc">+</span> </span>
+<span id="cb63-2"><a href="describe-3-variables.html#cb63-2" tabindex="-1"></a>  <span class="fu">facet_grid</span>(Survived <span class="sc">~</span> Sex) <span class="sc">+</span> </span>
 <span id="cb63-3"><a href="describe-3-variables.html#cb63-3" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">&quot;dodge&quot;</span>)</span></code></pre></div>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-49-1.png" alt="" width="672" /></p>
+<p>Note that you can change which is on the x-axis and which is on the y-axis by switching the order of variables inside the <code>facet_grid()</code> function.</p>
+<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="describe-3-variables.html#cb64-1" tabindex="-1"></a><span class="fu">ggplot</span>(titanic, <span class="fu">aes</span>(<span class="at">x =</span> Class, <span class="at">fill =</span> Class)) <span class="sc">+</span> </span>
+<span id="cb64-2"><a href="describe-3-variables.html#cb64-2" tabindex="-1"></a>  <span class="fu">facet_grid</span>(Sex <span class="sc">~</span> Survived) <span class="sc">+</span> </span>
+<span id="cb64-3"><a href="describe-3-variables.html#cb64-3" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">&quot;dodge&quot;</span>)</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-50-1.png" alt="" width="672" /></p>
 <div class="question-box">
 <p><strong>Exercise:</strong></p>
 <ol style="list-style-type: decimal">
@@ -251,14 +249,14 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p> </p>
 </div>
 </div>
-<div id="categorical-quantitative-variables" class="section level2 unnumbered hasAnchor">
-<h2>2. Categorical + quantitative variables<a href="describe-3-variables.html#categorical-quantitative-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="categorical-quantitative-variables" class="section level2 hasAnchor" number="5.2">
+<h2><span class="header-section-number">5.2</span> Categorical + quantitative variables<a href="describe-3-variables.html#categorical-quantitative-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Besides <code>facet_wrap()</code> and <code>facet_grid()</code>, color and shape are some of the common ways to add more layers of information to the plot. And we will use them here as tools to add more variables. For the rest of the activity today, we will use <code>mpg</code> dataset, which is built into the <code>ggplot2</code> package and contains fuel economy data from 1999 to 2008 for 38 popular car models. First, copy and paste the following chunk into R to get the dataset.</p>
-<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="describe-3-variables.html#cb64-1" tabindex="-1"></a>mpg <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(mpg)</span>
-<span id="cb64-2"><a href="describe-3-variables.html#cb64-2" tabindex="-1"></a>mpg<span class="sc">$</span>cyl_cat <span class="ot">&lt;-</span> <span class="fu">factor</span>(mpg<span class="sc">$</span>cyl)</span>
-<span id="cb64-3"><a href="describe-3-variables.html#cb64-3" tabindex="-1"></a></span>
-<span id="cb64-4"><a href="describe-3-variables.html#cb64-4" tabindex="-1"></a><span class="co"># It&#39;s always a good idea to get a sneak peak of the data</span></span>
-<span id="cb64-5"><a href="describe-3-variables.html#cb64-5" tabindex="-1"></a><span class="fu">head</span>(mpg)</span></code></pre></div>
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="describe-3-variables.html#cb65-1" tabindex="-1"></a>mpg <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(mpg)</span>
+<span id="cb65-2"><a href="describe-3-variables.html#cb65-2" tabindex="-1"></a>mpg<span class="sc">$</span>cyl_cat <span class="ot">&lt;-</span> <span class="fu">factor</span>(mpg<span class="sc">$</span>cyl)</span>
+<span id="cb65-3"><a href="describe-3-variables.html#cb65-3" tabindex="-1"></a></span>
+<span id="cb65-4"><a href="describe-3-variables.html#cb65-4" tabindex="-1"></a><span class="co"># It&#39;s always a good idea to get a sneak peak of the data</span></span>
+<span id="cb65-5"><a href="describe-3-variables.html#cb65-5" tabindex="-1"></a><span class="fu">head</span>(mpg)</span></code></pre></div>
 <pre><code>##   manufacturer model displ year cyl      trans drv cty hwy fl   class cyl_cat
 ## 1         audi    a4   1.8 1999   4   auto(l5)   f  18  29  p compact       4
 ## 2         audi    a4   1.8 1999   4 manual(m5)   f  21  29  p compact       4
@@ -268,65 +266,65 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 6         audi    a4   2.8 1999   6 manual(m5)   f  18  26  p compact       6</code></pre>
 <p> </p>
 <p>We have briefly tried to add color to the scatterplot to represent a different layer of information. Again, we use <code>color =</code> here because this dictates the color of the point itself; whereas we primarily use <code>fill =</code> for a barplot because it controls the filling of the bar.</p>
-<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="describe-3-variables.html#cb66-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">color =</span> cyl_cat)) <span class="sc">+</span> </span>
-<span id="cb66-2"><a href="describe-3-variables.html#cb66-2" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-51-1.png" alt="" width="672" /></p>
-<p>Note here I can also represent the <code>cyl</code> (number of cylinders) as a continuous quantitative variable. How does the plot change? This is an illustration of color being treated as either a continuous or discrete scale.</p>
-<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="describe-3-variables.html#cb67-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">color =</span> cyl)) <span class="sc">+</span> </span>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="describe-3-variables.html#cb67-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">color =</span> cyl_cat)) <span class="sc">+</span> </span>
 <span id="cb67-2"><a href="describe-3-variables.html#cb67-2" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-52-1.png" alt="" width="672" /></p>
+<p>Note here I can also represent the <code>cyl</code> (number of cylinders) as a continuous quantitative variable. How does the plot change? This is an illustration of color being treated as either a continuous or discrete scale.</p>
+<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="describe-3-variables.html#cb68-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">color =</span> cyl)) <span class="sc">+</span> </span>
+<span id="cb68-2"><a href="describe-3-variables.html#cb68-2" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-53-1.png" alt="" width="672" /></p>
 <p> </p>
 <div id="discrete-color-scale" class="section level3 unnumbered hasAnchor">
 <h3>Discrete color scale<a href="describe-3-variables.html#discrete-color-scale" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>In the plots below, we revisit some of the ways to add color in a scatterplot to represent a categorical variable, and then go over some ways to change the point itself to make the plot really shine.</p>
-<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="describe-3-variables.html#cb68-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">color =</span> cyl_cat)) <span class="sc">+</span> </span>
-<span id="cb68-2"><a href="describe-3-variables.html#cb68-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb68-3"><a href="describe-3-variables.html#cb68-3" tabindex="-1"></a>  <span class="fu">scale_color_brewer</span>(<span class="at">palette =</span> <span class="st">&quot;Spectral&quot;</span>)</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-53-1.png" alt="" width="672" /></p>
-<p>It’s a lot of work, but you can also pass onto your own favorite colors into the plot.</p>
-<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="describe-3-variables.html#cb69-1" tabindex="-1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">color =</span> cyl_cat)) <span class="sc">+</span></span>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="describe-3-variables.html#cb69-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">color =</span> cyl_cat)) <span class="sc">+</span> </span>
 <span id="cb69-2"><a href="describe-3-variables.html#cb69-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb69-3"><a href="describe-3-variables.html#cb69-3" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">4</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;steelblue&quot;</span>, <span class="st">`</span><span class="at">5</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;tomato&quot;</span>, <span class="st">`</span><span class="at">6</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;goldenrod1&quot;</span>, <span class="st">`</span><span class="at">8</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;gray&quot;</span>))</span></code></pre></div>
+<span id="cb69-3"><a href="describe-3-variables.html#cb69-3" tabindex="-1"></a>  <span class="fu">scale_color_brewer</span>(<span class="at">palette =</span> <span class="st">&quot;Spectral&quot;</span>)</span></code></pre></div>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-54-1.png" alt="" width="672" /></p>
-<p>One useful trick for making colors really pop is to change the shape aesthetic of points made by <code>geom_point()</code>. Examples of different shapes are given here, but the one we are interested in specifically is <em>shape 21</em> in the second plot below. Although this shape does have a color aesthetic, it works more like a bar plot – the color sets the outline, while fill sets the fill. This creates a nice contrast around the edge of the points.</p>
-<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="describe-3-variables.html#cb70-1" tabindex="-1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">shape =</span> cyl_cat)) <span class="sc">+</span></span>
-<span id="cb70-2"><a href="describe-3-variables.html#cb70-2" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div>
+<p>It’s a lot of work, but you can also pass onto your own favorite colors into the plot.</p>
+<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="describe-3-variables.html#cb70-1" tabindex="-1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">color =</span> cyl_cat)) <span class="sc">+</span></span>
+<span id="cb70-2"><a href="describe-3-variables.html#cb70-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb70-3"><a href="describe-3-variables.html#cb70-3" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">4</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;steelblue&quot;</span>, <span class="st">`</span><span class="at">5</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;tomato&quot;</span>, <span class="st">`</span><span class="at">6</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;goldenrod1&quot;</span>, <span class="st">`</span><span class="at">8</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;gray&quot;</span>))</span></code></pre></div>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-55-1.png" alt="" width="672" /></p>
-<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="describe-3-variables.html#cb71-1" tabindex="-1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">fill =</span> cyl_cat)) <span class="sc">+</span></span>
-<span id="cb71-2"><a href="describe-3-variables.html#cb71-2" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">shape =</span> <span class="dv">21</span>, <span class="at">color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb71-3"><a href="describe-3-variables.html#cb71-3" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">4</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;steelblue&quot;</span>, <span class="st">`</span><span class="at">5</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;tomato&quot;</span>, <span class="st">`</span><span class="at">6</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;goldenrod1&quot;</span>, <span class="st">`</span><span class="at">8</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;gray&quot;</span>))</span></code></pre></div>
+<p>One useful trick for making colors really pop is to change the shape aesthetic of points made by <code>geom_point()</code>. Examples of different shapes are given here, but the one we are interested in specifically is <em>shape 21</em> in the second plot below. Although this shape does have a color aesthetic, it works more like a bar plot – the color sets the outline, while fill sets the fill. This creates a nice contrast around the edge of the points.</p>
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="describe-3-variables.html#cb71-1" tabindex="-1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">shape =</span> cyl_cat)) <span class="sc">+</span></span>
+<span id="cb71-2"><a href="describe-3-variables.html#cb71-2" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-56-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="describe-3-variables.html#cb72-1" tabindex="-1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> cty, <span class="at">fill =</span> cyl_cat)) <span class="sc">+</span></span>
+<span id="cb72-2"><a href="describe-3-variables.html#cb72-2" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">shape =</span> <span class="dv">21</span>, <span class="at">color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb72-3"><a href="describe-3-variables.html#cb72-3" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">4</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;steelblue&quot;</span>, <span class="st">`</span><span class="at">5</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;tomato&quot;</span>, <span class="st">`</span><span class="at">6</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;goldenrod1&quot;</span>, <span class="st">`</span><span class="at">8</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;gray&quot;</span>))</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-57-1.png" alt="" width="672" /></p>
 <p> </p>
 <p> </p>
 </div>
 <div id="continuous-color-scale" class="section level3 unnumbered hasAnchor">
 <h3>Continuous color scale<a href="describe-3-variables.html#continuous-color-scale" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>There are primarily two types of continuous color scales we will concern ourselves with in <code>ggplot</code>: <code>gradient</code> and <code>viridis</code>. As you can see below, the choice depends on what we are trying to demonstrate.</p>
-<div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="describe-3-variables.html#cb72-1" tabindex="-1"></a>g1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, hwy, <span class="at">color =</span> cty)) <span class="sc">+</span></span>
-<span id="cb72-2"><a href="describe-3-variables.html#cb72-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb72-3"><a href="describe-3-variables.html#cb72-3" tabindex="-1"></a>  <span class="fu">scale_color_continuous</span>(<span class="at">type =</span> <span class="st">&quot;gradient&quot;</span>)</span>
-<span id="cb72-4"><a href="describe-3-variables.html#cb72-4" tabindex="-1"></a>  </span>
-<span id="cb72-5"><a href="describe-3-variables.html#cb72-5" tabindex="-1"></a></span>
-<span id="cb72-6"><a href="describe-3-variables.html#cb72-6" tabindex="-1"></a>g2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, hwy, <span class="at">color =</span> cty)) <span class="sc">+</span></span>
-<span id="cb72-7"><a href="describe-3-variables.html#cb72-7" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb72-8"><a href="describe-3-variables.html#cb72-8" tabindex="-1"></a>  <span class="fu">scale_color_continuous</span>(<span class="at">type =</span> <span class="st">&quot;viridis&quot;</span>)</span>
-<span id="cb72-9"><a href="describe-3-variables.html#cb72-9" tabindex="-1"></a></span>
-<span id="cb72-10"><a href="describe-3-variables.html#cb72-10" tabindex="-1"></a><span class="co"># The following way to arrange the plots was made possible by the &quot;patchwork&quot; library. By default, the plots will show up one by one.</span></span>
-<span id="cb72-11"><a href="describe-3-variables.html#cb72-11" tabindex="-1"></a>(g1 <span class="sc">+</span> g2) <span class="sc">+</span> </span>
-<span id="cb72-12"><a href="describe-3-variables.html#cb72-12" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">guides =</span> <span class="st">&quot;collect&quot;</span>) <span class="sc">&amp;</span></span>
-<span id="cb72-13"><a href="describe-3-variables.html#cb72-13" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>)</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-57-1.png" alt="" width="672" /></p>
-</div>
-<div id="gradient" class="section level3 hasAnchor" number="5.0.1">
-<h3><span class="header-section-number">5.0.1</span> <em>gradient</em><a href="describe-3-variables.html#gradient" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>The gradient color type is pretty straight forward, though the colors are typically manually specified (which can be tricky to get to look nice). You can specify a high and low value, indicating the range of colors on which you wish to gradient. Choosing colors that are on the opposite ends of a color wheel will give you the best contrast.</p>
-<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="describe-3-variables.html#cb73-1" tabindex="-1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, hwy, <span class="at">color =</span> cty)) <span class="sc">+</span></span>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="describe-3-variables.html#cb73-1" tabindex="-1"></a>g1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, hwy, <span class="at">color =</span> cty)) <span class="sc">+</span></span>
 <span id="cb73-2"><a href="describe-3-variables.html#cb73-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb73-3"><a href="describe-3-variables.html#cb73-3" tabindex="-1"></a>  <span class="fu">scale_color_continuous</span>(<span class="at">type =</span> <span class="st">&quot;gradient&quot;</span>, <span class="at">high =</span> <span class="st">&quot;orange&quot;</span>, <span class="at">low =</span> <span class="st">&quot;blue&quot;</span>)</span></code></pre></div>
+<span id="cb73-3"><a href="describe-3-variables.html#cb73-3" tabindex="-1"></a>  <span class="fu">scale_color_continuous</span>(<span class="at">type =</span> <span class="st">&quot;gradient&quot;</span>)</span>
+<span id="cb73-4"><a href="describe-3-variables.html#cb73-4" tabindex="-1"></a>  </span>
+<span id="cb73-5"><a href="describe-3-variables.html#cb73-5" tabindex="-1"></a></span>
+<span id="cb73-6"><a href="describe-3-variables.html#cb73-6" tabindex="-1"></a>g2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, hwy, <span class="at">color =</span> cty)) <span class="sc">+</span></span>
+<span id="cb73-7"><a href="describe-3-variables.html#cb73-7" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb73-8"><a href="describe-3-variables.html#cb73-8" tabindex="-1"></a>  <span class="fu">scale_color_continuous</span>(<span class="at">type =</span> <span class="st">&quot;viridis&quot;</span>)</span>
+<span id="cb73-9"><a href="describe-3-variables.html#cb73-9" tabindex="-1"></a></span>
+<span id="cb73-10"><a href="describe-3-variables.html#cb73-10" tabindex="-1"></a><span class="co"># The following way to arrange the plots was made possible by the &quot;patchwork&quot; library. By default, the plots will show up one by one.</span></span>
+<span id="cb73-11"><a href="describe-3-variables.html#cb73-11" tabindex="-1"></a>(g1 <span class="sc">+</span> g2) <span class="sc">+</span> </span>
+<span id="cb73-12"><a href="describe-3-variables.html#cb73-12" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">guides =</span> <span class="st">&quot;collect&quot;</span>) <span class="sc">&amp;</span></span>
+<span id="cb73-13"><a href="describe-3-variables.html#cb73-13" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>)</span></code></pre></div>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-58-1.png" alt="" width="672" /></p>
 </div>
-<div id="viridis" class="section level3 hasAnchor" number="5.0.2">
-<h3><span class="header-section-number">5.0.2</span> <em>viridis</em><a href="describe-3-variables.html#viridis" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="gradient" class="section level3 unnumbered hasAnchor">
+<h3><em>gradient</em><a href="describe-3-variables.html#gradient" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The gradient color type is pretty straight forward, though the colors are typically manually specified (which can be tricky to get to look nice). You can specify a high and low value, indicating the range of colors on which you wish to gradient. Choosing colors that are on the opposite ends of a color wheel will give you the best contrast.</p>
+<div class="sourceCode" id="cb74"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb74-1"><a href="describe-3-variables.html#cb74-1" tabindex="-1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, hwy, <span class="at">color =</span> cty)) <span class="sc">+</span></span>
+<span id="cb74-2"><a href="describe-3-variables.html#cb74-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb74-3"><a href="describe-3-variables.html#cb74-3" tabindex="-1"></a>  <span class="fu">scale_color_continuous</span>(<span class="at">type =</span> <span class="st">&quot;gradient&quot;</span>, <span class="at">high =</span> <span class="st">&quot;orange&quot;</span>, <span class="at">low =</span> <span class="st">&quot;blue&quot;</span>)</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-59-1.png" alt="" width="672" /></p>
+</div>
+<div id="viridis" class="section level3 unnumbered hasAnchor">
+<h3><em>viridis</em><a href="describe-3-variables.html#viridis" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Alternatively, the <code>viridis</code> scales constitute a set of different color maps that are designed with a few thoughts in mind:</p>
 <ul>
 <li><p>Colorful with a wide palette, making differences easy to see</p></li>
@@ -335,7 +333,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul>
 <p>You can read more about <code>viridis</code> scales here: <a href="https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html" class="uri">https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html</a></p>
 <p>A range of different <code>viridis</code> scales are provided in <code>ggplot</code>, though their description is not particularly well documented. You can select different scales by passing an additional argument option with options available for A-H. Here are a few for illustration:</p>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-59-1.png" alt="" width="672" /></p>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-60-1.png" alt="" width="672" /></p>
 <p> </p>
 <p> </p>
 <div class="question-box">
@@ -348,8 +346,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p> </p>
 </div>
 </div>
-<div id="final-remark" class="section level2 unnumbered hasAnchor">
-<h2>3. Final remark<a href="describe-3-variables.html#final-remark" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="final-remark" class="section level2 hasAnchor" number="5.3">
+<h2><span class="header-section-number">5.3</span> Final remark<a href="describe-3-variables.html#final-remark" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>In the past few activities, we introduced some basic types of plots and aesthetics. As you may imagine, there are countless possibilities with <code>ggplot2</code> using a combination of shapes, colors, plot types, <code>facet_grid/wrap()</code> and so on. It really is a playground.</p>
 <p>I often get asked: What type of plot should I use? In many cases, there is no single right answer, especially when multiple variables and multiple layers are involved. As long as the plot fairly represents the data and looks aesthetically pleasing (which is also subjective), it’s a good plot!</p>
 <div id="finally-knit-the-rmd-and-submit-to-canvas-3" class="section level3 unnumbered hasAnchor">
@@ -358,24 +356,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 </div>
 </div>
-
-
-
-</div>
-
-
-
-</div>
-
-
-
             </section>
 
           </div>
         </div>
       </div>
 <a href="describe-2-variables.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="lab-1.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="probability.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>

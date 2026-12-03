@@ -145,6 +145,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="3" data-path="describe-1-variable.html"><a href="describe-1-variable.html"><i class="fa fa-check"></i><b>3</b> Describe 1 variable</a></li>
 <li class="chapter" data-level="4" data-path="describe-2-variables.html"><a href="describe-2-variables.html"><i class="fa fa-check"></i><b>4</b> Describe 2 variables</a></li>
 <li class="chapter" data-level="5" data-path="describe-3-variables.html"><a href="describe-3-variables.html"><i class="fa fa-check"></i><b>5</b> Describe 3 variables</a></li>
+<li class="chapter" data-level="6" data-path="probability.html"><a href="probability.html"><i class="fa fa-check"></i><b>6</b> Probability</a></li>
 <li class="part"><span><b>II Hypothesis testing</b></span></li>
 <li class="part"><span><b>III Regression</b></span></li>
 <li class="part"><span><b>IV Labs</b></span></li>
@@ -169,24 +170,24 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="describe-1-variable" class="section level1 hasAnchor" number="3">
 <h1><span class="header-section-number">Lecture 3</span> Describe 1 variable<a href="describe-1-variable.html#describe-1-variable" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <hr />
-<div id="in-class-activity-1" class="section level2 unnumbered hasAnchor">
-<h2>In-class activity<a href="describe-1-variable.html#in-class-activity-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-</div>
-<div id="categorical-variable" class="section level2 unnumbered hasAnchor">
-<h2>1. Categorical Variable<a href="describe-1-variable.html#categorical-variable" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span style="font-size: 28px; font-weight: bold;"> In-class Activity </span></p>
+<hr />
+<p><span style="font-size: 28px; font-weight: bold;"> Load the packages! </span></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="describe-1-variable.html#cb9-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co"># Mostly for plots</span></span>
+<span id="cb9-2"><a href="describe-1-variable.html#cb9-2" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># For handling data</span></span></code></pre></div>
+<p> </p>
+<div id="categorical-variable" class="section level2 hasAnchor" number="3.1">
+<h2><span class="header-section-number">3.1</span> Categorical Variable<a href="describe-1-variable.html#categorical-variable" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="using-one-way-tables" class="section level3 unnumbered hasAnchor">
 <h3>Using one-way tables<a href="describe-1-variable.html#using-one-way-tables" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>For this lab we will be using the <code>Titanic</code> dataset built into R, providing information on the fate of the passengers on the fatal maiden voyage of the ocean liner Titanic summarized according to economic status (class), sex, age, and survival. See <code>?Titanic</code> for more details.</p>
 <p>As the <code>Titanic</code> dataset in R is stored as a 4-dimensional array, we will start by transforming it into a data frame. Copy the chunk below into your own document to load the data into your environment:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="describe-1-variable.html#cb9-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb9-2"><a href="describe-1-variable.html#cb9-2" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb9-3"><a href="describe-1-variable.html#cb9-3" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="describe-1-variable.html#cb9-4" tabindex="-1"></a><span class="fu">data</span>(Titanic)</span>
-<span id="cb9-5"><a href="describe-1-variable.html#cb9-5" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(Titanic)</span>
-<span id="cb9-6"><a href="describe-1-variable.html#cb9-6" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> titanic[<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(titanic), <span class="at">times =</span> titanic<span class="sc">$</span>Freq), ]</span>
-<span id="cb9-7"><a href="describe-1-variable.html#cb9-7" tabindex="-1"></a>titanic<span class="sc">$</span>Freq <span class="ot">&lt;-</span> <span class="cn">NULL</span></span></code></pre></div>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="describe-1-variable.html#cb10-1" tabindex="-1"></a><span class="do">## head() shows us the first 6 rows of a data.frame</span></span>
-<span id="cb10-2"><a href="describe-1-variable.html#cb10-2" tabindex="-1"></a><span class="fu">head</span>(titanic)</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="describe-1-variable.html#cb10-1" tabindex="-1"></a><span class="fu">data</span>(Titanic)</span>
+<span id="cb10-2"><a href="describe-1-variable.html#cb10-2" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(Titanic)</span>
+<span id="cb10-3"><a href="describe-1-variable.html#cb10-3" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> titanic[<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(titanic), <span class="at">times =</span> titanic<span class="sc">$</span>Freq), ]</span>
+<span id="cb10-4"><a href="describe-1-variable.html#cb10-4" tabindex="-1"></a>titanic<span class="sc">$</span>Freq <span class="ot">&lt;-</span> <span class="cn">NULL</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="describe-1-variable.html#cb11-1" tabindex="-1"></a><span class="do">## head() shows us the first 6 rows of a data.frame</span></span>
+<span id="cb11-2"><a href="describe-1-variable.html#cb11-2" tabindex="-1"></a><span class="fu">head</span>(titanic)</span></code></pre></div>
 <pre><code>##     Class  Sex   Age Survived
 ## 3     3rd Male Child       No
 ## 3.1   3rd Male Child       No
@@ -196,36 +197,36 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 3.5   3rd Male Child       No</code></pre>
 <div id="count-up-the-variable" class="section level4 unnumbered hasAnchor">
 <h4>Count up the variable<a href="describe-1-variable.html#count-up-the-variable" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="describe-1-variable.html#cb12-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Survived)</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="describe-1-variable.html#cb13-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Survived)</span></code></pre></div>
 <pre><code>## 
 ##   No  Yes 
 ## 1490  711</code></pre>
 </div>
 <div id="add-sum-to-the-table" class="section level4 unnumbered hasAnchor">
 <h4>Add sum to the table<a href="describe-1-variable.html#add-sum-to-the-table" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="describe-1-variable.html#cb14-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Survived) <span class="sc">%&gt;%</span></span>
-<span id="cb14-2"><a href="describe-1-variable.html#cb14-2" tabindex="-1"></a>  <span class="fu">addmargins</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="describe-1-variable.html#cb15-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Survived) <span class="sc">%&gt;%</span></span>
+<span id="cb15-2"><a href="describe-1-variable.html#cb15-2" tabindex="-1"></a>  <span class="fu">addmargins</span>()</span></code></pre></div>
 <pre><code>## 
 ##   No  Yes  Sum 
 ## 1490  711 2201</code></pre>
 </div>
 <div id="calculate-the-proportions" class="section level4 unnumbered hasAnchor">
 <h4>Calculate the proportions<a href="describe-1-variable.html#calculate-the-proportions" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="describe-1-variable.html#cb16-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Survived) <span class="sc">%&gt;%</span></span>
-<span id="cb16-2"><a href="describe-1-variable.html#cb16-2" tabindex="-1"></a>  <span class="fu">proportions</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb16-3"><a href="describe-1-variable.html#cb16-3" tabindex="-1"></a>  <span class="fu">addmargins</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="describe-1-variable.html#cb17-1" tabindex="-1"></a><span class="fu">table</span>(titanic<span class="sc">$</span>Survived) <span class="sc">%&gt;%</span></span>
+<span id="cb17-2"><a href="describe-1-variable.html#cb17-2" tabindex="-1"></a>  <span class="fu">proportions</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb17-3"><a href="describe-1-variable.html#cb17-3" tabindex="-1"></a>  <span class="fu">addmargins</span>()</span></code></pre></div>
 <pre><code>## 
 ##       No      Yes      Sum 
 ## 0.676965 0.323035 1.000000</code></pre>
 </div>
 <div id="sort-the-table" class="section level4 unnumbered hasAnchor">
 <h4>Sort the table<a href="describe-1-variable.html#sort-the-table" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="describe-1-variable.html#cb18-1" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(titanic<span class="sc">$</span>Class))</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="describe-1-variable.html#cb19-1" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(titanic<span class="sc">$</span>Class))</span></code></pre></div>
 <pre><code>## 
 ##  2nd  1st  3rd Crew 
 ##  285  325  706  885</code></pre>
 <p>We can also specify the direction that we want it to go:</p>
-<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="describe-1-variable.html#cb20-1" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(titanic<span class="sc">$</span>Class), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="describe-1-variable.html#cb21-1" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(titanic<span class="sc">$</span>Class), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>## 
 ## Crew  3rd  1st  2nd 
 ##  885  706  325  285</code></pre>
@@ -245,31 +246,31 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><p><code>data =</code> lets us specify the dataset we like to use.</p></li>
 <li><p><code>aes()</code> specifies the variables you would like involved in the dataset.</p></li>
 </ul>
-<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="describe-1-variable.html#cb22-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> titanic, <span class="fu">aes</span>(<span class="at">x =</span> Sex)) <span class="sc">+</span></span>
-<span id="cb22-2"><a href="describe-1-variable.html#cb22-2" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-17-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="describe-1-variable.html#cb23-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> titanic, <span class="fu">aes</span>(<span class="at">x =</span> Sex)) <span class="sc">+</span></span>
+<span id="cb23-2"><a href="describe-1-variable.html#cb23-2" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-18-1.png" alt="" width="672" /></p>
 <p> </p>
 <p> </p>
 </div>
 </div>
-<div id="quantitative-variable" class="section level2 unnumbered hasAnchor">
-<h2>2. Quantitative variable<a href="describe-1-variable.html#quantitative-variable" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="quantitative-variable" class="section level2 hasAnchor" number="3.2">
+<h2><span class="header-section-number">3.2</span> Quantitative variable<a href="describe-1-variable.html#quantitative-variable" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>When it comes to quantitative variables, there are three popular choices: histogram, density plot, and boxplot.</p>
 <p>The <code>titanic</code> dataset does not have a quantitative variable, so here we will use the <code>spotify</code> dataset that we touched on last time. We will primarily use the <code>liveness</code> variable in the dataset (which I assume describe how lively the music is? IDK. As much as I love music, I am tone deaf.)</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="describe-1-variable.html#cb23-1" tabindex="-1"></a>spotify <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-01-21/spotify_songs.csv&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="describe-1-variable.html#cb24-1" tabindex="-1"></a>spotify <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-01-21/spotify_songs.csv&quot;</span>)</span></code></pre></div>
 <div id="histogram" class="section level3 unnumbered hasAnchor">
 <h3>Histogram<a href="describe-1-variable.html#histogram" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="describe-1-variable.html#cb24-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
-<span id="cb24-2"><a href="describe-1-variable.html#cb24-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="describe-1-variable.html#cb25-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
+<span id="cb25-2"><a href="describe-1-variable.html#cb25-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>()</span></code></pre></div>
 <pre><code>## `stat_bin()` using `bins = 30`. Pick better value
 ## `binwidth`.</code></pre>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-19-1.png" alt="" width="672" /></p>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-20-1.png" alt="" width="672" /></p>
 </div>
 <div id="density-plot" class="section level3 unnumbered hasAnchor">
 <h3>Density plot<a href="describe-1-variable.html#density-plot" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="describe-1-variable.html#cb26-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
-<span id="cb26-2"><a href="describe-1-variable.html#cb26-2" tabindex="-1"></a>  <span class="fu">geom_density</span>()</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-20-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="describe-1-variable.html#cb27-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
+<span id="cb27-2"><a href="describe-1-variable.html#cb27-2" tabindex="-1"></a>  <span class="fu">geom_density</span>()</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-21-1.png" alt="" width="672" /></p>
 <div class="question-box">
 <p><strong>Exercise:</strong></p>
 <ol start="3" style="list-style-type: decimal">
@@ -280,9 +281,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="boxplot" class="section level3 unnumbered hasAnchor">
 <h3>Boxplot<a href="describe-1-variable.html#boxplot" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Run the following code to get a boxplot. How does that give overlapping/unique information compared to the histogram or density plot?</p>
-<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="describe-1-variable.html#cb27-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
-<span id="cb27-2"><a href="describe-1-variable.html#cb27-2" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span></code></pre></div>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-21-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="describe-1-variable.html#cb28-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
+<span id="cb28-2"><a href="describe-1-variable.html#cb28-2" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-22-1.png" alt="" width="672" /></p>
 <p> </p>
 <p> </p>
 <p>Boxplots deserve a bit more attention because it contains a lot of quantitative information.</p>
@@ -307,8 +308,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p> </p>
 </div>
 </div>
-<div id="additional-features-of-ggplot" class="section level2 unnumbered hasAnchor">
-<h2>3. Additional features of ggplot<a href="describe-1-variable.html#additional-features-of-ggplot" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="additional-features-of-ggplot" class="section level2 hasAnchor" number="3.3">
+<h2><span class="header-section-number">3.3</span> Additional features of ggplot<a href="describe-1-variable.html#additional-features-of-ggplot" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>But the plots all look surprisingly dull. What are some ways to change around the plot a bit?</p>
 <p>You can think of the <code>ggplot(data = ???, aes(x = ???))</code> as the ingredients. The <code>geom_XXX</code> command is how you will cook the ingredients. Now it’s time to decorate the dish!</p>
 <ul>
@@ -320,14 +321,14 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ol start="5" style="list-style-type: decimal">
 <li>What does the following code do?</li>
 </ol>
-<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="describe-1-variable.html#cb28-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
-<span id="cb28-2"><a href="describe-1-variable.html#cb28-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">&#39;black&#39;</span>, <span class="at">fill =</span> <span class="st">&#39;gray&#39;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="describe-1-variable.html#cb29-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
+<span id="cb29-2"><a href="describe-1-variable.html#cb29-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">&#39;black&#39;</span>, <span class="at">fill =</span> <span class="st">&#39;gray&#39;</span>)</span></code></pre></div>
 <ol start="6" style="list-style-type: decimal">
 <li>What does the following code add to the plot?</li>
 </ol>
-<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="describe-1-variable.html#cb29-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
-<span id="cb29-2"><a href="describe-1-variable.html#cb29-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">&#39;black&#39;</span>, <span class="at">fill =</span> <span class="st">&#39;gray&#39;</span>) <span class="sc">+</span> </span>
-<span id="cb29-3"><a href="describe-1-variable.html#cb29-3" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">vjust =</span> <span class="dv">10</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="describe-1-variable.html#cb30-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
+<span id="cb30-2"><a href="describe-1-variable.html#cb30-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">&#39;black&#39;</span>, <span class="at">fill =</span> <span class="st">&#39;gray&#39;</span>) <span class="sc">+</span> </span>
+<span id="cb30-3"><a href="describe-1-variable.html#cb30-3" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">vjust =</span> <span class="dv">10</span>))</span></code></pre></div>
 <ol start="7" style="list-style-type: decimal">
 <li><p>Why is something on the same line as <code>geom_histogram()</code> and other things on a separate line?</p></li>
 <li><p>If I want to change the bin width of the histogram, could you guess where I should put it?</p></li>
@@ -336,22 +337,22 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="change-titles-and-axis-labels" class="section level3 unnumbered hasAnchor">
 <h3>Change titles and axis labels<a href="describe-1-variable.html#change-titles-and-axis-labels" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>By default, plots made with <code>ggplot2</code> do not include a title, and the labels for the axes came from the names of the variable in your <code>aes()</code>. But sometimes the variables are not quite readable or in the style we wanted, so it’s important to be able to change them.</p>
-<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="describe-1-variable.html#cb30-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
-<span id="cb30-2"><a href="describe-1-variable.html#cb30-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">&#39;black&#39;</span>, <span class="at">fill =</span> <span class="st">&#39;gray&#39;</span>) <span class="sc">+</span> </span>
-<span id="cb30-3"><a href="describe-1-variable.html#cb30-3" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">&quot;Liveness of music&quot;</span>) <span class="sc">+</span> </span>
-<span id="cb30-4"><a href="describe-1-variable.html#cb30-4" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">&quot;LIVENESSSSS&quot;</span>) <span class="sc">+</span> </span>
-<span id="cb30-5"><a href="describe-1-variable.html#cb30-5" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">&quot;Number of songs&quot;</span>)</span></code></pre></div>
-<pre><code>## `stat_bin()` using `bins = 30`. Pick better value
-## `binwidth`.</code></pre>
-<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-24-1.png" alt="" width="672" /></p>
-<p>Note that just like in the first lab, we can add subsequent components with <code>+</code>. But it is common to create a new line for each layer for readability.</p>
-<p>As is typically the case with ggplots, there are multiple ways to accomplish the same goal. The <code>labs()</code> function allows us to modify multiple labels at once by specifying them with an argument.</p>
-<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="describe-1-variable.html#cb32-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
-<span id="cb32-2"><a href="describe-1-variable.html#cb32-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">&#39;black&#39;</span>, <span class="at">fill =</span> <span class="st">&#39;gray&#39;</span>) <span class="sc">+</span> </span>
-<span id="cb32-3"><a href="describe-1-variable.html#cb32-3" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;LIVENESSSSS&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Number of songs&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Liveness of music&quot;</span>) </span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="describe-1-variable.html#cb31-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
+<span id="cb31-2"><a href="describe-1-variable.html#cb31-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">&#39;black&#39;</span>, <span class="at">fill =</span> <span class="st">&#39;gray&#39;</span>) <span class="sc">+</span> </span>
+<span id="cb31-3"><a href="describe-1-variable.html#cb31-3" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">&quot;Liveness of music&quot;</span>) <span class="sc">+</span> </span>
+<span id="cb31-4"><a href="describe-1-variable.html#cb31-4" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">&quot;LIVENESSSSS&quot;</span>) <span class="sc">+</span> </span>
+<span id="cb31-5"><a href="describe-1-variable.html#cb31-5" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">&quot;Number of songs&quot;</span>)</span></code></pre></div>
 <pre><code>## `stat_bin()` using `bins = 30`. Pick better value
 ## `binwidth`.</code></pre>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-25-1.png" alt="" width="672" /></p>
+<p>Note that just like in the first lab, we can add subsequent components with <code>+</code>. But it is common to create a new line for each layer for readability.</p>
+<p>As is typically the case with ggplots, there are multiple ways to accomplish the same goal. The <code>labs()</code> function allows us to modify multiple labels at once by specifying them with an argument.</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="describe-1-variable.html#cb33-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
+<span id="cb33-2"><a href="describe-1-variable.html#cb33-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">&#39;black&#39;</span>, <span class="at">fill =</span> <span class="st">&#39;gray&#39;</span>) <span class="sc">+</span> </span>
+<span id="cb33-3"><a href="describe-1-variable.html#cb33-3" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;LIVENESSSSS&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Number of songs&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Liveness of music&quot;</span>) </span></code></pre></div>
+<pre><code>## `stat_bin()` using `bins = 30`. Pick better value
+## `binwidth`.</code></pre>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-26-1.png" alt="" width="672" /></p>
 <div class="question-box">
 <p><strong>Exercise:</strong></p>
 <ol start="9" style="list-style-type: decimal">
