@@ -123,6 +123,12 @@ $Y \sim \text{Binomial}(20, 0.5)$, the number of heads when flipping a fair coin
 
 Load the dataset `sleep_hours.csv` for this question.
 
+```{r, echo = FALSE}
+xfun::embed_file("datasets/Lab_3/sleep_hours.csv", text = "Download the sleep_hours dataset by clicking this link.")
+```
+
+&nbsp;
+
 Suppose we collect sleep data from a random sample of 40 college students. The variable `sleep_hours` records the number of hours each student slept last night. A commonly used benchmark is **7 hours of sleep per night**. We would like to investigate whether students in the population represented by this sample sleep a different amount from 7 hours, on average.
 
 1. Before doing any hypothesis test, explore `sleep_hours` graphically. Make an appropriate plot and briefly describe what you see.
@@ -147,6 +153,12 @@ Suppose we collect sleep data from a random sample of 40 college students. The v
 ## Question 5 {-}
 
 Load the dataset `students.csv` for this question.
+
+```{r, echo = FALSE}
+xfun::embed_file("datasets/Lab_3/students.csv", text = "Download the students dataset by clicking this link.")
+```
+
+&nbsp;
 
 Now suppose the sleep study also recorded whether each student is a first-year student or an upper-year student. We are interested in the following research question:
 
@@ -196,6 +208,12 @@ In this problem, you will compare these two approaches and investigate what happ
 ***
 
 Load the dataset `college.csv` for this question.
+
+```{r, echo = FALSE}
+xfun::embed_file("datasets/Lab_3/college.csv", text = "Download the college dataset by clicking this link.")
+```
+
+&nbsp;
 
 Suppose a researcher is comparing the number of hours per week that students at two colleges spend studying, and takes independent random samples from each college. The researcher wants to test whether the two populations differ in their average weekly study time.
 
