@@ -1,0 +1,617 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+
+# Bayes' Theorem
+
+
+## Learning Goals {-}
+
+| **Understand the Concept** | **Apply the Concept** |
+|---|---|
+| **1. Distinguish \(P(A\mid B)\) from \(P(B\mid A)\).** <br> • Recognize that reversing the conditioning changes the question. | **1. Use Bayes' theorem to reverse a conditional probability.** |
+| **2. Explain Bayes' theorem as updating with new information.** <br> • Connect a prior probability, new evidence, and an updated probability. | **2. Verify Bayes' theorem using observed counts in a dataset.** |
+
+&nbsp;
+
+&nbsp;
+
+## A Different Way to Think About Probability
+
+So far, we have mostly thought about probability through **repeated random processes**.
+
+For example, if we say
+
+\[
+P(\text{Heads})=0.5,
+\]
+
+we can imagine flipping a fair coin again and again. Over many repetitions, about half of the flips should be Heads.
+
+This way of thinking fits naturally with the **frequentist** world that we will use for most of this course.
+
+<div class="key-box">
+
+**The frequentist idea**
+
+Probability is tied to what would happen over many repetitions of the same random process.
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+
+There is another major statistical world: the **Bayesian** world.
+
+In a Bayesian interpretation, probability can also describe our **uncertainty about something we do not know**. We begin with what seems plausible before seeing new information. Then we use the new information to update that probability.
+
+<div class="key-box">
+
+**The Bayesian idea**
+
+\[
+\text{What we believed before}
+\quad + \quad
+\text{new information}
+\quad \longrightarrow \quad
+\text{what we believe now}
+\]
+
+</div>
+
+These are different ways of thinking about statistical inference. We are **not** beginning a Bayesian statistics course today.
+
+Bayes' theorem itself is simply a rule of probability. It is useful because it tells us how to update a probability when new information arrives.
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+## From Conditional Probability to Bayes' Theorem
+
+Last time, we learned that conditional probability changes the group we are focusing on.
+
+\[
+P(A\mid B)
+\]
+
+means
+
+> What is the probability of \(A\), **given that we know \(B\) occurred?**
+
+But a very common mistake is to reverse the conditioning.
+
+<div class="example-box">
+
+Suppose a medical test correctly gives a positive result for 95% of people who have a disease.
+
+In symbols,
+
+\[
+P(\text{Positive}\mid\text{Disease})=0.95.
+\]
+
+A person tests positive.
+
+**Can we conclude that there is a 95% probability that the person has the disease?**
+
+Before calculating anything, write down:
+
+1. the probability we were **given**, and
+2. the probability we are actually being **asked about**.
+
+</div>
+
+<details>
+<summary>Click to show answer.</summary>
+
+We were given
+
+\[
+P(\text{Positive}\mid\text{Disease}),
+\]
+
+but the question asks about
+
+\[
+P(\text{Disease}\mid\text{Positive}).
+\]
+
+These are different conditional probabilities.
+
+Knowing one does **not** automatically tell us the other.
+
+</details>
+
+&nbsp;
+
+Bayes' theorem gives us a way to reverse the conditioning.
+
+Recall that
+
+\[
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}.
+\]
+
+Also,
+
+\[
+P(B\mid A)=\frac{P(A\cap B)}{P(A)}.
+\]
+
+Rearranging the second equation,
+
+\[
+P(A\cap B)=P(B\mid A)P(A).
+\]
+
+Substitute this into the first equation:
+
+\[
+\boxed{
+P(A\mid B)
+=
+\frac{P(B\mid A)P(A)}{P(B)}
+}
+\]
+
+That is **Bayes' theorem**.
+
+<div class="key-box">
+
+A useful way to read the formula is:
+
+- \(P(A)\): how common or plausible \(A\) was before seeing \(B\)
+- \(P(B\mid A)\): how compatible the new information \(B\) is with \(A\)
+- \(P(A\mid B)\): our updated probability of \(A\) after seeing \(B\)
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+## Bayes' Theorem in a dataset
+
+Bayes' theorem can look abstract when it is written only as a formula. A dataset lets us see exactly what the rule is doing.
+
+<div class="example-box">
+
+**Example:**
+
+R contains a dataset called `Titanic` that summarizes passengers and crew on the Titanic by class, sex, age, and whether they survived. For now, we will ignore sex and age and look only at **passenger class** and **survival**.
+
+```{r titanic-table, echo=FALSE, message=FALSE, warning=FALSE}
+titanic_df <- as.data.frame(Titanic)
+class_survival <- xtabs(Freq ~ Class + Survived, data = titanic_df)
+knitr::kable(class_survival)
+```
+
+The corresponding counts are:
+
+| Class | Did not survive | Survived | Total |
+|---|---:|---:|---:|
+| First | 122 | 203 | 325 |
+| Second | 167 | 118 | 285 |
+| Third | 528 | 178 | 706 |
+| Crew | 673 | 212 | 885 |
+| **Total** | **1490** | **711** | **2201** |
+
+
+Suppose we ask:
+
+> Among people in **First Class**, what proportion survived?
+
+</div>
+
+<details>
+<summary>Click to show answer.</summary>
+
+The conditioning group is First Class, so the denominator is 325:
+
+\[
+P(\text{Survived}\mid\text{First Class})
+=
+\frac{203}{325}
+\approx 0.625.
+\]
+
+About 62.5% of people in First Class survived.
+
+</details>
+
+
+
+<div class="example-box">
+
+Now reverse the question:
+
+> Among people who **survived**, what proportion were in First Class?
+
+</div>
+
+<details>
+<summary>Click to show answer.</summary>
+
+Now the conditioning group is everyone who survived, so the denominator changes to 711:
+
+\[
+P(\text{First Class}\mid\text{Survived})
+=
+\frac{203}{711}
+\approx 0.286.
+\]
+
+Only about 28.6% of survivors were in First Class.
+
+</details>
+
+&nbsp;
+
+&nbsp;
+
+This is exactly why
+
+\[
+P(A\mid B)
+\]
+
+and
+
+\[
+P(B\mid A)
+\]
+
+are not interchangeable.
+
+The same 203 people appear in the numerator, but the **conditioning group changes**, so the denominator changes.
+
+
+&nbsp;
+
+Now let's check Bayes' theorem using the same dataset.
+
+Let
+
+- \(A=\) First Class
+- \(B=\) Survived
+
+From the table,
+
+\[
+P(\text{Survived}\mid\text{First Class})=\frac{203}{325},
+\]
+
+\[
+P(\text{First Class})=\frac{325}{2201},
+\]
+
+and
+
+\[
+P(\text{Survived})=\frac{711}{2201}.
+\]
+
+Bayes' theorem says
+
+\[
+P(\text{First Class}\mid\text{Survived})
+=
+\frac{
+P(\text{Survived}\mid\text{First Class})
+P(\text{First Class})
+}{
+P(\text{Survived})
+}.
+\]
+
+Substitute the observed proportions:
+
+\[
+P(\text{First Class}\mid\text{Survived})
+=
+\frac{
+\left(\frac{203}{325}\right)
+\left(\frac{325}{2201}\right)
+}{
+\frac{711}{2201}
+}.
+\]
+
+Everything cancels except
+
+\[
+\frac{203}{711}.
+\]
+
+So Bayes' theorem gives exactly the same answer that we obtained directly from the dataset.
+
+<div class="question-box">
+
+Use the same Titanic table.
+
+1. Find \(P(\text{Survived}\mid\text{Third Class})\).
+2. Find \(P(\text{Third Class}\mid\text{Survived})\).
+3. Explain in words why these two probabilities are different.
+4. Use Bayes' theorem to verify your answer to Question 2.
+
+</div>
+
+<details>
+<summary>Click to show answer.</summary>
+
+Among Third Class passengers,
+
+\[
+P(\text{Survived}\mid\text{Third Class})
+=
+\frac{178}{706}
+\approx 0.252.
+\]
+
+Among survivors,
+
+\[
+P(\text{Third Class}\mid\text{Survived})
+=
+\frac{178}{711}
+\approx 0.250.
+\]
+
+Bayes' theorem gives
+
+\[
+\frac{
+\left(\frac{178}{706}\right)
+\left(\frac{706}{2201}\right)
+}{
+\frac{711}{2201}
+}
+=
+\frac{178}{711}.
+\]
+
+</details>
+
+&nbsp;
+
+&nbsp;
+
+
+## Examples of Bayes' Theorem
+
+### Disease testing
+
+The Titanic example lets us verify Bayes' theorem directly because we can see all of the counts.
+
+In many real problems, however, we are given probabilities rather than a complete table.
+
+
+<div class="example-box">
+
+Suppose:
+
+- 1% of people have a disease.
+- 95% of people with the disease test positive.
+- 10% of people without the disease also test positive.
+
+A randomly selected person tests positive. What is the probability that they actually have the disease?
+
+</div>
+
+**Hint:** Instead of starting with the formula, imagine **10,000 people**.
+
+1. How many would have the disease?
+2. Of those people, how many would test positive?
+3. How many would not have the disease?
+4. Of those people, how many would still test positive?
+5. Among everyone who tested positive, what proportion actually has the disease?
+
+<details>
+<summary>Click to show answer.</summary>
+
+&nbsp;
+
+&nbsp;
+
+Out of 10,000 people, 100 have the disease.
+
+Of those 100 people,
+
+\[
+100(0.95)=95
+\]
+
+test positive.
+
+The other 9,900 people do not have the disease. Of those,
+
+\[
+9900(0.10)=990
+\]
+
+still test positive.
+
+So there are
+
+\[
+95+990=1085
+\]
+
+positive tests altogether.
+
+Only 95 of those 1,085 people actually have the disease.
+
+Therefore,
+
+\[
+P(\text{Disease}\mid\text{Positive})
+=
+\frac{95}{1085}
+\approx 0.088.
+\]
+
+So a positive test changes the probability from 1% to about 8.8%, but it does **not** make the probability 95%.
+
+</details>
+
+
+&nbsp;
+
+&nbsp;
+
+The logic is the same as in the Titanic table:
+
+> **The event after the vertical bar determines the group we are looking within.**
+
+Bayes' theorem helps us reverse that conditioning when the probability we want is not the one we were originally given.
+
+&nbsp;
+
+<div class="question-box">
+
+Now use the formula to directly calculate the number without involving 10,000 people. If you got stuck, read the following green box and see if it helps.
+
+</div>
+
+&nbsp;
+
+<div class="key-box">
+
+**Law of total probability**
+
+Suppose $B_1, \dots, B_n$ are mutually exclusive events, and make up the entire sample space (at least one of them has to happen).
+
+Then for any event $A$:
+
+$$A = (A \cap B_1) \cup (A \cap B_2) \cup \cdots \cup (A \cap B_n)$$
+
+which directly translates to 
+
+$$P(A) = P(A \cap B_1) + P(A \cap B_2) + \cdots + P(A \cap B_n)$$
+
+&nbsp;
+
+The most common case involves two events: $B$ and $B^c$.
+
+$$A = (A \cap B) \cup (A \cap B^c)$$
+
+As such,
+
+$$P(A) = P(A \cap B) + P(A \cap B^c)$$
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+
+### Weather Forecast {-}
+
+<div class="example-box">
+
+Suppose that in a certain city:
+
+- 20% of days are rainy.
+- On rainy days, the forecast says "rain" 80% of the time.
+- On non-rainy days, the forecast still says "rain" 30% of the time.
+
+Today the forecast says **rain**. What is the probability that it will actually rain?
+
+
+</div>
+
+<details>
+<summary>Click to show answer.</summary>
+
+Let \(R=\) rainy day and \(F=\) forecast says rain.
+
+Imagine 100 days.
+
+- 20 are rainy, and \(20(0.80)=16\) of those receive a rain forecast.
+- 80 are not rainy, and \(80(0.30)=24\) of those still receive a rain forecast.
+
+So the forecast says rain on \(16+24=40\) days altogether.
+
+Of those 40 days, 16 are actually rainy.
+
+Therefore,
+
+\[
+P(R\mid F)=\frac{16}{40}=0.40.
+\]
+
+Notice again that \(P(F\mid R)=0.80\) does **not** mean \(P(R\mid F)=0.40\).
+
+</details>
+
+
+&nbsp;
+
+&nbsp;
+
+
+## Main takeaway
+
+<div class="key-box">
+
+\[
+\text{Starting probability}
+\quad + \quad
+\text{new evidence}
+\quad \longrightarrow \quad
+\text{updated probability}
+\]
+
+Bayes' theorem provides the mathematical rule for making that update.
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+## More practice
+
+<div class="question-box">
+
+A hospital receives patients from three clinics only. 
+
++ Clinic A sends 50% of the patients, and 2% of its patients have a certain disease.
+
++ Clinic B sends 30% of the patients, and 5% of its patients have a certain disease.
+
++ Clinic C sends 20% of the patients, and 10% of its patients have a certain disease.
+
+A randomly selected patient from the hospital is found to have the disease. What's the probability that the patient came from Clinic C?
+
+&nbsp;
+
+**Hint:** Define the event that the patient has the disease as $X$.
+
+$X = (X \cap \text{came from clinic A}) \cup (X \cap \text{came from clinic B}) \cup (X \cap \text{came from clinic C})$
+
+</div>
+
+
+&nbsp;
+
+&nbsp;

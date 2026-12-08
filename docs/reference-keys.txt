@@ -19,3 +19,11 @@ probability-rules
 r-and-probability
 conditional-probability
 the-monty-hall-problem
+bayes-theorem
+a-different-way-to-think-about-probability
+from-conditional-probability-to-bayes-theorem
+bayes-theorem-in-a-dataset
+examples-of-bayes-theorem
+disease-testing
+main-takeaway
+more-practice
