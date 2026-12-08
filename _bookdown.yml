@@ -14,10 +14,10 @@ rmd_files: [
   '6_probability.Rmd',
   '7_Bayes_theorem.Rmd',
   "11_hypothesis_testing.Rmd", 
-  "16_correlation.Rmd", 
-  "Lab_1.Rmd",
-  "Lab_2.Rmd",
-  "Lab_3.Rmd",
-  "Homework_1.Rmd"
+  "16_correlation.Rmd"
+  # "Lab_1.Rmd",
+  #"Lab_2.Rmd",
+  #"Lab_3.Rmd",
+  # "Homework_1.Rmd"
   ]
 output_dir: "docs"
