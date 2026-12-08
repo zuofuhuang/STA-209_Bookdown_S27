@@ -195,7 +195,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ol style="list-style-type: decimal">
 <li>Create a vector of all the odd integers between 11 and 51, and give it a name.</li>
 </ol>
-<div class="sourceCode" id="cb84"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb84-1"><a href="lab-1.html#cb84-1" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">11</span>,<span class="dv">51</span>,<span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb84"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb84-1"><a href="lab-1.html#cb84-1" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">11</span>, <span class="dv">51</span>, <span class="dv">2</span>)</span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li><p>Use R to calculate the Z-score of 40 with respect to the vector <code>a</code>.</p></li>
 <li><p>Calculate the mean and standard deviation of this vector using <code>mean</code>, <code>var</code> and <code>sd</code> functions (ignoring whether it’s from the population or sample). Confirm that the variance is the square of SD.</p></li>
@@ -207,9 +207,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="packages" class="section level4 unnumbered hasAnchor">
 <h4>2. Packages<a href="lab-1.html#packages" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>A big reason why <code>R</code> is so powerful is due to its packages! Packages contain different functions such as pretty plots, fancy statistical tools and tools for other packages. <code>R</code> comes with a couple of basic packages, but we often encounter the situation of needing some functionality in other packages. Here we will learn to install and load some useful ones.</p>
-<p><strong>You only need to install a particular package once on your machine.</strong> The most common situation where you need to reinstall is after you installed a new R version (updating RStudio does not require reinstallation.)</p>
+<p><strong>You only need to install a particular package once on your machine.</strong> The most common situation where you need to reinstall is after a major update to your R version (updating RStudio does not require reinstallation.)</p>
 <div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="lab-1.html#cb85-1" tabindex="-1"></a><span class="co"># Uncomment the following line and run this first!</span></span>
-<span id="cb85-2"><a href="lab-1.html#cb85-2" tabindex="-1"></a><span class="co"># install.packages(c(&quot;ggplot2&quot;,&quot;dplyr&quot;,&quot;tinytex&quot;))</span></span></code></pre></div>
+<span id="cb85-2"><a href="lab-1.html#cb85-2" tabindex="-1"></a><span class="co"># install.packages(c(&quot;ggplot2&quot;,&quot;dplyr&quot;))</span></span></code></pre></div>
 <div class="sourceCode" id="cb86"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb86-1"><a href="lab-1.html#cb86-1" tabindex="-1"></a><span class="co"># Then run this. They need to be included in each Rmd before using their functions.</span></span>
 <span id="cb86-2"><a href="lab-1.html#cb86-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co"># Mostly for plots</span></span>
 <span id="cb86-3"><a href="lab-1.html#cb86-3" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># For handling data</span></span></code></pre></div>
