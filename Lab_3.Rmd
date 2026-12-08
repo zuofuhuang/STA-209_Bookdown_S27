@@ -1,0 +1,216 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+
+# Lab 3 {-}
+
+## Question 1 {-}
+
+### (Slightly rephrased version of Lecture 10 Question 6) {-}
+
+***
+
+**Note:** This question is very important. Although the scenario is under a Z-test, the idea is shared across every single two-sided test we cover. Please do not move on from this question unless you are absolutely sure that you know what's going on.
+
+***
+
+Suppose we want to test whether the population mean is 20, and $H_0: \mu = 20$. Suppose that the observed z statistic is $z=-2.5$.
+
+Without using R first, draw a normal distribution and indicate an area on the plot that represents the p-value in the following scenarios:
+
+1. $H_A: \mu < 20$
+2. $H_A: \mu > 20$
+3. $H_A: \mu \neq 20$
+
+Then use `pnorm()` to calculate the p-value.
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+## Question 2 {-}
+
+For each research question below, decide whether a **one-sample t-test**, a **two-sample t-test**, or **neither** would be appropriate. For each of the question, answer:
+
++ What is the response variable? Is it quantitative or categorical?
+
++ What hypothesis testing procedure would you use?
+
++ Write the null and alternative hypotheses.
+
+
+Note: Do not choose a method simply because the question mentions one group or two groups: think carefully about the **response variable** and the population parameter being studied.
+
+### Part 1 {-}
+
+A researcher randomly samples 35 Grinnell students and records the number of minutes each student spends exercising in a typical week. The researcher wants to know whether Grinnell students exercise **150 minutes per week, on average**.
+
+
+### Part 2 {-}
+
+A researcher records weekly exercise time for 40 students who live on campus and 35 students who live off campus. The researcher wants to know whether the two populations differ in their **average weekly exercise time**.
+
+### Part 3 {-}
+
+A researcher samples first-year and fourth-year students and records whether each student exercises at least three times per week (`Yes` or `No`). The researcher wants to know whether the **proportion** who exercise at least three times per week differs between first-year and fourth-year students.
+
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+
+## Question 3: Distributions! {-}
+
+### Part 1 {-}
+
+Suppose we have the following random variable:
+
+$X \sim \text{N}(10, 3^2)$, a normally distributed measurement with mean 10 and standard deviation 3.
+
++ Use `pnorm` to find $P(X \le 8)$
+
++ Find $P(X < 8)$
+
++ Find $P(X \ge 8)$
+
++ Find $P(X > 8)$
+
++ In class, we discussed why $P(X \le 8) = P(X < 8)$. Use 1 sentence to explain why that's the case in your own words.
+
+
+
+### Part 2 {-}
+
+Suppose we have a different random variable:
+
+$Y \sim \text{Binomial}(20, 0.5)$, the number of heads when flipping a fair coin 20 times.
+
++ Use `pbinom` to find $P(Y \le 8)$.
+
++ Find $P(Y = 8)$. 
+
+  + Hint 1: `pnorm(8, 20, 0.5)` gives the probability that the random variable $Y$ is **smaller than or equal to** 8.
+  
+  + Hint 2: $P(Y = 8) = P(Y \le 8) - P(Y \le 7)$
+  
++ Is $1 - P(Y\le 7)$ equivalent to $P(Y > 8)$ or $P(Y > 7)$? Explain in your own words why that's the case.
+  
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+
+## Question 4 {-}
+
+Load the dataset `sleep_hours.csv` for this question.
+
+Suppose we collect sleep data from a random sample of 40 college students. The variable `sleep_hours` records the number of hours each student slept last night. A commonly used benchmark is **7 hours of sleep per night**. We would like to investigate whether students in the population represented by this sample sleep a different amount from 7 hours, on average.
+
+1. Before doing any hypothesis test, explore `sleep_hours` graphically. Make an appropriate plot and briefly describe what you see.
+
+2. Calculate the sample size, sample mean, and sample standard deviation of `sleep_hours`.
+
+3. Write the null and alternative hypotheses for the research question above. Clearly define the population parameter in your hypotheses.
+
+4. Based only on the sample mean, do you think there is convincing evidence that the population mean differs from 7 hours? Why might looking only at the difference between the sample mean and 7 be insufficient?
+
+5. Conduct the appropriate test in R. From the R output, identify the test statistic, degrees of freedom, and p-value.
+
+6. Based on the p-value, what do you conclude about the research question? Write your conclusion in a contextually meaningful way (i.e. do not repeat the definition of p-value).
+
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+## Question 5 {-}
+
+Load the dataset `students.csv` for this question.
+
+Now suppose the sleep study also recorded whether each student is a first-year student or an upper-year student. We are interested in the following research question:
+
+**Do first-year students and upper-year students differ in their average amount of sleep?**
+
+1. Make an appropriate graph comparing the sleep distributions of the two groups. Briefly describe what you see.
+
+2. Use the following code to obtain the sample size, sample mean, and sample standard deviation of `sleep_hours` separately for each group. Answer:
+
+    + Which group has the larger sample mean?
+  
+    + Approximately how large is the observed difference in sample means?
+    
+```{r eval = FALSE}
+students %>%
+  group_by(year_group) %>%
+  summarise(
+    n = n(),
+    mean = mean(sleep_hours),
+    sd = sd(sleep_hours)
+  )
+```
+
+3. Conduct the appropriate **two-sample t-test** in R. This process includes writing out the hypothesis, constructing the test statistic, calculating the p-value and reaching a conclusion.
+
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+## Question 6: Welch vs. Pooled two-sample t-test {-}
+
+So far in this course, whenever we have used a two-sample t-test, we have been using the unequal variance version, also called **Welch's two-sample t-test**. This is also the default in R. For example, `t.test(y ~ group, data = data)` does not assume that the two populations have equal variances.
+
+Why? Assuming that two populations have exactly the same variance is a fairly strong assumption, and in many situations we do not have a good reason to make it. Welch's test allows the two population variances to be different.
+
+&nbsp;
+
+There is another version of the two-sample t-test, often called the pooled two-sample t-test, which assumes that the two populations have the same variance. Because this is not the default in R, we must explicitly request it: `t.test(y ~ group, data = mydata, var.equal = TRUE)`.
+
+In this problem, you will compare these two approaches and investigate what happens when the equal-variance assumption may not be reasonable.
+
+&nbsp;
+
+***
+
+Load the dataset `college.csv` for this question.
+
+Suppose a researcher is comparing the number of hours per week that students at two colleges spend studying, and takes independent random samples from each college. The researcher wants to test whether the two populations differ in their average weekly study time.
+
+1. Get the sample size, sample mean and sample standard deviation for the two groups.
+
+2. In R, a two-sample t-test can be conducted using either a **pooled two-sample t-test** (which assumes equal population variances) or **Welch's two-sample t-test** (which does not assume equal population variances). Which version would you choose for these data, and why? (Hint: Adapting the code given in Question 3 to this question would help answer the question.)
+
+3. Write out the null and alternative hypotheses. Conduct both versions of the two-sample t-test in R.
+
+4. Compare the degrees of freedom and p-values from the two tests. What do you see?
+
+5. Use one sentence to state the conclusion in a **contextually meaningful** way.
+
+
+&nbsp;
+
+&nbsp;
+

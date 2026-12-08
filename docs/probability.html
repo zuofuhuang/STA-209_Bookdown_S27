@@ -151,6 +151,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="part"><span><b>III Regression</b></span></li>
 <li class="part"><span><b>IV Labs</b></span></li>
 <li class="chapter" data-level="" data-path="lab-1.html"><a href="lab-1.html"><i class="fa fa-check"></i>Lab 1</a></li>
+<li class="chapter" data-level="" data-path="lab-2.html"><a href="lab-2.html"><i class="fa fa-check"></i>Lab 2</a></li>
+<li class="chapter" data-level="" data-path="lab-3.html"><a href="lab-3.html"><i class="fa fa-check"></i>Lab 3</a></li>
 </ul>
 
       </nav>
@@ -498,17 +500,17 @@ P(A\cup B)
 <p>R can generate random outcomes for us.</p>
 <p>Roll a die ten times.</p>
 <div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="probability.html#cb75-1" tabindex="-1"></a><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">size =</span> <span class="dv">10</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
-<pre><code>##  [1] 1 3 5 5 5 1 1 2 6 5</code></pre>
+<pre><code>##  [1] 4 6 4 5 3 4 1 3 3 6</code></pre>
 <p>Flip a coin twenty times.</p>
 <div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="probability.html#cb77-1" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;H&quot;</span>,<span class="st">&quot;T&quot;</span>), <span class="at">size =</span> <span class="dv">20</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb77-2"><a href="probability.html#cb77-2" tabindex="-1"></a>results</span></code></pre></div>
-<pre><code>##  [1] &quot;H&quot; &quot;H&quot; &quot;T&quot; &quot;H&quot; &quot;H&quot; &quot;T&quot; &quot;T&quot; &quot;T&quot; &quot;H&quot; &quot;H&quot; &quot;H&quot; &quot;H&quot; &quot;T&quot; &quot;T&quot; &quot;T&quot; &quot;H&quot; &quot;T&quot; &quot;H&quot; &quot;H&quot;
-## [20] &quot;T&quot;</code></pre>
+<pre><code>##  [1] &quot;H&quot; &quot;H&quot; &quot;H&quot; &quot;H&quot; &quot;H&quot; &quot;H&quot; &quot;T&quot; &quot;H&quot; &quot;H&quot; &quot;T&quot; &quot;T&quot; &quot;H&quot; &quot;H&quot; &quot;H&quot; &quot;H&quot; &quot;T&quot; &quot;H&quot; &quot;H&quot; &quot;T&quot;
+## [20] &quot;H&quot;</code></pre>
 <p>Count the number of Heads and Tails.</p>
 <div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="probability.html#cb79-1" tabindex="-1"></a><span class="fu">table</span>(results)</span></code></pre></div>
 <pre><code>## results
 ##  H  T 
-## 11  9</code></pre>
+## 15  5</code></pre>
 <p>Notice that your answers will differ from your classmates’ answers. Randomness naturally produces variation.</p>
 <p> </p>
 <p>A natural consideration is “Well, I got this answer the last time I run it, but it’s not showing up. You gotta believe me!”. So it’s important to be able to reproduce our work. To this end, we have the <code>set.seed()</code> function. You can specify the seed (a positive integer) inside the parenthesis, and put it before any code that has variability.</p>

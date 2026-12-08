@@ -1,0 +1,111 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+
+# Lab 2 {-}
+
+## Question 1: Bonferroni Inequality {-}
+
+Here's the famous Bonferroni inequality. The name sounds scary, but it is in fact quite intuitive. You are about to find out why it is true yourself.
+
+$$P(A \cap B) \ge P(A) + P(B) - 1$$
+
++ Could you give an intuitive explanation why this has to be true?
+
++ Could you use the probability rules that we covered in Lecture 5 to prove it?
+
+
+&nbsp;
+
+&nbsp;
+
+
+## Question 2: The Kingdom of Probability {-}
+
+If $A$ and $B$ are independent events, show that $A$ and $B^c$ are also independent.
+
+
+&nbsp;
+
+&nbsp;
+
+
+## Question 3: A Bayes Theorem example {-}
+
+At a university, 30% of students are first-year students and 20% of students participate in a varsity sport. These two characteristics are independent.
+
+A new system gives a free coffee mug to 75% of students who are both first-year students and varsity athletes, and 10% of all other students.
+A randomly selected student is offered a mug by the system.
+
++ What is the probability that a randomly selected student is both a first-year student and a varsity athlete?
+
++ What is the probability that a randomly selected student is offered a mug?
+
++ Given that a student is offered a mug, what is the probability that the student is both a first-year student and a varsity athlete?
+
+
+&nbsp;
+
+&nbsp;
+
+
+## Question 4: ggplot (just in case you forget) {-}
+
+This question will involve a dataset of penguins. 
+
+```{r eval = FALSE}
+penguins <- read.csv("https://collinn.github.io/data/penguins.csv")
+```
+
+Reproduce the following plot as closely as you can. The color palette's name is `Set1`.
+
+```{r echo = FALSE, message=FALSE}
+library(ggplot2)
+library(dplyr)
+
+penguins <- read.csv("https://collinn.github.io/data/penguins.csv")
+
+ggplot(penguins, aes(bill_length_mm, flipper_length_mm)) + 
+  geom_point(aes(color = sex)) + 
+  facet_wrap(~species) + 
+  labs(x = "Bill Length", y = "Flipper Length", title = "Comparison of Penguin Anatomy") + 
+  scale_color_brewer(palette = "Set1")
+```
+
+
+
+&nbsp;
+
+&nbsp;
+
+## Question 5 {-}
+
+If $P(A \cap B \cap C) = P(A) P(B) P(C)$, does that necessarily mean pairwise independence?
+
++ Note: Pairwise independence means that each pair of events are independent from each other, i.e. $P(A \cap B) = P(A) P(B)$ and $P(A \cap C) = P(A) P(C)$ and $P(B \cap C) = P(B) P(C)$
+
++ Take a moment to think about the question. What's your intuition?
+
++ **Hint:** Consider rolling two six-faced dice. Let
+
+  + A represent the event that both numbers are the same
+  
+  + B represents that the sum of two numbers is between 7 and 10
+  
+  + C represents that the sum is 2 or 7 or 8
+  
+
+
+
+

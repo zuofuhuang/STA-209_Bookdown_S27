@@ -15,6 +15,8 @@ rmd_files: [
   '7_Bayes_theorem.Rmd',
   "11_hypothesis_testing.Rmd", 
   "16_correlation.Rmd", 
-  "Lab_1.Rmd"
+  "Lab_1.Rmd",
+  "Lab_2.Rmd",
+  "Lab_3.Rmd"
   ]
 output_dir: "docs"
