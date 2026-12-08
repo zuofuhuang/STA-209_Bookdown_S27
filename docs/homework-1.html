@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Homework 1 | STA-209 Applied Statistics</title>
+  <meta name="description" content="Homework 1 | STA-209 Applied Statistics" />
+  <meta name="generator" content="bookdown 0.48.1 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Homework 1 | STA-209 Applied Statistics" />
+  <meta property="og:type" content="book" />
+  
+  
+  <meta name="github-repo" content="zuofuhuang/STA-209_Bookdown_S27" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Homework 1 | STA-209 Applied Statistics" />
+  
+  
+  
+
+<meta name="author" content="Spring 2027, Grinnell College" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="lab-3.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Hello!</a></li>
+<li class="chapter" data-level="" data-path="course-schedule.html"><a href="course-schedule.html"><i class="fa fa-check"></i>Course schedule</a></li>
+<li class="chapter" data-level="1" data-path="first-day.html"><a href="first-day.html"><i class="fa fa-check"></i><b>1</b> First day</a></li>
+<li class="part"><span><b>I What does data look like?</b></span></li>
+<li class="chapter" data-level="2" data-path="intro-to-r.html"><a href="intro-to-r.html"><i class="fa fa-check"></i><b>2</b> Intro to R</a></li>
+<li class="chapter" data-level="3" data-path="describe-1-variable.html"><a href="describe-1-variable.html"><i class="fa fa-check"></i><b>3</b> Describe 1 variable</a></li>
+<li class="chapter" data-level="4" data-path="describe-2-variables.html"><a href="describe-2-variables.html"><i class="fa fa-check"></i><b>4</b> Describe 2 variables</a></li>
+<li class="chapter" data-level="5" data-path="describe-3-variables.html"><a href="describe-3-variables.html"><i class="fa fa-check"></i><b>5</b> Describe 3 variables</a></li>
+<li class="chapter" data-level="6" data-path="probability.html"><a href="probability.html"><i class="fa fa-check"></i><b>6</b> Probability</a></li>
+<li class="chapter" data-level="7" data-path="bayes-theorem.html"><a href="bayes-theorem.html"><i class="fa fa-check"></i><b>7</b> Bayes’ Theorem</a></li>
+<li class="part"><span><b>II Hypothesis testing</b></span></li>
+<li class="part"><span><b>III Regression</b></span></li>
+<li class="part"><span><b>IV Labs</b></span></li>
+<li class="chapter" data-level="" data-path="lab-1.html"><a href="lab-1.html"><i class="fa fa-check"></i>Lab 1</a></li>
+<li class="chapter" data-level="" data-path="lab-2.html"><a href="lab-2.html"><i class="fa fa-check"></i>Lab 2</a></li>
+<li class="chapter" data-level="" data-path="lab-3.html"><a href="lab-3.html"><i class="fa fa-check"></i>Lab 3</a></li>
+<li class="part"><span><b>V Homework</b></span></li>
+<li class="chapter" data-level="" data-path="homework-1.html"><a href="homework-1.html"><i class="fa fa-check"></i>Homework 1</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">STA-209 Applied Statistics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="homework-1" class="section level1 unnumbered hasAnchor">
+<h1>Homework 1<a href="homework-1.html#homework-1" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Directions:</p>
+<ul>
+<li><p>Submit your work via the “Assignments” tab on Canvas. Submit a <strong>single HTML file</strong> knitted from R Markdown.</p></li>
+<li><p>Please double check the file before submitting. Do not submit your R Markdown file or print the entire dataset in your submission.</p></li>
+<li><p>Homework is an <em>individual assignment</em>. It’s okay to collaborate with your classmates, student mentors, and others, but it is not okay to pass off their work as your own.</p></li>
+<li><p>Please consider starting <strong>EARLY</strong>!</p></li>
+</ul>
+<p> </p>
+<div id="question-1-1" class="section level2 unnumbered hasAnchor">
+<h2>Question 1<a href="homework-1.html#question-1-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For this question, you’ll use the “2015 Boston Marathon” data set located at the URL:</p>
+<p><code>https://remiller1450.github.io/data/BostonMarathon2015.csv</code></p>
+<p>These data record the demographics, residence, finish time and place, and splits of everyone who finished the race.</p>
+<ul>
+<li><p><strong>Part A</strong>: Write code the loads this data set into R and stores it in a object named <code>marathon_data</code>.</p></li>
+<li><p><strong>Part B</strong>: Inspect the data using the Environment panel and basic functions. Choose three functions to display on the homework, and explain what each of the functions does. Write a brief statement that includes: what a case represents in this data set, how many cases are present, and how many variables (columns) are present.</p></li>
+<li><p><strong>Part C</strong>: Use an <code>R</code> function to find the type of the variable <code>Official.Time</code>. Based upon this type, is it possible to use the <code>mean()</code> function to find the average finish time without coercion? If so, why? If not, envision and describe ways we can make that happen (no need to actually implement).</p></li>
+<li><p><strong>Part D</strong>: Similar to Part C, find the type of the variable <code>Age</code>. Based upon this type, is it possible to use the <code>mean()</code> function to find the average age of cases without coercion? If so, why? If not, envision and describe one way we can make that happen (no need to actually implement).</p></li>
+</ul>
+<p> </p>
+<p> </p>
+</div>
+<div id="question-2-1" class="section level2 unnumbered hasAnchor">
+<h2>Question 2<a href="homework-1.html#question-2-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For this question, you will use data collected by the Flighty app on my own flying experience. The name of the dataset is <code>FlightyExport_STA209.csv</code>. This dataset contains some information for each flight I took during January 2024 and April 2026, such as departure gates, flight time and aircraft type.</p>
+<ul>
+<li><p><strong>Part A</strong>: Write code that loads this dataset into R and give it an appropriate name. Note: Depending on where you put the dataset on your device, it may be useful to type <code>getwd()</code> in your console and see what pops out.</p></li>
+<li><p><strong>Part B</strong>: Create a data visualization showing the distribution of the variable <code>Flight</code>. Briefly describe the plot. Is it a useful plot? Why?</p></li>
+<li><p><strong>Part C</strong>: Use the <code>table()</code> function to calculate the proportion of flights operated by different aircraft types (variable <code>Aircraft.Type.Name</code>).</p></li>
+<li><p><strong>Part D</strong>: Create a two-way frequency table using variables <code>Aircraft.Type.Name</code> and <code>Airline</code>. Use this table to find the following proportions. <strong>Note:</strong> You cannot get the numbers from the table and manually add them up. All the numbers have to be retrieved using R code. For relevant code, you can consider the tools we have learned in Lab 1 Question 6. It may also be helpful to print out the table to have a look, before deciding what to do.</p>
+<ul>
+<li><p>What’s the proportion that I flew on a Boeing 737 MAX 9 when I flew with Alaska Airlines (ASA)?</p></li>
+<li><p>What’s the proportion that I flew with Delta (DAL) if I flew on an Airbus aircraft?</p></li>
+</ul></li>
+</ul>
+<p> </p>
+<p> </p>
+</div>
+<div id="question-3" class="section level2 unnumbered hasAnchor">
+<h2>Question 3<a href="homework-1.html#question-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For this question you’ll use the “Infant Heart” data set located at the URL:</p>
+<p><code>https://remiller1450.github.io/data/InfantHeart.csv</code></p>
+<p>This dataset records the results of a randomized experiment at Harvard Medical School to compare two different surgical approaches, “low-flow bypass” and “circulatory arrest”, in infants born with congenital heart defects that require surgery shortly after birth. The study’s main outcomes are the child’s Psychomotor Development Index (PDI), a composite score measuring physiological development, and their Mental Development Index (MDI), a composite score measuring mental development, 2-years after the surgery. For both measures a higher score reflects greater development.</p>
+<ul>
+<li><p><strong>Part A</strong>: Load the data into R as an object named <code>heart</code>, then create a data visualization showing the distribution of the outcome variable <code>MDI</code></p></li>
+<li><p><strong>Part B</strong>: Briefly describe the distribution of <code>MDI</code> using your graph from Part A</p></li>
+<li><p><strong>Part C</strong>: Create a data visualization showing the relationship between the variables <code>Treatment</code> and <code>MDI</code>. Do you believe these variables are associated? Briefly explain.</p></li>
+<li><p><strong>Part D</strong>: Create a data visualization showing the relationship between the study’s two primary outcomes, <code>MDI</code> and <code>PDI</code>. Add a smoother to your graph to help show the relationship between these variables. Using the graph you just created, describe the relationship between <code>MDI</code> and <code>PDI</code>.</p></li>
+<li><p><strong>Part E</strong>: For the plot in Part D, type <code>? + geom_XX</code> (e.g., <code>?geom_boxplot</code> for boxplots) feature in the console to examine other ways you can change this plot. Create a new plot with the following three changes. Note that you may need to do a quick search online to figure out how to do some of these.</p>
+<ul>
+<li>Change the range of MDI that is represented in the plot.</li>
+<li>Flip the x-axis and y-axis.</li>
+<li>Add an appropriate title to the plot.</li>
+</ul></li>
+</ul>
+<p> </p>
+<p> </p>
+</div>
+<div id="question-4-1" class="section level2 unnumbered hasAnchor">
+<h2>Question 4<a href="homework-1.html#question-4-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Kaggle hosts many interesting public datasets: <a href="https://www.kaggle.com/datasets" class="uri">https://www.kaggle.com/datasets</a>. Choose a dataset that is in CSV format (or a single CSV file if the dataset contains more than one file and/or a combination of file formats), and is under the <code>CC0: Public Domain</code> license. Download the dataset, load it into R, and create a visualization between two variables of your choosing.</p>
+<p>Here are a few practical considerations for choosing the dataset:</p>
+<ul>
+<li><p>For this homework, I recommend selecting a small dataset (less than 1 MB).</p></li>
+<li><p>Check the dataset page for additional notes. A Kaggle uploader may have obtained the data from another source, and the original source can sometimes impose conditions not obvious from the license label alone. If there is a conflict between the Kaggle license label and the original source’s term of use, choose a different dataset.</p></li>
+<li><p>Personal or sensitive data. Even if a dataset is openly licensed, please follow ethical requirements regarding privacy and human-subjects data. If you are uncertain whether a dataset contains sensitive human-subject information, choose a different dataset.</p></li>
+<li><p>Citation is still good practice. CC0/Public Domain generally do not require attribution, but it’s good practice to cite the dataset source and Kaggle page.</p></li>
+</ul>
+<p>Your submission should include the following:</p>
+<ul>
+<li><p>The web link to the dataset.</p></li>
+<li><p>A screenshot of the license. For a quick and dirty way to add pictures into R Markdown, you can use the <code>![]()</code> with the path to the picture inside <code>()</code>.</p></li>
+<li><p>The code you used to load the data into R.</p></li>
+<li><p>The plot between two variables you chose, and a 2-3 sentence interpretation of the plot.</p></li>
+</ul>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="lab-3.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "chapter",
+    "scroll_highlight": true
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

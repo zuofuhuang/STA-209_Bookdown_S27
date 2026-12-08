@@ -1,0 +1,129 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+
+# (PART) Homework {-}
+
+# Homework 1 {-}
+
+Directions:
+
+- Submit your work via the "Assignments" tab on Canvas. Submit a **single HTML file** knitted from R Markdown. 
+
+- Please double check the file before submitting. Do not submit your R Markdown file or print the entire dataset in your submission.
+
+- Homework is an *individual assignment*. It's okay to collaborate with your classmates, student mentors, and others, but it is not okay to pass off their work as your own. 
+
+- Please consider starting **EARLY**!
+
+&nbsp;
+
+## Question 1 {-}
+
+For this question, you'll use the "2015 Boston Marathon" data set located at the URL: 
+
+`https://remiller1450.github.io/data/BostonMarathon2015.csv` 
+
+These data record the demographics, residence, finish time and place, and splits of everyone who finished the race.
+
+- **Part A**: Write code the loads this data set into R and stores it in a object named `marathon_data`.
+
+- **Part B**: Inspect the data using the Environment panel and basic functions. Choose three functions to display on the homework, and explain what each of the functions does. Write a brief statement that includes: what a case represents in this data set, how many cases are present, and how many variables (columns) are present.
+
+- **Part C**: Use an `R` function to find the type of the variable `Official.Time`. Based upon this type, is it possible to use the `mean()` function to find the average finish time without coercion? If so, why? If not, envision and describe ways we can make that happen (no need to actually implement).
+
+- **Part D**: Similar to Part C, find the type of the variable `Age`. Based upon this type, is it possible to use the `mean()` function to find the average age of cases without coercion? If so, why? If not, envision and describe one way we can make that happen (no need to actually implement).
+
+
+&nbsp;
+
+&nbsp;
+
+## Question 2 {-}
+
+For this question, you will use data collected by the Flighty app on my own flying experience. The name of the dataset is `FlightyExport_STA209.csv`. This dataset contains some information for each flight I took during January 2024 and April 2026, such as departure gates, flight time and aircraft type.
+
+- **Part A**: Write code that loads this dataset into R and give it an appropriate name. Note: Depending on where you put the dataset on your device, it may be useful to type `getwd()` in your console and see what pops out.
+
+- **Part B**: Create a data visualization showing the distribution of the variable `Flight`. Briefly describe the plot. Is it a useful plot? Why?
+
+- **Part C**: Use the `table()` function to calculate the proportion of flights operated by different aircraft types (variable `Aircraft.Type.Name`).
+
+- **Part D**: Create a two-way frequency table using variables `Aircraft.Type.Name` and `Airline`. Use this table to find the following proportions. **Note:** You cannot get the numbers from the table and manually add them up. All the numbers have to be retrieved using R code. For relevant code, you can consider the tools we have learned in Lab 1 Question 6. It may also be helpful to print out the table to have a look, before deciding what to do. 
+
+  - What's the proportion that I flew on a Boeing 737 MAX 9 when I flew with Alaska Airlines (ASA)?
+
+  - What's the proportion that I flew with Delta (DAL) if I flew on an Airbus aircraft?
+
+
+
+&nbsp;
+
+&nbsp;
+
+## Question 3 {-}
+
+For this question you'll use the "Infant Heart" data set located at the URL:
+
+`https://remiller1450.github.io/data/InfantHeart.csv`
+
+This dataset records the results of a randomized experiment at Harvard Medical School to compare two different surgical approaches, "low-flow bypass" and "circulatory arrest", in infants born with congenital heart defects that require surgery shortly after birth. The study's main outcomes are the child's Psychomotor Development Index (PDI), a composite score measuring physiological development, and their Mental Development Index (MDI), a composite score measuring mental development, 2-years after the surgery. For both measures a higher score reflects greater development.
+
+- **Part A**: Load the data into R as an object named `heart`, then create a data visualization showing the distribution of the outcome variable `MDI`
+- **Part B**: Briefly describe the distribution of `MDI` using your graph from Part A
+- **Part C**: Create a data visualization showing the relationship between the variables `Treatment` and `MDI`. Do you believe these variables are associated? Briefly explain.
+- **Part D**: Create a data visualization showing the relationship between the study's two primary outcomes, `MDI` and `PDI`. Add a smoother to your graph to help show the relationship between these variables. Using the graph you just created, describe the relationship between `MDI` and `PDI`.
+- **Part E**: For the plot in Part D, type `? + geom_XX` (e.g., `?geom_boxplot` for boxplots) feature in the console to examine other ways you can change this plot. Create a new plot with the following three changes. Note that you may need to do a quick search online to figure out how to do some of these.
+
+  - Change the range of MDI that is represented in the plot.
+  - Flip the x-axis and y-axis.
+  - Add an appropriate title to the plot.
+  
+
+
+&nbsp;
+
+&nbsp;
+
+## Question 4 {-}
+
+Kaggle hosts many interesting public datasets: https://www.kaggle.com/datasets. Choose a dataset that is in CSV format (or a single CSV file if the dataset contains more than one file and/or a combination of file formats), and is under the `CC0: Public Domain` license. Download the dataset, load it into R, and create a visualization between two variables of your choosing. 
+
+Here are a few practical considerations for choosing the dataset:
+
+- For this homework, I recommend selecting a small dataset (less than 1 MB).
+
+- Check the dataset page for additional notes. A Kaggle uploader may have obtained the data from another source, and the original source can sometimes impose conditions not obvious from the license label alone. If there is a conflict between the Kaggle license label and the original source's term of use, choose a different dataset.
+
+- Personal or sensitive data. Even if a dataset is openly licensed, please follow ethical requirements regarding privacy and human-subjects data. If you are uncertain whether a dataset contains sensitive human-subject information, choose a different dataset.
+
+- Citation is still good practice. CC0/Public Domain generally do not require attribution, but it's good practice to cite the dataset source and Kaggle page.
+
+
+Your submission should include the following:
+
+- The web link to the dataset.
+
+- A screenshot of the license. For a quick and dirty way to add pictures into R Markdown, you can use the `![]()` with the path to the picture inside `()`.
+
+- The code you used to load the data into R.
+
+- The plot between two variables you chose, and a 2-3 sentence interpretation of the plot.
+
+
+
+
+
+
+
