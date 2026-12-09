@@ -29,8 +29,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   
   
-<link rel="prev" href="bayes-theorem.html"/>
-<link rel="next" href="lab-2.html"/>
+<link rel="prev" href="central-limit-theorem.html"/>
+
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -51,6 +51,14 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
 
 
 <style type="text/css">
@@ -147,14 +155,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="5" data-path="describe-3-variables.html"><a href="describe-3-variables.html"><i class="fa fa-check"></i><b>5</b> Describe 3 variables</a></li>
 <li class="chapter" data-level="6" data-path="probability.html"><a href="probability.html"><i class="fa fa-check"></i><b>6</b> Probability</a></li>
 <li class="chapter" data-level="7" data-path="bayes-theorem.html"><a href="bayes-theorem.html"><i class="fa fa-check"></i><b>7</b> Bayes’ Theorem</a></li>
+<li class="chapter" data-level="8" data-path="distributions.html"><a href="distributions.html"><i class="fa fa-check"></i><b>8</b> Distributions</a></li>
+<li class="chapter" data-level="9" data-path="sampling-distribution.html"><a href="sampling-distribution.html"><i class="fa fa-check"></i><b>9</b> Sampling distribution</a></li>
+<li class="chapter" data-level="10" data-path="central-limit-theorem.html"><a href="central-limit-theorem.html"><i class="fa fa-check"></i><b>10</b> Central Limit Theorem</a></li>
 <li class="part"><span><b>II Hypothesis testing</b></span></li>
 <li class="part"><span><b>III Regression</b></span></li>
 <li class="part"><span><b>IV Labs</b></span></li>
 <li class="chapter" data-level="" data-path="lab-1.html"><a href="lab-1.html"><i class="fa fa-check"></i>Lab 1</a></li>
-<li class="chapter" data-level="" data-path="lab-2.html"><a href="lab-2.html"><i class="fa fa-check"></i>Lab 2</a></li>
-<li class="chapter" data-level="" data-path="lab-3.html"><a href="lab-3.html"><i class="fa fa-check"></i>Lab 3</a></li>
-<li class="part"><span><b>V Homework</b></span></li>
-<li class="chapter" data-level="" data-path="homework-1.html"><a href="homework-1.html"><i class="fa fa-check"></i>Homework 1</a></li>
 </ul>
 
       </nav>
@@ -200,7 +207,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ol style="list-style-type: decimal">
 <li>Create a vector of all the odd integers between 11 and 51, and give it a name.</li>
 </ol>
-<div class="sourceCode" id="cb84"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb84-1"><a href="lab-1.html#cb84-1" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">11</span>, <span class="dv">51</span>, <span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="lab-1.html#cb146-1" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">11</span>, <span class="dv">51</span>, <span class="dv">2</span>)</span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li><p>Use R to calculate the Z-score of 40 with respect to the vector <code>a</code>.</p></li>
 <li><p>Calculate the mean and standard deviation of this vector using <code>mean</code>, <code>var</code> and <code>sd</code> functions (ignoring whether it’s from the population or sample). Confirm that the variance is the square of SD.</p></li>
@@ -213,11 +220,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h4>2. Packages<a href="lab-1.html#packages" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>A big reason why <code>R</code> is so powerful is due to its packages! Packages contain different functions such as pretty plots, fancy statistical tools and tools for other packages. <code>R</code> comes with a couple of basic packages, but we often encounter the situation of needing some functionality in other packages. Here we will learn to install and load some useful ones.</p>
 <p><strong>You only need to install a particular package once on your machine.</strong> The most common situation where you need to reinstall is after a major update to your R version (updating RStudio does not require reinstallation.)</p>
-<div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="lab-1.html#cb85-1" tabindex="-1"></a><span class="co"># Uncomment the following line and run this first!</span></span>
-<span id="cb85-2"><a href="lab-1.html#cb85-2" tabindex="-1"></a><span class="co"># install.packages(c(&quot;ggplot2&quot;,&quot;dplyr&quot;))</span></span></code></pre></div>
-<div class="sourceCode" id="cb86"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb86-1"><a href="lab-1.html#cb86-1" tabindex="-1"></a><span class="co"># Then run this. They need to be included in each Rmd before using their functions.</span></span>
-<span id="cb86-2"><a href="lab-1.html#cb86-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co"># Mostly for plots</span></span>
-<span id="cb86-3"><a href="lab-1.html#cb86-3" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># For handling data</span></span></code></pre></div>
+<div class="sourceCode" id="cb147"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb147-1"><a href="lab-1.html#cb147-1" tabindex="-1"></a><span class="co"># Uncomment the following line and run this first!</span></span>
+<span id="cb147-2"><a href="lab-1.html#cb147-2" tabindex="-1"></a><span class="co"># install.packages(c(&quot;ggplot2&quot;,&quot;dplyr&quot;))</span></span></code></pre></div>
+<div class="sourceCode" id="cb148"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb148-1"><a href="lab-1.html#cb148-1" tabindex="-1"></a><span class="co"># Then run this. They need to be included in each Rmd before using their functions.</span></span>
+<span id="cb148-2"><a href="lab-1.html#cb148-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co"># Mostly for plots</span></span>
+<span id="cb148-3"><a href="lab-1.html#cb148-3" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># For handling data</span></span></code></pre></div>
 <p> </p>
 <p> </p>
 </div>
@@ -232,7 +239,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><p>Here, we used <code>read.csv</code> to read in this file. Depending on the format or location, some other ways to load the data may be appropriate. For now, let’s load the data directly from the Internet.</p></li>
 <li><p>What happens when you run this code?</p></li>
 </ul>
-<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="lab-1.html#cb87-1" tabindex="-1"></a>spotify <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-01-21/spotify_songs.csv&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb149"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb149-1"><a href="lab-1.html#cb149-1" tabindex="-1"></a>spotify <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-01-21/spotify_songs.csv&quot;</span>)</span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li>Get to know the data - Part I</li>
 </ol>
@@ -244,17 +251,17 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li>Get to know the data: Part II</li>
 </ol>
 <p>Try out each function below. Identify what each function tells you about the spotify data and note this in the ???:</p>
-<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="lab-1.html#cb88-1" tabindex="-1"></a><span class="co"># ??? </span></span>
-<span id="cb88-2"><a href="lab-1.html#cb88-2" tabindex="-1"></a><span class="fu">dim</span>(spotify)</span>
-<span id="cb88-3"><a href="lab-1.html#cb88-3" tabindex="-1"></a></span>
-<span id="cb88-4"><a href="lab-1.html#cb88-4" tabindex="-1"></a><span class="co"># ???</span></span>
-<span id="cb88-5"><a href="lab-1.html#cb88-5" tabindex="-1"></a><span class="fu">nrow</span>(spotify)</span>
-<span id="cb88-6"><a href="lab-1.html#cb88-6" tabindex="-1"></a></span>
-<span id="cb88-7"><a href="lab-1.html#cb88-7" tabindex="-1"></a><span class="co"># ???</span></span>
-<span id="cb88-8"><a href="lab-1.html#cb88-8" tabindex="-1"></a><span class="fu">head</span>(spotify)</span>
-<span id="cb88-9"><a href="lab-1.html#cb88-9" tabindex="-1"></a></span>
-<span id="cb88-10"><a href="lab-1.html#cb88-10" tabindex="-1"></a><span class="co"># ???</span></span>
-<span id="cb88-11"><a href="lab-1.html#cb88-11" tabindex="-1"></a><span class="fu">names</span>(spotify)</span></code></pre></div>
+<div class="sourceCode" id="cb150"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb150-1"><a href="lab-1.html#cb150-1" tabindex="-1"></a><span class="co"># ??? </span></span>
+<span id="cb150-2"><a href="lab-1.html#cb150-2" tabindex="-1"></a><span class="fu">dim</span>(spotify)</span>
+<span id="cb150-3"><a href="lab-1.html#cb150-3" tabindex="-1"></a></span>
+<span id="cb150-4"><a href="lab-1.html#cb150-4" tabindex="-1"></a><span class="co"># ???</span></span>
+<span id="cb150-5"><a href="lab-1.html#cb150-5" tabindex="-1"></a><span class="fu">nrow</span>(spotify)</span>
+<span id="cb150-6"><a href="lab-1.html#cb150-6" tabindex="-1"></a></span>
+<span id="cb150-7"><a href="lab-1.html#cb150-7" tabindex="-1"></a><span class="co"># ???</span></span>
+<span id="cb150-8"><a href="lab-1.html#cb150-8" tabindex="-1"></a><span class="fu">head</span>(spotify)</span>
+<span id="cb150-9"><a href="lab-1.html#cb150-9" tabindex="-1"></a></span>
+<span id="cb150-10"><a href="lab-1.html#cb150-10" tabindex="-1"></a><span class="co"># ???</span></span>
+<span id="cb150-11"><a href="lab-1.html#cb150-11" tabindex="-1"></a><span class="fu">names</span>(spotify)</span></code></pre></div>
 <ol start="4" style="list-style-type: decimal">
 <li>Knit!</li>
 </ol>
@@ -268,11 +275,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><p><strong>Same folder:</strong> If the <code>.csv</code> file is saved in the <strong>exact same folder</strong> as your <code>.Rmd</code> file, you only need to type the file name in quotes.</p></li>
 <li><p><strong>Different folder:</strong> If the file is stored somewhere else (for example, inside a <code>data</code> subfolder or your <code>Downloads</code> folder), you need to tell R the exact file path to get there.</p></li>
 </ul>
-<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="lab-1.html#cb89-1" tabindex="-1"></a><span class="co"># If diabetes_risk.csv is in the same folder as your .Rmd file:</span></span>
-<span id="cb89-2"><a href="lab-1.html#cb89-2" tabindex="-1"></a>diabetes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;diabetes_risk.csv&quot;</span>)</span>
-<span id="cb89-3"><a href="lab-1.html#cb89-3" tabindex="-1"></a></span>
-<span id="cb89-4"><a href="lab-1.html#cb89-4" tabindex="-1"></a><span class="co"># If it is inside a subfolder called &quot;data&quot;:</span></span>
-<span id="cb89-5"><a href="lab-1.html#cb89-5" tabindex="-1"></a>diabetes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/diabetes_risk.csv&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb151"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb151-1"><a href="lab-1.html#cb151-1" tabindex="-1"></a><span class="co"># If diabetes_risk.csv is in the same folder as your .Rmd file:</span></span>
+<span id="cb151-2"><a href="lab-1.html#cb151-2" tabindex="-1"></a>diabetes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;diabetes_risk.csv&quot;</span>)</span>
+<span id="cb151-3"><a href="lab-1.html#cb151-3" tabindex="-1"></a></span>
+<span id="cb151-4"><a href="lab-1.html#cb151-4" tabindex="-1"></a><span class="co"># If it is inside a subfolder called &quot;data&quot;:</span></span>
+<span id="cb151-5"><a href="lab-1.html#cb151-5" tabindex="-1"></a>diabetes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/diabetes_risk.csv&quot;</span>)</span></code></pre></div>
 <p><strong>Exercise:</strong></p>
 <ol style="list-style-type: decimal">
 <li><p>Download <code>diabetes_risk.csv</code> and save it in the same folder as your <code>Lab_1.Rmd</code> file.</p></li>
@@ -296,10 +303,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ol style="list-style-type: decimal">
 <li>Run the code below and note what <code>class()</code> returns for each object.</li>
 </ol>
-<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="lab-1.html#cb90-1" tabindex="-1"></a><span class="fu">class</span>(diabetes)</span>
-<span id="cb90-2"><a href="lab-1.html#cb90-2" tabindex="-1"></a><span class="fu">class</span>(a)</span>
-<span id="cb90-3"><a href="lab-1.html#cb90-3" tabindex="-1"></a><span class="fu">class</span>(<span class="st">&quot;Grinnell&quot;</span>)</span>
-<span id="cb90-4"><a href="lab-1.html#cb90-4" tabindex="-1"></a><span class="fu">class</span>(<span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb152"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb152-1"><a href="lab-1.html#cb152-1" tabindex="-1"></a><span class="fu">class</span>(diabetes)</span>
+<span id="cb152-2"><a href="lab-1.html#cb152-2" tabindex="-1"></a><span class="fu">class</span>(a)</span>
+<span id="cb152-3"><a href="lab-1.html#cb152-3" tabindex="-1"></a><span class="fu">class</span>(<span class="st">&quot;Grinnell&quot;</span>)</span>
+<span id="cb152-4"><a href="lab-1.html#cb152-4" tabindex="-1"></a><span class="fu">class</span>(<span class="cn">TRUE</span>)</span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li>What happens if you try to run <code>mean("Grinnell")</code>? Why?</li>
 </ol>
@@ -323,16 +330,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ol style="list-style-type: decimal">
 <li>Use the <code>$</code> sign to extract the <code>age</code> column from <code>diabetes</code>, and calculate its mean and class.</li>
 </ol>
-<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="lab-1.html#cb91-1" tabindex="-1"></a><span class="fu">mean</span>(diabetes<span class="sc">$</span>age)</span>
-<span id="cb91-2"><a href="lab-1.html#cb91-2" tabindex="-1"></a><span class="fu">class</span>(diabetes<span class="sc">$</span>age)</span></code></pre></div>
+<div class="sourceCode" id="cb153"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb153-1"><a href="lab-1.html#cb153-1" tabindex="-1"></a><span class="fu">mean</span>(diabetes<span class="sc">$</span>age)</span>
+<span id="cb153-2"><a href="lab-1.html#cb153-2" tabindex="-1"></a><span class="fu">class</span>(diabetes<span class="sc">$</span>age)</span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li><p>What is the <code>class()</code> of <code>diabetes$city</code>?</p></li>
 <li><p>Try running each line below and note what it gives you:</p></li>
 </ol>
-<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="lab-1.html#cb92-1" tabindex="-1"></a>diabetes[<span class="dv">1</span>, ]</span>
-<span id="cb92-2"><a href="lab-1.html#cb92-2" tabindex="-1"></a>diabetes[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">2</span>]</span>
-<span id="cb92-3"><a href="lab-1.html#cb92-3" tabindex="-1"></a>diabetes[<span class="dv">3</span>, <span class="dv">5</span>]</span>
-<span id="cb92-4"><a href="lab-1.html#cb92-4" tabindex="-1"></a>diabetes[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>)]</span></code></pre></div>
+<div class="sourceCode" id="cb154"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb154-1"><a href="lab-1.html#cb154-1" tabindex="-1"></a>diabetes[<span class="dv">1</span>, ]</span>
+<span id="cb154-2"><a href="lab-1.html#cb154-2" tabindex="-1"></a>diabetes[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">2</span>]</span>
+<span id="cb154-3"><a href="lab-1.html#cb154-3" tabindex="-1"></a>diabetes[<span class="dv">3</span>, <span class="dv">5</span>]</span>
+<span id="cb154-4"><a href="lab-1.html#cb154-4" tabindex="-1"></a>diabetes[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>)]</span></code></pre></div>
 <ol start="4" style="list-style-type: decimal">
 <li>Write a line of code using <code>[,]</code> to get the <code>bmi</code> (5th column) of the 10th patient.</li>
 </ol>
@@ -363,10 +370,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><p><strong><code>filter()</code>:</strong> Keeps only the <strong>rows</strong> that meet a specific condition (e.g., <code>==</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>).</p></li>
 <li><p><strong><code>mutate()</code>:</strong> Creates a <strong>new column</strong> (or modifies an existing one) based on existing columns.</p></li>
 </ul>
-<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="lab-1.html#cb93-1" tabindex="-1"></a><span class="co"># Example: Keep only patients older than 50, AND THEN create a new column for systolic - diastolic BP</span></span>
-<span id="cb93-2"><a href="lab-1.html#cb93-2" tabindex="-1"></a>older_patients <span class="ot">&lt;-</span> diabetes <span class="sc">%&gt;%</span></span>
-<span id="cb93-3"><a href="lab-1.html#cb93-3" tabindex="-1"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;</span> <span class="dv">50</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb93-4"><a href="lab-1.html#cb93-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">bp_diff =</span> blood_pressure_systolic <span class="sc">-</span> blood_pressure_diastolic)</span></code></pre></div>
+<div class="sourceCode" id="cb155"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb155-1"><a href="lab-1.html#cb155-1" tabindex="-1"></a><span class="co"># Example: Keep only patients older than 50, AND THEN create a new column for systolic - diastolic BP</span></span>
+<span id="cb155-2"><a href="lab-1.html#cb155-2" tabindex="-1"></a>older_patients <span class="ot">&lt;-</span> diabetes <span class="sc">%&gt;%</span></span>
+<span id="cb155-3"><a href="lab-1.html#cb155-3" tabindex="-1"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;</span> <span class="dv">50</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb155-4"><a href="lab-1.html#cb155-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">bp_diff =</span> blood_pressure_systolic <span class="sc">-</span> blood_pressure_diastolic)</span></code></pre></div>
 <p><strong>Exercise:</strong></p>
 <ol style="list-style-type: decimal">
 <li><p>Using <code>%&gt;%</code> and <code>filter()</code>, create a new dataset called <code>mumbai_data</code> that only contains patients where <code>city == "Mumbai"</code>. How many rows are in <code>mumbai_data</code>?</p></li>
@@ -381,8 +388,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
           </div>
         </div>
       </div>
-<a href="bayes-theorem.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="lab-2.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="central-limit-theorem.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Lecture 10 Central Limit Theorem | STA-209 Applied Statistics</title>
+  <meta name="description" content="Lecture 10 Central Limit Theorem | STA-209 Applied Statistics" />
+  <meta name="generator" content="bookdown 0.48.1 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Lecture 10 Central Limit Theorem | STA-209 Applied Statistics" />
+  <meta property="og:type" content="book" />
+  
+  
+  <meta name="github-repo" content="zuofuhuang/STA-209_Bookdown_S27" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Lecture 10 Central Limit Theorem | STA-209 Applied Statistics" />
+  
+  
+  
+
+<meta name="author" content="Spring 2027, Grinnell College" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="sampling-distribution.html"/>
+<link rel="next" href="lab-1.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Hello!</a></li>
+<li class="chapter" data-level="" data-path="course-schedule.html"><a href="course-schedule.html"><i class="fa fa-check"></i>Course schedule</a></li>
+<li class="chapter" data-level="1" data-path="first-day.html"><a href="first-day.html"><i class="fa fa-check"></i><b>1</b> First day</a></li>
+<li class="part"><span><b>I What does data look like?</b></span></li>
+<li class="chapter" data-level="2" data-path="intro-to-r.html"><a href="intro-to-r.html"><i class="fa fa-check"></i><b>2</b> Intro to R</a></li>
+<li class="chapter" data-level="3" data-path="describe-1-variable.html"><a href="describe-1-variable.html"><i class="fa fa-check"></i><b>3</b> Describe 1 variable</a></li>
+<li class="chapter" data-level="4" data-path="describe-2-variables.html"><a href="describe-2-variables.html"><i class="fa fa-check"></i><b>4</b> Describe 2 variables</a></li>
+<li class="chapter" data-level="5" data-path="describe-3-variables.html"><a href="describe-3-variables.html"><i class="fa fa-check"></i><b>5</b> Describe 3 variables</a></li>
+<li class="chapter" data-level="6" data-path="probability.html"><a href="probability.html"><i class="fa fa-check"></i><b>6</b> Probability</a></li>
+<li class="chapter" data-level="7" data-path="bayes-theorem.html"><a href="bayes-theorem.html"><i class="fa fa-check"></i><b>7</b> Bayes’ Theorem</a></li>
+<li class="chapter" data-level="8" data-path="distributions.html"><a href="distributions.html"><i class="fa fa-check"></i><b>8</b> Distributions</a></li>
+<li class="chapter" data-level="9" data-path="sampling-distribution.html"><a href="sampling-distribution.html"><i class="fa fa-check"></i><b>9</b> Sampling distribution</a></li>
+<li class="chapter" data-level="10" data-path="central-limit-theorem.html"><a href="central-limit-theorem.html"><i class="fa fa-check"></i><b>10</b> Central Limit Theorem</a></li>
+<li class="part"><span><b>II Hypothesis testing</b></span></li>
+<li class="part"><span><b>III Regression</b></span></li>
+<li class="part"><span><b>IV Labs</b></span></li>
+<li class="chapter" data-level="" data-path="lab-1.html"><a href="lab-1.html"><i class="fa fa-check"></i>Lab 1</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">STA-209 Applied Statistics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="central-limit-theorem" class="section level1 hasAnchor" number="10">
+<h1><span class="header-section-number">Lecture 10</span> Central Limit Theorem<a href="central-limit-theorem.html#central-limit-theorem" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="learning-goals-4" class="section level2 unnumbered hasAnchor">
+<h2>Learning Goals<a href="central-limit-theorem.html#learning-goals-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Understand the Concept</strong></th>
+<th><strong>Apply the Concept</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Describe the center, spread, and shape of the sampling distribution of <span class="math inline">\(\bar X\)</span>.</strong></td>
+<td><strong>1. Use the Central Limit Theorem to approximate probabilities involving a sample mean.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>2. Explain why averaging can produce an approximately normal distribution even when the population is not normal.</strong></td>
+<td><strong>2. Use R simulation to explore how sample size changes the shape of a sampling distribution.</strong></td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+</div>
+<div id="what-does-a-sampling-distribution-look-like" class="section level2 hasAnchor" number="10.1">
+<h2><span class="header-section-number">10.1</span> What Does a Sampling Distribution Look Like?<a href="central-limit-theorem.html#what-does-a-sampling-distribution-look-like" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Last time, we learned that sample means vary from sample to sample and that the standard error measures that variability.</p>
+<p>For the sample mean,</p>
+<p><span class="math display">\[
+SE(\bar X)=\frac{\sigma}{\sqrt n}.
+\]</span></p>
+<p>But knowing the spread is not enough to completely describe a distribution.</p>
+<p>We would also like to know:</p>
+<ol style="list-style-type: decimal">
+<li>Where is the sampling distribution centered?</li>
+<li>How spread out is it?</li>
+<li>What shape does it have?</li>
+</ol>
+<p>The first two questions have particularly clean answers.</p>
+<p>If random samples of size <span class="math inline">\(n\)</span> are taken from a population with mean <span class="math inline">\(\mu\)</span> and standard deviation <span class="math inline">\(\sigma\)</span>, then</p>
+<p><span class="math display">\[
+E(\bar X)=\mu
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+SE(\bar X)=\frac{\sigma}{\sqrt n}.
+\]</span></p>
+<div class="key-box">
+<p>The sample mean is centered at the population mean.</p>
+<p>Across repeated samples, <span class="math inline">\(\bar X\)</span> does not systematically overestimate or underestimate <span class="math inline">\(\mu\)</span>.</p>
+</div>
+<p>The interesting question is the <strong>shape</strong>.</p>
+<p> </p>
+<p> </p>
+</div>
+<div id="start-with-the-easy-case-a-normal-population" class="section level2 hasAnchor" number="10.2">
+<h2><span class="header-section-number">10.2</span> Start with the Easy Case: A Normal Population<a href="central-limit-theorem.html#start-with-the-easy-case-a-normal-population" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Before looking at a skewed population, it helps to start with a case where we already know exactly what should happen.</p>
+<p>Suppose individual observations come from a normal population with</p>
+<p><span class="math display">\[
+\mu = 50, \qquad \sigma = 10.
+\]</span></p>
+<div class="sourceCode" id="cb127"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb127-1"><a href="central-limit-theorem.html#cb127-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb127-2"><a href="central-limit-theorem.html#cb127-2" tabindex="-1"></a>normal_population <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100000</span>, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">10</span>)</span>
+<span id="cb127-3"><a href="central-limit-theorem.html#cb127-3" tabindex="-1"></a></span>
+<span id="cb127-4"><a href="central-limit-theorem.html#cb127-4" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">x =</span> normal_population[<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>]), <span class="fu">aes</span>(<span class="at">x =</span> x)) <span class="sc">+</span></span>
+<span id="cb127-5"><a href="central-limit-theorem.html#cb127-5" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">35</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb127-6"><a href="central-limit-theorem.html#cb127-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;A Normal Population&quot;</span>,</span>
+<span id="cb127-7"><a href="central-limit-theorem.html#cb127-7" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Value&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>) <span class="sc">+</span></span>
+<span id="cb127-8"><a href="central-limit-theorem.html#cb127-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/normal-population-1.png" alt="" width="672" /></p>
+<div class="question-box">
+<p><strong>Before we simulate</strong></p>
+<p>Suppose we repeatedly take random samples of size <span class="math inline">\(n=25\)</span> and calculate the mean of each sample.</p>
+<ol style="list-style-type: decimal">
+<li>Where do you expect those sample means to be centered?</li>
+<li>Will the sample means have more spread or less spread than the individual observations?</li>
+<li>What do you expect the shape of the sampling distribution to look like?</li>
+<li>Using the standard error formula, predict the standard deviation of the sample means.</li>
+</ol>
+</div>
+<p>Now let R repeat this sampling process 5,000 times.</p>
+<div class="sourceCode" id="cb128"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb128-1"><a href="central-limit-theorem.html#cb128-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb128-2"><a href="central-limit-theorem.html#cb128-2" tabindex="-1"></a></span>
+<span id="cb128-3"><a href="central-limit-theorem.html#cb128-3" tabindex="-1"></a>normal_means_25 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(</span>
+<span id="cb128-4"><a href="central-limit-theorem.html#cb128-4" tabindex="-1"></a>  <span class="dv">5000</span>,</span>
+<span id="cb128-5"><a href="central-limit-theorem.html#cb128-5" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">sample</span>(normal_population, <span class="at">size =</span> <span class="dv">25</span>))</span>
+<span id="cb128-6"><a href="central-limit-theorem.html#cb128-6" tabindex="-1"></a>)</span>
+<span id="cb128-7"><a href="central-limit-theorem.html#cb128-7" tabindex="-1"></a></span>
+<span id="cb128-8"><a href="central-limit-theorem.html#cb128-8" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">sample_mean =</span> normal_means_25), <span class="fu">aes</span>(<span class="at">x =</span> sample_mean)) <span class="sc">+</span></span>
+<span id="cb128-9"><a href="central-limit-theorem.html#cb128-9" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">35</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb128-10"><a href="central-limit-theorem.html#cb128-10" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Sampling Distribution of the Mean, n = 25&quot;</span>,</span>
+<span id="cb128-11"><a href="central-limit-theorem.html#cb128-11" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Sample mean&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>) <span class="sc">+</span></span>
+<span id="cb128-12"><a href="central-limit-theorem.html#cb128-12" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/normal-sampling-distribution-1.png" alt="" width="672" /></p>
+<p>Let’s compare what we predicted with what happened in the simulation.</p>
+<div class="sourceCode" id="cb129"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb129-1"><a href="central-limit-theorem.html#cb129-1" tabindex="-1"></a><span class="fu">mean</span>(normal_means_25)</span></code></pre></div>
+<pre><code>## [1] 50.02057</code></pre>
+<div class="sourceCode" id="cb131"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb131-1"><a href="central-limit-theorem.html#cb131-1" tabindex="-1"></a><span class="fu">sd</span>(normal_means_25)</span></code></pre></div>
+<pre><code>## [1] 1.99676</code></pre>
+<div class="sourceCode" id="cb133"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb133-1"><a href="central-limit-theorem.html#cb133-1" tabindex="-1"></a><span class="dv">10</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">25</span>)</span></code></pre></div>
+<pre><code>## [1] 2</code></pre>
+<div class="key-box">
+<p>When the population itself is normal, the sampling distribution of <span class="math inline">\(\bar X\)</span> is <strong>normal for any sample size</strong>.</p>
+<p>If</p>
+<p><span class="math display">\[
+X \sim N(\mu,\sigma),
+\]</span></p>
+<p>then</p>
+<p><span class="math display">\[
+\bar X \sim N\left(\mu,\frac{\sigma}{\sqrt n}\right).
+\]</span></p>
+<p>We read this as: The sample mean follows a Normal distribution with mean <span class="math inline">\(\mu\)</span> (mew) and standard deviation of <span class="math inline">\(\frac{\sigma}{\sqrt{n}}\)</span> (sigma over square root of <span class="math inline">\(n\)</span>).</p>
+<p>In this special case, we do not need a large <span class="math inline">\(n\)</span> for the sampling distribution to have a normal shape.</p>
+</div>
+<div class="question-box">
+<p><strong>What if <span class="math inline">\(n\)</span> changes?</strong></p>
+<p>Without running any code yet, predict what would happen if we changed the sample size from <span class="math inline">\(n=25\)</span> to <span class="math inline">\(n=4\)</span>.</p>
+<ul>
+<li>Would the center change?</li>
+<li>Would the shape stop being normal?</li>
+<li>Would the spread get larger or smaller?</li>
+<li>What should the new standard error be?</li>
+</ul>
+<p>Then change <code>size = 25</code> to <code>size = 4</code> in the code above and check your predictions.</p>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="watching-the-central-limit-theorem-happen" class="section level2 hasAnchor" number="10.3">
+<h2><span class="header-section-number">10.3</span> Watching the Central Limit Theorem Happen<a href="central-limit-theorem.html#watching-the-central-limit-theorem-happen" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>If the population itself is normal, then the sampling distribution of <span class="math inline">\(\bar X\)</span> is normal for any sample size. But what if the population is strongly skewed?</p>
+<div class="sourceCode" id="cb135"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb135-1"><a href="central-limit-theorem.html#cb135-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb135-2"><a href="central-limit-theorem.html#cb135-2" tabindex="-1"></a>skewed_population <span class="ot">&lt;-</span> <span class="fu">rexp</span>(<span class="dv">100000</span>, <span class="at">rate =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">10</span>)</span>
+<span id="cb135-3"><a href="central-limit-theorem.html#cb135-3" tabindex="-1"></a></span>
+<span id="cb135-4"><a href="central-limit-theorem.html#cb135-4" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">x =</span> skewed_population[<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>]), <span class="fu">aes</span>(<span class="at">x =</span> x)) <span class="sc">+</span></span>
+<span id="cb135-5"><a href="central-limit-theorem.html#cb135-5" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">40</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb135-6"><a href="central-limit-theorem.html#cb135-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;A Strongly Right-Skewed Population&quot;</span>,</span>
+<span id="cb135-7"><a href="central-limit-theorem.html#cb135-7" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Value&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>) <span class="sc">+</span></span>
+<span id="cb135-8"><a href="central-limit-theorem.html#cb135-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/skewed-population-1.png" alt="" width="672" /></p>
+<p>If we take samples from this population and calculate sample means, the distribution begins to change.</p>
+<div class="sourceCode" id="cb136"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb136-1"><a href="central-limit-theorem.html#cb136-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb136-2"><a href="central-limit-theorem.html#cb136-2" tabindex="-1"></a>means_n2 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(skewed_population, <span class="dv">2</span>)))</span>
+<span id="cb136-3"><a href="central-limit-theorem.html#cb136-3" tabindex="-1"></a>means_n10 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(skewed_population, <span class="dv">10</span>)))</span>
+<span id="cb136-4"><a href="central-limit-theorem.html#cb136-4" tabindex="-1"></a>means_n30 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(skewed_population, <span class="dv">30</span>)))</span>
+<span id="cb136-5"><a href="central-limit-theorem.html#cb136-5" tabindex="-1"></a>means_n100 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(skewed_population, <span class="dv">100</span>)))</span></code></pre></div>
+<p>Look first at a very small sample size.</p>
+<div class="sourceCode" id="cb137"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb137-1"><a href="central-limit-theorem.html#cb137-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">sample_mean =</span> means_n2), <span class="fu">aes</span>(<span class="at">x =</span> sample_mean)) <span class="sc">+</span></span>
+<span id="cb137-2"><a href="central-limit-theorem.html#cb137-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">35</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb137-3"><a href="central-limit-theorem.html#cb137-3" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Sampling Distribution, n = 2&quot;</span>,</span>
+<span id="cb137-4"><a href="central-limit-theorem.html#cb137-4" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Sample mean&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>) <span class="sc">+</span></span>
+<span id="cb137-5"><a href="central-limit-theorem.html#cb137-5" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/n2-plot-1.png" alt="" width="672" /></p>
+<p>Now increase the sample size.</p>
+<div class="sourceCode" id="cb138"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb138-1"><a href="central-limit-theorem.html#cb138-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">sample_mean =</span> means_n30), <span class="fu">aes</span>(<span class="at">x =</span> sample_mean)) <span class="sc">+</span></span>
+<span id="cb138-2"><a href="central-limit-theorem.html#cb138-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">35</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb138-3"><a href="central-limit-theorem.html#cb138-3" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Sampling Distribution, n = 30&quot;</span>,</span>
+<span id="cb138-4"><a href="central-limit-theorem.html#cb138-4" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Sample mean&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>) <span class="sc">+</span></span>
+<span id="cb138-5"><a href="central-limit-theorem.html#cb138-5" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/n30-plot-1.png" alt="" width="672" /></p>
+<p>And increase it again.</p>
+<div class="sourceCode" id="cb139"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb139-1"><a href="central-limit-theorem.html#cb139-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">sample_mean =</span> means_n100), <span class="fu">aes</span>(<span class="at">x =</span> sample_mean)) <span class="sc">+</span></span>
+<span id="cb139-2"><a href="central-limit-theorem.html#cb139-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">35</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb139-3"><a href="central-limit-theorem.html#cb139-3" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Sampling Distribution, n = 100&quot;</span>,</span>
+<span id="cb139-4"><a href="central-limit-theorem.html#cb139-4" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Sample mean&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>) <span class="sc">+</span></span>
+<span id="cb139-5"><a href="central-limit-theorem.html#cb139-5" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/n100-plot-1.png" alt="" width="672" /></p>
+<p> </p>
+<p> </p>
+<div class="key-box">
+<p><strong>Central Limit Theorem</strong></p>
+<p>As the sample size becomes sufficiently large, the sampling distribution of the sample mean becomes approximately normal, even when the population distribution itself is not normal.</p>
+<p>Its center is approximately <span class="math inline">\(\mu\)</span>, and its standard error is <span class="math inline">\(\frac{\sigma}{\sqrt n}\)</span>.</p>
+<p><span class="math display">\[\bar{X} \sim N(\mu, \frac{\sigma}{\sqrt{n}})\]</span></p>
+</div>
+<p>There is no universal magic value of <span class="math inline">\(n\)</span> that works for every population. The more skewed or unusual the population is, the more data may be needed before the normal approximation works well.</p>
+<p> </p>
+<p> </p>
+<div class="question-box">
+<p><strong>Whiteboard Question 1</strong></p>
+<p>A population is strongly right-skewed.</p>
+<p>Which should look more nearly normal?</p>
+<ol style="list-style-type: decimal">
+<li>the distribution of individual observations,</li>
+<li>the sampling distribution of <span class="math inline">\(\bar X\)</span> when <span class="math inline">\(n=5\)</span>, or</li>
+<li>the sampling distribution of <span class="math inline">\(\bar X\)</span> when <span class="math inline">\(n=100\)</span>?</li>
+</ol>
+<p>Explain why.</p>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="using-the-sampling-distribution-to-calculate-probabilities" class="section level2 hasAnchor" number="10.4">
+<h2><span class="header-section-number">10.4</span> Using the Sampling Distribution to Calculate Probabilities<a href="central-limit-theorem.html#using-the-sampling-distribution-to-calculate-probabilities" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The CLT becomes useful because it allows us to make probability statements about sample means.</p>
+<p>Suppose a population has</p>
+<p><span class="math display">\[
+\mu=50, \qquad \sigma=10,
+\]</span></p>
+<p>and we take random samples of size</p>
+<p><span class="math display">\[
+n=25.
+\]</span></p>
+<p>Then the sampling distribution of <span class="math inline">\(\bar X\)</span> is approximately normal with</p>
+<p><span class="math display">\[
+\mu_{\bar X}=50
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+SE(\bar X)=\frac{10}{\sqrt{25}}=2.
+\]</span></p>
+<p>So we can write informally</p>
+<p><span class="math display">\[
+\bar X \sim N(50, 2),
+\]</span></p>
+<p>where 2 is the standard deviation of the sampling distribution.</p>
+<div class="example-box">
+<p><strong>Example</strong></p>
+<p>What is the probability that a random sample of 25 observations has a sample mean greater than 54?</p>
+<p>We want</p>
+<p><span class="math display">\[
+P(\bar X&gt;54).
+\]</span></p>
+<p>Because the sampling distribution is approximately normal with mean 50 and standard error 2,</p>
+<p><span class="math display">\[
+Z=\frac{54-50}{2}=2.
+\]</span></p>
+<p>So we are asking for the probability of being more than 2 standard errors above the population mean.</p>
+</div>
+<p>We can calculate that probability in R:</p>
+<div class="sourceCode" id="cb140"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb140-1"><a href="central-limit-theorem.html#cb140-1" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">54</span>, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">2</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<pre><code>## [1] 0.02275013</code></pre>
+<p>Notice what the calculation is doing conceptually:</p>
+<blockquote>
+<p>We know what the population is supposed to look like, and we are asking how unusual a particular sample mean would be.</p>
+</blockquote>
+<div class="question-box">
+<p><strong>Whiteboard Question 2</strong></p>
+<p>Suppose <span class="math inline">\(\mu=100\)</span>, <span class="math inline">\(\sigma=15\)</span>, and <span class="math inline">\(n=36\)</span>.</p>
+<ol style="list-style-type: decimal">
+<li>What is the mean of the sampling distribution of <span class="math inline">\(\bar X\)</span>?</li>
+<li>What is its standard error?</li>
+<li>Approximately what is <span class="math inline">\(P(\bar X&gt;105)\)</span>?</li>
+<li>Would a sample mean of 105 strike you as very unusual under this population model?</li>
+</ol>
+</div>
+<p> </p>
+<p> </p>
+<div class="key-box">
+<p><strong>What the CLT does — and does not — say</strong></p>
+<p>The CLT is about the <strong>sampling distribution of the sample mean</strong>, not about the distribution of the original observations. A highly skewed population does not become normal just because we collect more observations. Instead, the distribution of <span class="math inline">\(\bar X\)</span> across repeated samples becomes more nearly normal.</p>
+<p>Also notice that two things happen as <span class="math inline">\(n\)</span> increases:</p>
+<ul>
+<li>the <strong>shape</strong> of the sampling distribution often becomes more nearly normal;</li>
+<li>the <strong>spread</strong> becomes smaller because <span class="math inline">\(SE=\sigma/\sqrt n\)</span>.</li>
+</ul>
+<p>These are related but conceptually different ideas.</p>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="main-takeaway-and-looking-ahead-1" class="section level2 hasAnchor" number="10.5">
+<h2><span class="header-section-number">10.5</span> Main Takeaway and Looking Ahead<a href="central-limit-theorem.html#main-takeaway-and-looking-ahead-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="key-box">
+<p>For a sufficiently large random sample,</p>
+<p><span class="math display">\[
+\bar X \sim \text{Normal}\left(\mu,\frac{\sigma}{\sqrt n}\right).
+\]</span></p>
+<p>The sampling distribution tells us what sample means are <strong>typical</strong> and what sample means are <strong>unusual</strong> when a particular population model is true.</p>
+</div>
+<p>So far we have treated values such as <span class="math inline">\(\mu=50\)</span> as known facts and asked:</p>
+<blockquote>
+<p><strong>If the population mean really is 50, how unusual would a sample mean of 54 be?</strong></p>
+</blockquote>
+<p>Next time, we reverse the perspective.</p>
+<p>Suppose someone <strong>claims</strong> that the population mean is 50, and we actually observe a sample mean of 54.</p>
+<blockquote>
+<p>What does that observation tell us about the claim?</p>
+</blockquote>
+<p>That is the basic idea of <strong>hypothesis testing</strong>.</p>
+<p> </p>
+<p> </p>
+</div>
+<div id="rstudio-activity-clt-in-a-real-dataset" class="section level2 hasAnchor" number="10.6">
+<h2><span class="header-section-number">10.6</span> RStudio Activity: CLT in a real dataset<a href="central-limit-theorem.html#rstudio-activity-clt-in-a-real-dataset" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>So far, the population distributions were created for you. Now you will recreate the Central Limit Theorem yourself using a dataset that comes with R.</p>
+<p>We will use the <code>faithful</code> dataset, which contains measurements of eruptions of the Old Faithful geyser. The variable <code>eruptions</code> records eruption duration in minutes.</p>
+<div class="sourceCode" id="cb142"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb142-1"><a href="central-limit-theorem.html#cb142-1" tabindex="-1"></a><span class="fu">data</span>(faithful)</span>
+<span id="cb142-2"><a href="central-limit-theorem.html#cb142-2" tabindex="-1"></a><span class="fu">head</span>(faithful)</span></code></pre></div>
+<p>For this activity, treat the observed <code>eruptions</code> values as our <strong>population</strong>.</p>
+<div class="question-box">
+<p><strong>Part A: Understand the population</strong></p>
+<ol style="list-style-type: decimal">
+<li>Make a histogram of <code>faithful$eruptions</code> using the code provided below.</li>
+<li>Describe its shape. Does it look normal?</li>
+<li>Calculate the population mean and population standard deviation using <code>mean()</code> and <code>sd()</code>.</li>
+<li>Based on the population shape, do you think the distribution of sample means will look normal when <span class="math inline">\(n=2\)</span>? What about when <span class="math inline">\(n=30\)</span>?</li>
+</ol>
+</div>
+<div class="sourceCode" id="cb143"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb143-1"><a href="central-limit-theorem.html#cb143-1" tabindex="-1"></a><span class="fu">ggplot</span>(faithful, <span class="fu">aes</span>(<span class="at">x =</span> eruptions)) <span class="sc">+</span></span>
+<span id="cb143-2"><a href="central-limit-theorem.html#cb143-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">25</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb143-3"><a href="central-limit-theorem.html#cb143-3" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Distribution of Old Faithful Eruption Durations&quot;</span>,</span>
+<span id="cb143-4"><a href="central-limit-theorem.html#cb143-4" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Eruption duration (minutes)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>) <span class="sc">+</span></span>
+<span id="cb143-5"><a href="central-limit-theorem.html#cb143-5" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div>
+<div class="question-box">
+<p><strong>Part B: Create one sample mean</strong></p>
+<p>Take a random sample of 5 eruption durations and calculate its mean.</p>
+<div class="sourceCode" id="cb144"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb144-1"><a href="central-limit-theorem.html#cb144-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb144-2"><a href="central-limit-theorem.html#cb144-2" tabindex="-1"></a></span>
+<span id="cb144-3"><a href="central-limit-theorem.html#cb144-3" tabindex="-1"></a>one_sample <span class="ot">&lt;-</span> <span class="fu">sample</span>(faithful<span class="sc">$</span>eruptions, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb144-4"><a href="central-limit-theorem.html#cb144-4" tabindex="-1"></a>one_sample</span>
+<span id="cb144-5"><a href="central-limit-theorem.html#cb144-5" tabindex="-1"></a><span class="fu">mean</span>(one_sample)</span></code></pre></div>
+</div>
+<div class="question-box">
+<p><strong>Part C: Create a sampling distribution</strong></p>
+<p>Complete the code below so that R takes <strong>3,000 samples of size 5</strong>, calculates the mean of each sample, and stores the results.</p>
+<div class="sourceCode" id="cb145"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="central-limit-theorem.html#cb145-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb145-2"><a href="central-limit-theorem.html#cb145-2" tabindex="-1"></a></span>
+<span id="cb145-3"><a href="central-limit-theorem.html#cb145-3" tabindex="-1"></a>faithful_means <span class="ot">&lt;-</span> <span class="fu">replicate</span>(</span>
+<span id="cb145-4"><a href="central-limit-theorem.html#cb145-4" tabindex="-1"></a>  _____,</span>
+<span id="cb145-5"><a href="central-limit-theorem.html#cb145-5" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">sample</span>(faithful<span class="sc">$</span>eruptions, <span class="at">size =</span> _____, <span class="at">replace =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb145-6"><a href="central-limit-theorem.html#cb145-6" tabindex="-1"></a>)</span>
+<span id="cb145-7"><a href="central-limit-theorem.html#cb145-7" tabindex="-1"></a></span>
+<span id="cb145-8"><a href="central-limit-theorem.html#cb145-8" tabindex="-1"></a><span class="fu">hist</span>(faithful_means, <span class="at">breaks =</span> <span class="dv">30</span>)</span></code></pre></div>
+<p>Then answer:</p>
+<ol style="list-style-type: decimal">
+<li>What does each value stored in <code>faithful_means</code> represent?</li>
+<li>Is the histogram you created a distribution of eruption durations or a distribution of <strong>sample means</strong>?</li>
+<li>Approximately where is the sampling distribution centered? Compare this with the mean of <code>faithful$eruptions</code>.</li>
+<li>Calculate <code>sd(faithful_means)</code>. Compare it with <span class="math inline">\(\frac{\text{sd}(\text{faithful\$eruptions})}{\sqrt{5}}\)</span>.</li>
+</ol>
+</div>
+<div class="question-box">
+<p><strong>Part D: Watch the CLT happen</strong></p>
+<p>Repeat Part C using</p>
+<ul>
+<li><span class="math inline">\(n=2\)</span></li>
+<li><span class="math inline">\(n=15\)</span></li>
+<li><span class="math inline">\(n=30\)</span></li>
+<li><span class="math inline">\(n=100\)</span></li>
+</ul>
+<p>For each sample size, examine the shape, center, and spread of the sampling distribution.</p>
+<p>Then summarize what you see:</p>
+<ol style="list-style-type: decimal">
+<li>What stays approximately the same as <span class="math inline">\(n\)</span> increases?</li>
+<li>What gets smaller as <span class="math inline">\(n\)</span> increases?</li>
+<li>What happens to the shape?</li>
+<li>Which pattern is explained by the population mean <span class="math inline">\(\mu\)</span>?</li>
+<li>Which pattern is explained by <span class="math inline">\(SE(\bar X)=\sigma/\sqrt n\)</span>?</li>
+<li>Which pattern is the Central Limit Theorem specifically describing?</li>
+</ol>
+</div>
+<div class="key-box">
+<p>The important part of this exercise is not simply producing a normal-looking histogram. You have recreated the entire logic of the CLT:</p>
+<p><span class="math display">\[
+\text{population}
+\rightarrow
+\text{random samples}
+\rightarrow
+\text{one mean from each sample}
+\rightarrow
+\text{sampling distribution of }\bar X.
+\]</span></p>
+<p>The original observations can have a very non-normal shape while the <strong>sample means</strong> become increasingly normal as <span class="math inline">\(n\)</span> grows.</p>
+</div>
+<p> </p>
+<p> </p>
+
+</div>
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="sampling-distribution.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="lab-1.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "chapter",
+    "scroll_highlight": true
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

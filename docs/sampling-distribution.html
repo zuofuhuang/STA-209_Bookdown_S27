@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Lecture 9 Sampling distribution | STA-209 Applied Statistics</title>
+  <meta name="description" content="Lecture 9 Sampling distribution | STA-209 Applied Statistics" />
+  <meta name="generator" content="bookdown 0.48.1 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Lecture 9 Sampling distribution | STA-209 Applied Statistics" />
+  <meta property="og:type" content="book" />
+  
+  
+  <meta name="github-repo" content="zuofuhuang/STA-209_Bookdown_S27" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Lecture 9 Sampling distribution | STA-209 Applied Statistics" />
+  
+  
+  
+
+<meta name="author" content="Spring 2027, Grinnell College" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="distributions.html"/>
+<link rel="next" href="central-limit-theorem.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Hello!</a></li>
+<li class="chapter" data-level="" data-path="course-schedule.html"><a href="course-schedule.html"><i class="fa fa-check"></i>Course schedule</a></li>
+<li class="chapter" data-level="1" data-path="first-day.html"><a href="first-day.html"><i class="fa fa-check"></i><b>1</b> First day</a></li>
+<li class="part"><span><b>I What does data look like?</b></span></li>
+<li class="chapter" data-level="2" data-path="intro-to-r.html"><a href="intro-to-r.html"><i class="fa fa-check"></i><b>2</b> Intro to R</a></li>
+<li class="chapter" data-level="3" data-path="describe-1-variable.html"><a href="describe-1-variable.html"><i class="fa fa-check"></i><b>3</b> Describe 1 variable</a></li>
+<li class="chapter" data-level="4" data-path="describe-2-variables.html"><a href="describe-2-variables.html"><i class="fa fa-check"></i><b>4</b> Describe 2 variables</a></li>
+<li class="chapter" data-level="5" data-path="describe-3-variables.html"><a href="describe-3-variables.html"><i class="fa fa-check"></i><b>5</b> Describe 3 variables</a></li>
+<li class="chapter" data-level="6" data-path="probability.html"><a href="probability.html"><i class="fa fa-check"></i><b>6</b> Probability</a></li>
+<li class="chapter" data-level="7" data-path="bayes-theorem.html"><a href="bayes-theorem.html"><i class="fa fa-check"></i><b>7</b> Bayes’ Theorem</a></li>
+<li class="chapter" data-level="8" data-path="distributions.html"><a href="distributions.html"><i class="fa fa-check"></i><b>8</b> Distributions</a></li>
+<li class="chapter" data-level="9" data-path="sampling-distribution.html"><a href="sampling-distribution.html"><i class="fa fa-check"></i><b>9</b> Sampling distribution</a></li>
+<li class="chapter" data-level="10" data-path="central-limit-theorem.html"><a href="central-limit-theorem.html"><i class="fa fa-check"></i><b>10</b> Central Limit Theorem</a></li>
+<li class="part"><span><b>II Hypothesis testing</b></span></li>
+<li class="part"><span><b>III Regression</b></span></li>
+<li class="part"><span><b>IV Labs</b></span></li>
+<li class="chapter" data-level="" data-path="lab-1.html"><a href="lab-1.html"><i class="fa fa-check"></i>Lab 1</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">STA-209 Applied Statistics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="sampling-distribution" class="section level1 hasAnchor" number="9">
+<h1><span class="header-section-number">Lecture 9</span> Sampling distribution<a href="sampling-distribution.html#sampling-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="learning-goals-3" class="section level2 unnumbered hasAnchor">
+<h2>Learning Goals<a href="sampling-distribution.html#learning-goals-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Understand the Concept</strong></th>
+<th><strong>Apply the Concept</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Explain why statistics vary from sample to sample.</strong> <br> • Distinguish a sample distribution from a sampling distribution.</td>
+<td><strong>1. Use simulation in R to build a sampling distribution of a sample mean.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>2. Interpret standard error as sampling variability.</strong> <br> • Explain why larger samples produce more precise estimates.</td>
+<td><strong>2. Compare the standard errors produced by different sample sizes.</strong></td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+</div>
+<div id="one-population-many-possible-samples" class="section level2 hasAnchor" number="9.1">
+<h2><span class="header-section-number">9.1</span> One Population, Many Possible Samples<a href="sampling-distribution.html#one-population-many-possible-samples" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Suppose we want to estimate the average exam score of a very large group of students.</p>
+<p>We take one random sample and calculate its mean. That sample mean gives us information about the population mean.</p>
+<p>But there is an immediate problem:</p>
+<blockquote>
+<p>If we had randomly selected a different group of students, would we have obtained exactly the same sample mean?</p>
+</blockquote>
+<p>Almost certainly not.</p>
+<div class="key-box">
+<p><strong>Sampling variability</strong></p>
+<p>Different random samples from the same population generally produce different values of a statistic.</p>
+</div>
+<p>Consider a population whose exam scores have a mean of about 75 and a standard deviation of about 12.</p>
+<div class="sourceCode" id="cb106"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb106-1"><a href="sampling-distribution.html#cb106-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb106-2"><a href="sampling-distribution.html#cb106-2" tabindex="-1"></a>population <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100000</span>, <span class="at">mean =</span> <span class="dv">75</span>, <span class="at">sd =</span> <span class="dv">12</span>)</span></code></pre></div>
+<p>Take a sample of 10 students:</p>
+<div class="sourceCode" id="cb107"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb107-1"><a href="sampling-distribution.html#cb107-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb107-2"><a href="sampling-distribution.html#cb107-2" tabindex="-1"></a>sample_1 <span class="ot">&lt;-</span> <span class="fu">sample</span>(population, <span class="at">size =</span> <span class="dv">10</span>)</span>
+<span id="cb107-3"><a href="sampling-distribution.html#cb107-3" tabindex="-1"></a><span class="fu">mean</span>(sample_1)</span></code></pre></div>
+<pre><code>## [1] 77.41955</code></pre>
+<p>Now take another sample of 10 students:</p>
+<div class="sourceCode" id="cb109"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb109-1"><a href="sampling-distribution.html#cb109-1" tabindex="-1"></a>sample_2 <span class="ot">&lt;-</span> <span class="fu">sample</span>(population, <span class="at">size =</span> <span class="dv">10</span>)</span>
+<span id="cb109-2"><a href="sampling-distribution.html#cb109-2" tabindex="-1"></a><span class="fu">mean</span>(sample_2)</span></code></pre></div>
+<pre><code>## [1] 74.87923</code></pre>
+<p>The population has not changed. The sample size has not changed. The statistic has changed simply because we selected different people.</p>
+<div class="question-box">
+<p>Suppose three students independently take random samples of 20 people from the same population.</p>
+<p>Student A obtains <span class="math inline">\(\bar{x}=73.8\)</span>, Student B obtains <span class="math inline">\(\bar{x}=76.1\)</span>, and Student C obtains <span class="math inline">\(\bar{x}=74.9\)</span>.</p>
+<ol style="list-style-type: decimal">
+<li>Does this mean that someone made a mistake?</li>
+<li>What would you expect to happen if 1,000 students repeated this process?</li>
+<li>Would all possible sample means be equally likely?</li>
+</ol>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="from-repeated-samples-to-a-sampling-distribution" class="section level2 hasAnchor" number="9.2">
+<h2><span class="header-section-number">9.2</span> From Repeated Samples to a Sampling Distribution<a href="sampling-distribution.html#from-repeated-samples-to-a-sampling-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Instead of looking at two or three samples, imagine repeating the process many times.</p>
+<p>Each time we:</p>
+<ol style="list-style-type: decimal">
+<li>randomly select 10 observations,</li>
+<li>calculate the sample mean, and</li>
+<li>save that mean.</li>
+</ol>
+<p>After 5,000 repetitions, we have 5,000 sample means.</p>
+<div class="sourceCode" id="cb111"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb111-1"><a href="sampling-distribution.html#cb111-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb111-2"><a href="sampling-distribution.html#cb111-2" tabindex="-1"></a>means_n10 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(</span>
+<span id="cb111-3"><a href="sampling-distribution.html#cb111-3" tabindex="-1"></a>  <span class="dv">5000</span>,</span>
+<span id="cb111-4"><a href="sampling-distribution.html#cb111-4" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">sample</span>(population, <span class="at">size =</span> <span class="dv">10</span>))</span>
+<span id="cb111-5"><a href="sampling-distribution.html#cb111-5" tabindex="-1"></a>)</span>
+<span id="cb111-6"><a href="sampling-distribution.html#cb111-6" tabindex="-1"></a></span>
+<span id="cb111-7"><a href="sampling-distribution.html#cb111-7" tabindex="-1"></a><span class="fu">head</span>(means_n10)</span></code></pre></div>
+<pre><code>## [1] 77.41955 74.87923 77.93738 73.95835 78.65266 76.44748</code></pre>
+<div class="sourceCode" id="cb113"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb113-1"><a href="sampling-distribution.html#cb113-1" tabindex="-1"></a>means_n40 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(population, <span class="at">size =</span> <span class="dv">40</span>)))</span>
+<span id="cb113-2"><a href="sampling-distribution.html#cb113-2" tabindex="-1"></a><span class="fu">sd</span>(means_n40)</span></code></pre></div>
+<pre><code>## [1] 1.906708</code></pre>
+<p>Now plot those means.</p>
+<div class="sourceCode" id="cb115"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb115-1"><a href="sampling-distribution.html#cb115-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">sample_mean =</span> means_n10), <span class="fu">aes</span>(<span class="at">x =</span> sample_mean)) <span class="sc">+</span></span>
+<span id="cb115-2"><a href="sampling-distribution.html#cb115-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">35</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb115-3"><a href="sampling-distribution.html#cb115-3" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb115-4"><a href="sampling-distribution.html#cb115-4" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Sample mean&quot;</span>,</span>
+<span id="cb115-5"><a href="sampling-distribution.html#cb115-5" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>,</span>
+<span id="cb115-6"><a href="sampling-distribution.html#cb115-6" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Sampling Distribution of the Sample Mean, n = 10&quot;</span></span>
+<span id="cb115-7"><a href="sampling-distribution.html#cb115-7" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb115-8"><a href="sampling-distribution.html#cb115-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/sampling-distribution-1.png" alt="" width="672" /></p>
+<div class="key-box">
+<p><strong>Sampling distribution</strong></p>
+<p>A sampling distribution is the distribution of a <strong>statistic</strong> across many possible samples from the same population.</p>
+<p>Here, each value in the histogram is a sample mean, not an individual student’s exam score.</p>
+</div>
+<p>This distinction is important. We now have three different distributions we could talk about:</p>
+<ul>
+<li>the <strong>population distribution</strong>: all individual values in the population,</li>
+<li>the <strong>sample distribution</strong>: the individual values in one particular sample,</li>
+<li>the <strong>sampling distribution</strong>: the values of a statistic across many possible samples.</li>
+</ul>
+<div class="question-box">
+<p>Suppose a population of individual incomes is strongly right-skewed.</p>
+<p>We take 2,000 random samples of size 25 and calculate the mean income in every sample.</p>
+<p>In the resulting sampling distribution, what does <strong>one observation</strong> represent?</p>
+<p>A. One person’s income<br />
+B. One sample of 25 incomes<br />
+C. The mean income from one sample of 25 people<br />
+D. The population mean</p>
+</div>
+<p> </p>
+<div id="rstudio-exercise-build-your-own-sampling-distribution" class="section level3 unnumbered hasAnchor">
+<h3>RStudio Exercise: Build Your Own Sampling Distribution<a href="sampling-distribution.html#rstudio-exercise-build-your-own-sampling-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Run the following code one line at a time.</p>
+<div class="sourceCode" id="cb116"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb116-1"><a href="sampling-distribution.html#cb116-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb116-2"><a href="sampling-distribution.html#cb116-2" tabindex="-1"></a>population <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100000</span>, <span class="at">mean =</span> <span class="dv">75</span>, <span class="at">sd =</span> <span class="dv">12</span>)</span>
+<span id="cb116-3"><a href="sampling-distribution.html#cb116-3" tabindex="-1"></a>one_sample <span class="ot">&lt;-</span> <span class="fu">sample</span>(population, <span class="at">size =</span> <span class="dv">20</span>)</span>
+<span id="cb116-4"><a href="sampling-distribution.html#cb116-4" tabindex="-1"></a><span class="fu">mean</span>(one_sample)</span>
+<span id="cb116-5"><a href="sampling-distribution.html#cb116-5" tabindex="-1"></a></span>
+<span id="cb116-6"><a href="sampling-distribution.html#cb116-6" tabindex="-1"></a>sample_means <span class="ot">&lt;-</span> <span class="fu">replicate</span>(</span>
+<span id="cb116-7"><a href="sampling-distribution.html#cb116-7" tabindex="-1"></a>  <span class="dv">1000</span>,</span>
+<span id="cb116-8"><a href="sampling-distribution.html#cb116-8" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">sample</span>(population, <span class="at">size =</span> <span class="dv">20</span>))</span>
+<span id="cb116-9"><a href="sampling-distribution.html#cb116-9" tabindex="-1"></a>)</span>
+<span id="cb116-10"><a href="sampling-distribution.html#cb116-10" tabindex="-1"></a></span>
+<span id="cb116-11"><a href="sampling-distribution.html#cb116-11" tabindex="-1"></a><span class="fu">hist</span>(sample_means)</span></code></pre></div>
+<p>Then answer:</p>
+<ol style="list-style-type: decimal">
+<li>What does each number stored in <code>sample_means</code> represent?</li>
+<li>Run <code>mean(sample_means)</code>. What value is it close to?</li>
+<li>Run <code>sd(sample_means)</code>. What does this number describe?</li>
+<li>Change <code>size = 20</code> to <code>size = 100</code>, rerun the simulation, and compare the histogram. What changes?</li>
+</ol>
+<p> </p>
+<p> </p>
+</div>
+</div>
+<div id="standard-error-measuring-sampling-variability" class="section level2 hasAnchor" number="9.3">
+<h2><span class="header-section-number">9.3</span> Standard Error: Measuring Sampling Variability<a href="sampling-distribution.html#standard-error-measuring-sampling-variability" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A sampling distribution is still a distribution, so it has a center and a spread.</p>
+<p>We already use the standard deviation to describe the spread of a distribution. When the distribution happens to be a <strong>sampling distribution</strong>, its standard deviation gets a special name.</p>
+<div class="key-box">
+<p><strong>Standard Error</strong></p>
+<p>The standard error of a statistic is the standard deviation of its sampling distribution.</p>
+<p><span class="math display">\[
+SE = SD(\text{sampling distribution})
+\]</span></p>
+</div>
+<p>For our 5,000 simulated sample means:</p>
+<div class="sourceCode" id="cb117"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb117-1"><a href="sampling-distribution.html#cb117-1" tabindex="-1"></a><span class="fu">sd</span>(means_n10)</span></code></pre></div>
+<pre><code>## [1] 3.809573</code></pre>
+<p>This tells us roughly how much sample means vary from sample to sample when <span class="math inline">\(n=10\)</span>.</p>
+<p>For the sample mean, the theoretical standard error is</p>
+<p><span class="math display">\[
+SE(\bar X)=\frac{\sigma}{\sqrt{n}}.
+\]</span></p>
+<p>With <span class="math inline">\(\sigma=12\)</span> and <span class="math inline">\(n=10\)</span>,</p>
+<p><span class="math display">\[
+SE(\bar X)=\frac{12}{\sqrt{10}}\approx 3.79.
+\]</span></p>
+<p>Compare that with our simulation:</p>
+<div class="sourceCode" id="cb119"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb119-1"><a href="sampling-distribution.html#cb119-1" tabindex="-1"></a><span class="dv">12</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">10</span>)</span></code></pre></div>
+<pre><code>## [1] 3.794733</code></pre>
+<div class="sourceCode" id="cb121"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb121-1"><a href="sampling-distribution.html#cb121-1" tabindex="-1"></a><span class="fu">sd</span>(means_n10)</span></code></pre></div>
+<pre><code>## [1] 3.809573</code></pre>
+<p>The two values should be close.</p>
+<div class="key-box">
+<p>Do not confuse <strong>standard deviation</strong> and <strong>standard error</strong>.</p>
+<ul>
+<li><strong>SD</strong> describes variability among individual observations.</li>
+<li><strong>SE</strong> describes variability of a statistic from sample to sample.</li>
+</ul>
+</div>
+<p>Now consider what happens when the sample size changes.</p>
+<div class="sourceCode" id="cb123"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb123-1"><a href="sampling-distribution.html#cb123-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb123-2"><a href="sampling-distribution.html#cb123-2" tabindex="-1"></a>means_n5 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(population, <span class="at">size =</span> <span class="dv">5</span>)))</span>
+<span id="cb123-3"><a href="sampling-distribution.html#cb123-3" tabindex="-1"></a>means_n20 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(population, <span class="at">size =</span> <span class="dv">20</span>)))</span>
+<span id="cb123-4"><a href="sampling-distribution.html#cb123-4" tabindex="-1"></a>means_n100 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(population, <span class="at">size =</span> <span class="dv">100</span>)))</span>
+<span id="cb123-5"><a href="sampling-distribution.html#cb123-5" tabindex="-1"></a></span>
+<span id="cb123-6"><a href="sampling-distribution.html#cb123-6" tabindex="-1"></a><span class="fu">c</span>(</span>
+<span id="cb123-7"><a href="sampling-distribution.html#cb123-7" tabindex="-1"></a>  <span class="at">n5 =</span> <span class="fu">sd</span>(means_n5),</span>
+<span id="cb123-8"><a href="sampling-distribution.html#cb123-8" tabindex="-1"></a>  <span class="at">n20 =</span> <span class="fu">sd</span>(means_n20),</span>
+<span id="cb123-9"><a href="sampling-distribution.html#cb123-9" tabindex="-1"></a>  <span class="at">n100 =</span> <span class="fu">sd</span>(means_n100)</span>
+<span id="cb123-10"><a href="sampling-distribution.html#cb123-10" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>##       n5      n20     n100 
+## 5.376111 2.707392 1.205553</code></pre>
+<p>As sample size increases, the standard error decreases.</p>
+<p><span class="math display">\[
+SE(\bar X)=\frac{\sigma}{\sqrt n}
+\]</span></p>
+<p>The square root matters: quadrupling the sample size cuts the standard error in half.</p>
+<div class="question-box">
+<p>Suppose two studies estimate the same population mean.</p>
+<ul>
+<li>Study A uses <span class="math inline">\(n=25\)</span>.</li>
+<li>Study B uses <span class="math inline">\(n=100\)</span>.</li>
+</ul>
+<p>Assume the population standard deviation is the same for both studies.</p>
+<ol style="list-style-type: decimal">
+<li>Which study has the smaller standard error?</li>
+<li>How many times as large is the standard error in Study A compared with Study B?</li>
+<li>Which study should generally produce a more precise estimate of the population mean?</li>
+</ol>
+</div>
+<p> </p>
+<p><strong>Note on accuracy versus precision</strong></p>
+<p>A sample mean can be close to the population mean in one particular sample simply by luck. What standard error describes is something different: how <strong>precisely</strong> the sampling process tends to estimate the population mean over repeated samples. Two estimators could both be centered at the correct population value but have very different standard errors. The estimator with the smaller standard error will produce estimates that cluster more tightly around the truth.</p>
+<p> </p>
+<div class="question-box">
+<p><strong>Which Study Is More Precise?</strong></p>
+<p>Suppose the population standard deviation is <span class="math inline">\(\sigma=12\)</span>. Three researchers plan to estimate the same population mean using sample sizes of 16, 36, and 144.</p>
+<p>Before using R:</p>
+<ol style="list-style-type: decimal">
+<li>Rank the three studies from <strong>largest</strong> to <strong>smallest</strong> standard error.</li>
+<li>Predict the standard error for each study using <span class="math inline">\(SE=\sigma/\sqrt n\)</span>.</li>
+<li>How much must the sample size increase to cut the standard error in half?</li>
+</ol>
+<p>Then check your predictions in R:</p>
+<div class="sourceCode" id="cb125"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb125-1"><a href="sampling-distribution.html#cb125-1" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">36</span>, <span class="dv">144</span>)</span>
+<span id="cb125-2"><a href="sampling-distribution.html#cb125-2" tabindex="-1"></a><span class="dv">12</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span></code></pre></div>
+<p>Now try this extension:</p>
+<div class="sourceCode" id="cb126"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb126-1"><a href="sampling-distribution.html#cb126-1" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">100</span>, <span class="dv">400</span>, <span class="dv">1600</span>)</span>
+<span id="cb126-2"><a href="sampling-distribution.html#cb126-2" tabindex="-1"></a><span class="dv">12</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span></code></pre></div>
+<p>What pattern do you notice? Why does increasing <span class="math inline">\(n\)</span> have <strong>diminishing returns</strong> for precision?</p>
+</div>
+<p>A useful practical lesson is that larger samples help, but the improvement follows a square-root relationship. Doubling the sample size does <strong>not</strong> cut the standard error in half; to cut the standard error in half, we need four times as many observations.</p>
+<p> </p>
+<p> </p>
+</div>
+<div id="main-takeaway-and-looking-ahead" class="section level2 hasAnchor" number="9.4">
+<h2><span class="header-section-number">9.4</span> Main Takeaway and Looking Ahead<a href="sampling-distribution.html#main-takeaway-and-looking-ahead" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="key-box">
+<p><span class="math display">\[
+\text{Random samples vary}
+\quad\longrightarrow\quad
+\text{statistics vary}
+\quad\longrightarrow\quad
+\text{statistics have sampling distributions}
+\]</span></p>
+<p>The <strong>standard error</strong> tells us how much a statistic typically varies from sample to sample.</p>
+<p>Larger samples usually give us smaller standard errors and therefore more precise estimates.</p>
+</div>
+<p>Today we focused mainly on the <strong>spread</strong> of the sampling distribution.</p>
+<p>Next time we will ask a bigger question:</p>
+<blockquote>
+<p>Can we describe the <strong>center, spread, and shape</strong> of the sampling distribution of the sample mean?</p>
+</blockquote>
+<p>That question leads to the <strong>Central Limit Theorem</strong>.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="distributions.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="central-limit-theorem.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "chapter",
+    "scroll_highlight": true
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

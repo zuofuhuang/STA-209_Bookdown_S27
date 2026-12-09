@@ -1,0 +1,537 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+
+# Central Limit Theorem
+
+```{r setup, include=FALSE}
+library(ggplot2)
+```
+
+## Learning Goals {-}
+
+| **Understand the Concept** | **Apply the Concept** |
+|---|---|
+| **1. Describe the center, spread, and shape of the sampling distribution of $\bar X$.** | **1. Use the Central Limit Theorem to approximate probabilities involving a sample mean.** |
+| **2. Explain why averaging can produce an approximately normal distribution even when the population is not normal.** | **2. Use R simulation to explore how sample size changes the shape of a sampling distribution.** |
+
+&nbsp;
+
+&nbsp;
+
+## What Does a Sampling Distribution Look Like?
+
+Last time, we learned that sample means vary from sample to sample and that the standard error measures that variability.
+
+For the sample mean,
+
+\[
+SE(\bar X)=\frac{\sigma}{\sqrt n}.
+\]
+
+But knowing the spread is not enough to completely describe a distribution.
+
+We would also like to know:
+
+1. Where is the sampling distribution centered?
+2. How spread out is it?
+3. What shape does it have?
+
+The first two questions have particularly clean answers.
+
+If random samples of size $n$ are taken from a population with mean $\mu$ and standard deviation $\sigma$, then
+
+\[
+E(\bar X)=\mu
+\]
+
+and
+
+\[
+SE(\bar X)=\frac{\sigma}{\sqrt n}.
+\]
+
+<div class="key-box">
+
+The sample mean is centered at the population mean.
+
+Across repeated samples, $\bar X$ does not systematically overestimate or underestimate $\mu$.
+
+</div>
+
+The interesting question is the **shape**.
+
+
+&nbsp;
+
+&nbsp;
+
+## Start with the Easy Case: A Normal Population
+
+Before looking at a skewed population, it helps to start with a case where we already know exactly what should happen.
+
+Suppose individual observations come from a normal population with
+
+\[
+\mu = 50, \qquad \sigma = 10.
+\]
+
+```{r normal-population}
+set.seed(209)
+normal_population <- rnorm(100000, mean = 50, sd = 10)
+
+ggplot(data.frame(x = normal_population[1:5000]), aes(x = x)) +
+  geom_histogram(bins = 35, color = "white") +
+  labs(title = "A Normal Population",
+       x = "Value", y = "Count") +
+  theme_minimal(base_size = 15)
+```
+
+<div class="question-box">
+
+**Before we simulate**
+
+Suppose we repeatedly take random samples of size $n=25$ and calculate the mean of each sample.
+
+1. Where do you expect those sample means to be centered?
+2. Will the sample means have more spread or less spread than the individual observations?
+3. What do you expect the shape of the sampling distribution to look like?
+4. Using the standard error formula, predict the standard deviation of the sample means.
+
+</div>
+
+Now let R repeat this sampling process 5,000 times.
+
+```{r normal-sampling-distribution}
+set.seed(209)
+
+normal_means_25 <- replicate(
+  5000,
+  mean(sample(normal_population, size = 25))
+)
+
+ggplot(data.frame(sample_mean = normal_means_25), aes(x = sample_mean)) +
+  geom_histogram(bins = 35, color = "white") +
+  labs(title = "Sampling Distribution of the Mean, n = 25",
+       x = "Sample mean", y = "Count") +
+  theme_minimal(base_size = 15)
+```
+
+Let's compare what we predicted with what happened in the simulation.
+
+```{r normal-check}
+mean(normal_means_25)
+sd(normal_means_25)
+10 / sqrt(25)
+```
+
+<div class="key-box">
+
+When the population itself is normal, the sampling distribution of $\bar X$ is **normal for any sample size**.
+
+If
+
+\[
+X \sim N(\mu,\sigma),
+\]
+
+then
+
+\[
+\bar X \sim N\left(\mu,\frac{\sigma}{\sqrt n}\right).
+\]
+
+
+We read this as: The sample mean follows a Normal distribution with mean $\mu$ (mew) and standard deviation of $\frac{\sigma}{\sqrt{n}}$ (sigma over square root of $n$).
+
+
+In this special case, we do not need a large $n$ for the sampling distribution to have a normal shape.
+
+</div>
+
+<div class="question-box">
+
+**What if $n$ changes?**
+
+Without running any code yet, predict what would happen if we changed the sample size from $n=25$ to $n=4$.
+
+- Would the center change?
+- Would the shape stop being normal?
+- Would the spread get larger or smaller?
+- What should the new standard error be?
+
+Then change `size = 25` to `size = 4` in the code above and check your predictions.
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+## Watching the Central Limit Theorem Happen
+
+
+If the population itself is normal, then the sampling distribution of $\bar X$ is normal for any sample size. But what if the population is strongly skewed?
+
+```{r skewed-population}
+set.seed(209)
+skewed_population <- rexp(100000, rate = 1/10)
+
+ggplot(data.frame(x = skewed_population[1:5000]), aes(x = x)) +
+  geom_histogram(bins = 40, color = "white") +
+  labs(title = "A Strongly Right-Skewed Population",
+       x = "Value", y = "Count") +
+  theme_minimal(base_size = 15)
+```
+
+If we take samples from this population and calculate sample means, the distribution begins to change.
+
+```{r clt-simulations}
+set.seed(209)
+means_n2 <- replicate(5000, mean(sample(skewed_population, 2)))
+means_n10 <- replicate(5000, mean(sample(skewed_population, 10)))
+means_n30 <- replicate(5000, mean(sample(skewed_population, 30)))
+means_n100 <- replicate(5000, mean(sample(skewed_population, 100)))
+```
+
+Look first at a very small sample size.
+
+```{r n2-plot}
+ggplot(data.frame(sample_mean = means_n2), aes(x = sample_mean)) +
+  geom_histogram(bins = 35, color = "white") +
+  labs(title = "Sampling Distribution, n = 2",
+       x = "Sample mean", y = "Count") +
+  theme_minimal(base_size = 15)
+```
+
+Now increase the sample size.
+
+```{r n30-plot}
+ggplot(data.frame(sample_mean = means_n30), aes(x = sample_mean)) +
+  geom_histogram(bins = 35, color = "white") +
+  labs(title = "Sampling Distribution, n = 30",
+       x = "Sample mean", y = "Count") +
+  theme_minimal(base_size = 15)
+```
+
+And increase it again.
+
+```{r n100-plot}
+ggplot(data.frame(sample_mean = means_n100), aes(x = sample_mean)) +
+  geom_histogram(bins = 35, color = "white") +
+  labs(title = "Sampling Distribution, n = 100",
+       x = "Sample mean", y = "Count") +
+  theme_minimal(base_size = 15)
+```
+
+&nbsp;
+
+&nbsp;
+
+<div class="key-box">
+
+**Central Limit Theorem**
+
+As the sample size becomes sufficiently large, the sampling distribution of the sample mean becomes approximately normal, even when the population distribution itself is not normal.
+
+Its center is approximately $\mu$, and its standard error is $\frac{\sigma}{\sqrt n}$.
+
+$$\bar{X} \sim N(\mu, \frac{\sigma}{\sqrt{n}})$$
+
+</div>
+
+There is no universal magic value of $n$ that works for every population. The more skewed or unusual the population is, the more data may be needed before the normal approximation works well.
+
+&nbsp;
+
+&nbsp;
+
+
+<div class="question-box">
+
+**Whiteboard Question 1**
+
+A population is strongly right-skewed.
+
+Which should look more nearly normal?
+
+1. the distribution of individual observations,
+2. the sampling distribution of $\bar X$ when $n=5$, or
+3. the sampling distribution of $\bar X$ when $n=100$?
+
+Explain why.
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+## Using the Sampling Distribution to Calculate Probabilities
+
+The CLT becomes useful because it allows us to make probability statements about sample means.
+
+Suppose a population has
+
+\[
+\mu=50, \qquad \sigma=10,
+\]
+
+and we take random samples of size
+
+\[
+n=25.
+\]
+
+Then the sampling distribution of $\bar X$ is approximately normal with
+
+\[
+\mu_{\bar X}=50
+\]
+
+and
+
+\[
+SE(\bar X)=\frac{10}{\sqrt{25}}=2.
+\]
+
+So we can write informally
+
+\[
+\bar X \sim N(50, 2),
+\]
+
+where 2 is the standard deviation of the sampling distribution.
+
+<div class="example-box">
+
+**Example**
+
+What is the probability that a random sample of 25 observations has a sample mean greater than 54?
+
+We want
+
+\[
+P(\bar X>54).
+\]
+
+Because the sampling distribution is approximately normal with mean 50 and standard error 2,
+
+\[
+Z=\frac{54-50}{2}=2.
+\]
+
+So we are asking for the probability of being more than 2 standard errors above the population mean.
+
+</div>
+
+We can calculate that probability in R:
+
+```{r clt-probability}
+pnorm(54, mean = 50, sd = 2, lower.tail = FALSE)
+```
+
+Notice what the calculation is doing conceptually:
+
+> We know what the population is supposed to look like, and we are asking how unusual a particular sample mean would be.
+
+<div class="question-box">
+
+**Whiteboard Question 2**
+
+Suppose $\mu=100$, $\sigma=15$, and $n=36$.
+
+1. What is the mean of the sampling distribution of $\bar X$?
+2. What is its standard error?
+3. Approximately what is $P(\bar X>105)$?
+4. Would a sample mean of 105 strike you as very unusual under this population model?
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+
+<div class="key-box">
+
+**What the CLT does — and does not — say**
+
+The CLT is about the **sampling distribution of the sample mean**, not about the distribution of the original observations. A highly skewed population does not become normal just because we collect more observations. Instead, the distribution of $\bar X$ across repeated samples becomes more nearly normal.
+
+Also notice that two things happen as $n$ increases:
+
+- the **shape** of the sampling distribution often becomes more nearly normal;
+- the **spread** becomes smaller because $SE=\sigma/\sqrt n$.
+
+These are related but conceptually different ideas.
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+
+## Main Takeaway and Looking Ahead
+
+<div class="key-box">
+
+For a sufficiently large random sample,
+
+\[
+\bar X \sim \text{Normal}\left(\mu,\frac{\sigma}{\sqrt n}\right).
+\]
+
+The sampling distribution tells us what sample means are **typical** and what sample means are **unusual** when a particular population model is true.
+
+</div>
+
+So far we have treated values such as $\mu=50$ as known facts and asked:
+
+> **If the population mean really is 50, how unusual would a sample mean of 54 be?**
+
+Next time, we reverse the perspective.
+
+Suppose someone **claims** that the population mean is 50, and we actually observe a sample mean of 54.
+
+> What does that observation tell us about the claim?
+
+That is the basic idea of **hypothesis testing**.
+
+&nbsp;
+
+&nbsp;
+
+## RStudio Activity: CLT in a real dataset
+
+
+So far, the population distributions were created for you. Now you will recreate the Central Limit Theorem yourself using a dataset that comes with R.
+
+We will use the `faithful` dataset, which contains measurements of eruptions of the Old Faithful geyser. The variable `eruptions` records eruption duration in minutes.
+
+```{r faithful-start, eval=FALSE}
+data(faithful)
+head(faithful)
+```
+
+For this activity, treat the observed `eruptions` values as our **population**.
+
+<div class="question-box">
+
+**Part A: Understand the population**
+
+1. Make a histogram of `faithful$eruptions` using the code provided below.
+2. Describe its shape. Does it look normal?
+3. Calculate the population mean and population standard deviation using `mean()` and `sd()`.
+4. Based on the population shape, do you think the distribution of sample means will look normal when $n=2$? What about when $n=30$?
+
+</div>
+
+```{r faithful-population, eval=FALSE}
+ggplot(faithful, aes(x = eruptions)) +
+  geom_histogram(bins = 25, color = "white") +
+  labs(title = "Distribution of Old Faithful Eruption Durations",
+       x = "Eruption duration (minutes)", y = "Count") +
+  theme_minimal(base_size = 15)
+```
+
+<div class="question-box">
+
+**Part B: Create one sample mean**
+
+Take a random sample of 5 eruption durations and calculate its mean.
+
+```{r faithful-one-sample, eval=FALSE}
+set.seed(209)
+
+one_sample <- sample(faithful$eruptions, size = 5, replace = TRUE)
+one_sample
+mean(one_sample)
+```
+
+</div>
+
+<div class="question-box">
+
+**Part C: Create a sampling distribution**
+
+Complete the code below so that R takes **3,000 samples of size 5**, calculates the mean of each sample, and stores the results.
+
+```{r faithful-student-simulation, eval=FALSE}
+set.seed(209)
+
+faithful_means <- replicate(
+  _____,
+  mean(sample(faithful$eruptions, size = _____, replace = TRUE))
+)
+
+hist(faithful_means, breaks = 30)
+```
+
+Then answer:
+
+1. What does each value stored in `faithful_means` represent?
+2. Is the histogram you created a distribution of eruption durations or a distribution of **sample means**?
+3. Approximately where is the sampling distribution centered? Compare this with the mean of `faithful$eruptions`.
+4. Calculate `sd(faithful_means)`. Compare it with $\frac{\text{sd}(\text{faithful\$eruptions})}{\sqrt{5}}$.
+
+</div>
+
+<div class="question-box">
+
+**Part D: Watch the CLT happen**
+
+Repeat Part C using
+
+- $n=2$
+- $n=15$
+- $n=30$
+- $n=100$
+
+For each sample size, examine the shape, center, and spread of the sampling distribution.
+
+Then summarize what you see:
+
+1. What stays approximately the same as $n$ increases?
+2. What gets smaller as $n$ increases?
+3. What happens to the shape?
+4. Which pattern is explained by the population mean $\mu$?
+5. Which pattern is explained by $SE(\bar X)=\sigma/\sqrt n$?
+6. Which pattern is the Central Limit Theorem specifically describing?
+
+</div>
+
+<div class="key-box">
+
+The important part of this exercise is not simply producing a normal-looking histogram. You have recreated the entire logic of the CLT:
+
+\[
+\text{population}
+\rightarrow
+\text{random samples}
+\rightarrow
+\text{one mean from each sample}
+\rightarrow
+\text{sampling distribution of }\bar X.
+\]
+
+The original observations can have a very non-normal shape while the **sample means** become increasingly normal as $n$ grows.
+
+</div>
+
+&nbsp;
+
+&nbsp;
+

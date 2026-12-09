@@ -51,6 +51,14 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
 
 
 <style type="text/css">
@@ -147,8 +155,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="5" data-path="describe-3-variables.html"><a href="describe-3-variables.html"><i class="fa fa-check"></i><b>5</b> Describe 3 variables</a></li>
 <li class="chapter" data-level="6" data-path="probability.html"><a href="probability.html"><i class="fa fa-check"></i><b>6</b> Probability</a></li>
 <li class="chapter" data-level="7" data-path="bayes-theorem.html"><a href="bayes-theorem.html"><i class="fa fa-check"></i><b>7</b> Bayes’ Theorem</a></li>
+<li class="chapter" data-level="8" data-path="distributions.html"><a href="distributions.html"><i class="fa fa-check"></i><b>8</b> Distributions</a></li>
+<li class="chapter" data-level="9" data-path="sampling-distribution.html"><a href="sampling-distribution.html"><i class="fa fa-check"></i><b>9</b> Sampling distribution</a></li>
+<li class="chapter" data-level="10" data-path="central-limit-theorem.html"><a href="central-limit-theorem.html"><i class="fa fa-check"></i><b>10</b> Central Limit Theorem</a></li>
 <li class="part"><span><b>II Hypothesis testing</b></span></li>
 <li class="part"><span><b>III Regression</b></span></li>
+<li class="part"><span><b>IV Labs</b></span></li>
+<li class="chapter" data-level="" data-path="lab-1.html"><a href="lab-1.html"><i class="fa fa-check"></i>Lab 1</a></li>
 </ul>
 
       </nav>
@@ -261,8 +274,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h3>Histogram<a href="describe-1-variable.html#histogram" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="describe-1-variable.html#cb25-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
 <span id="cb25-2"><a href="describe-1-variable.html#cb25-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>()</span></code></pre></div>
-<pre><code>## `stat_bin()` using `bins = 30`. Pick better value
-## `binwidth`.</code></pre>
+<pre><code>## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-20-1.png" alt="" width="672" /></p>
 </div>
 <div id="density-plot" class="section level3 unnumbered hasAnchor">
@@ -341,16 +353,14 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb31-3"><a href="describe-1-variable.html#cb31-3" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">&quot;Liveness of music&quot;</span>) <span class="sc">+</span> </span>
 <span id="cb31-4"><a href="describe-1-variable.html#cb31-4" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">&quot;LIVENESSSSS&quot;</span>) <span class="sc">+</span> </span>
 <span id="cb31-5"><a href="describe-1-variable.html#cb31-5" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">&quot;Number of songs&quot;</span>)</span></code></pre></div>
-<pre><code>## `stat_bin()` using `bins = 30`. Pick better value
-## `binwidth`.</code></pre>
+<pre><code>## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-25-1.png" alt="" width="672" /></p>
 <p>Note that just like in the first lab, we can add subsequent components with <code>+</code>. But it is common to create a new line for each layer for readability.</p>
 <p>As is typically the case with ggplots, there are multiple ways to accomplish the same goal. The <code>labs()</code> function allows us to modify multiple labels at once by specifying them with an argument.</p>
 <div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="describe-1-variable.html#cb33-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> spotify, <span class="fu">aes</span>(<span class="at">x =</span> liveness)) <span class="sc">+</span></span>
 <span id="cb33-2"><a href="describe-1-variable.html#cb33-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">color =</span> <span class="st">&#39;black&#39;</span>, <span class="at">fill =</span> <span class="st">&#39;gray&#39;</span>) <span class="sc">+</span> </span>
 <span id="cb33-3"><a href="describe-1-variable.html#cb33-3" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;LIVENESSSSS&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Number of songs&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Liveness of music&quot;</span>) </span></code></pre></div>
-<pre><code>## `stat_bin()` using `bins = 30`. Pick better value
-## `binwidth`.</code></pre>
+<pre><code>## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
 <p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-26-1.png" alt="" width="672" /></p>
 <div class="question-box">
 <p><strong>Exercise:</strong></p>

@@ -1,0 +1,1101 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+
+# Distributions
+
+## Learning Goals {-}
+
+| **Understand the Concept** | **Apply the Concept in R** |
+|:---|:---|
+| **1. Explain what a random variable is.** <br> • Connect outcomes from a random experiment to numerical values. | **1. Use `pnorm()` to find probabilities from a Normal distribution.** |
+| **2. Distinguish between discrete and continuous random variables.** <br> • Connect each type of random variable to the type of distribution it has. | **2. Use `qnorm()` to find a value or percentile from a Normal distribution.** |
+| **3. Recognize the Binomial and Normal distributions.** <br> • Interpret the parameters that describe each distribution. | **3. Translate a probability question into the appropriate R command.** |
+
+<br>
+
+<br>
+
+<br>
+
+## Random Variables and Distributions
+
+### A familiar random experiment {-}
+
+<div class="example-box">
+
+**Example 1**
+
+Suppose we flip a fair coin **two times**.
+
+We already know how to write the sample space: $S=\{HH,HT,TH,TT\}$. Each outcome has probability $1/4$.
+
+</div>
+
+But sometimes we do not care about the complete outcome. Instead, we may care about a **numerical summary** of the outcome.
+
+<br>
+
+<br>
+
+### Random Variables {-}
+
+A **random variable** assigns a numerical value to each outcome of a random experiment.
+
+We usually represent a random variable using a capital letter such as $X$.
+
+<div class="example-box">
+
+**Example 1 continued**
+
+Flip a fair coin two times. Let $X$ be the **number of heads**.
+
+Then $HH \rightarrow 2$, $HT \rightarrow 1$, $TH \rightarrow 1$, and $TT \rightarrow 0$.
+
+Notice that the outcomes are still $HH, HT, TH, TT$, but the possible values of the random variable are $0, 1, 2$.
+
+</div>
+
+<br>
+
+#### How about this? {-}
+
+<div class="question-box">
+
+Suppose we roll two six-sided dice.
+
+Which of the following could be a random variable?
+
+1. \(X=\) the sum of the two dice.
+2. \(Y=\) the larger of the two dice.
+3. \(Z=\) the number of dice that show a 6.
+4. All of the above.
+
+Take one minute to think about your answer.
+
+</div>
+
+<details>
+<summary>
+Click to show answer.
+</summary>
+
+**All of the above.**
+
+The same random experiment can produce many different random variables depending on what numerical quantity we care about.
+
+</details>
+
+<br>
+
+<br>
+
+### Distribution of a Random Variable {-}
+
+Once we define a random variable, we can ask how likely its possible values are.
+
+<div class="example-box">
+
+**Example 1 continued**
+
+Return to $X=$ number of heads in two fair coin flips.
+
+We have $P(X=0)=1/4$, $P(X=1)=1/2$, and $P(X=2)=1/4$.
+
+The probability distribution of \(X\) can be written as
+
+| \(x\) | \(P(X=x)\) |
+|:---:|:---:|
+| 0 | \(1/4\) |
+| 1 | \(1/2\) |
+| 2 | \(1/4\) |
+
+</div>
+
+We have already studied distributions of variables, and this should look familiar.
+
+The new idea is that the variable itself comes from a **random process**.
+
+<br>
+
+<br>
+
+### Discrete and Continuous Random Variables
+
+A **discrete random variable** has possible values that can be listed or counted.
+
+A **continuous random variable** can take any value within some interval.
+
+<div class="example-box">
+
+**Examples of discrete random variables**
+
+- Number of heads in 10 coin flips
+- Number of students absent from class
+- Number of pets owned by a randomly selected student
+- Number of emails received tomorrow
+
+</div>
+
+<div class="example-box">
+
+**Examples of continuous random variables**
+
+- Height of a randomly selected student
+- Time required to finish an exam
+- Temperature at noon tomorrow
+- Amount of coffee in a randomly selected cup
+
+</div>
+
+<br>
+
+#### Your turn {-}
+
+<div class="question-box">
+
+For each variable below, decide whether it is **discrete** or **continuous**.
+
+1. \(X=\) number of customers who enter a store in one hour.
+2. \(Y=\) amount of time a customer spends in the store.
+3. \(Z=\) number of questions a student answers correctly on a 20-question exam.
+4. \(W=\) weight of a randomly selected apple.
+
+</div>
+
+<details>
+<summary>
+Click to show answer.
+</summary>
+
+1. Discrete
+2. Continuous
+3. Discrete
+4. Continuous
+
+</details>
+
+<br>
+
+<br>
+
+### Common Distributions {-}
+
+There are countless potential probability distributions. However, some types of random processes occur so often that their distributions have special names. When they have a name, that probably means someone has looked at it and figured out some things we can use. Today we will focus on two important distributions:
+
+- the **Binomial distribution**, which is discrete;
+- the **Normal distribution**, which is continuous.
+
+
+<br>
+
+<br>
+
+## The Binomial Distribution
+
+### Returning to coin flips {-}
+
+<div class="example-box">
+
+**Example 1 continued**
+
+Suppose we flip a fair coin **10 times**. Let $X$ be the **number of heads**.
+
+What values can \(X\) take? The possible values are $0,1,2,\ldots,10$.
+
+Because \(X\) counts the number of heads, it is a **discrete random variable**.
+
+</div>
+
+<br>
+
+#### A probability question {-}
+
+What is the probability of getting exactly 6 heads?
+
+If there are 2 flips, we can list out all the outcomes. But for 10 flips, that becomes tedious to do by hand. This is one reason why it is useful to recognize the **Binomial distribution**: it gives us a standard probability model for this kind of repeated-trial problem.
+
+<br>
+
+<br>
+
+
+### When does a Binomial distribution arise? {-}
+
+A random variable follows a **Binomial distribution** when
+
+1. there is a fixed number of trials;
+2. each trial has two possible outcomes, which we call **success** and **failure**;
+3. the probability of success is the same for every trial;
+4. the trials are independent;
+5. the random variable counts the number of successes.
+
+<br>
+
+<div class="example-box">
+
+**Example 1 continued**
+
+For 10 fair coin flips,
+
+$$X= \text{number of heads}$$
+
+There are $n=10$ trials, and the probability of a head on each trial is $p=0.5$. We write $X\sim \text{Binomial}(10,0.5)$.
+
+</div>
+
+The two numbers \(n\) and \(p\) are called **parameters**. They tell us some details of this Binomial distribution that we are describing.
+
+<br>
+
+<br>
+
+### The same family, different distributions {-}
+
+Consider a different random variable.
+
+<div class="example-box">
+
+**Example 2**
+
+A basketball player makes 80% of free throws.
+
+The player takes 10 free throws.
+
+$Y=$ number of successful free throws.
+
+Assuming the attempts are independent, $Y\sim \text{Binomial}(10,0.8)$.
+
+</div>
+
+Examples 1 and 2 are both Binomial random variables, but they do **not** have the same distribution. The parameters are different.
+
+<br>
+
+<br>
+
+
+### What does a Binomial distribution look like? {-}
+
+It is helpful to **see** that different Binomial distributions can have different shapes.
+
+Below are two Binomial distributions with the same number of trials, $n=10$, but different success probabilities.
+
+```{r, echo=FALSE}
+x <- 0:10
+prob_05 <- dbinom(x, size = 10, prob = 0.5)
+prob_08 <- dbinom(x, size = 10, prob = 0.8)
+
+barplot(
+  prob_05,
+  names.arg = x,
+  ylim = c(0, max(prob_05, prob_08)),
+  xlab = "Number of successes",
+  ylab = "Probability",
+  main = "Binomial(10, 0.5)"
+)
+```
+
+```{r, echo=FALSE}
+barplot(
+  prob_08,
+  names.arg = x,
+  ylim = c(0, max(prob_05, prob_08)),
+  xlab = "Number of successes",
+  ylab = "Probability",
+  main = "Binomial(10, 0.8)"
+)
+```
+
+Compare $X\sim \text{Binomial}(10,0.5)$ and $Y\sim \text{Binomial}(10,0.8)$. Both random variables count successes out of 10 trials. But when the probability of success is larger, the distribution shifts toward larger values.
+
++ In the first plot, the distribution is centered around about 5 successes.
+
++ In the second plot, the distribution is shifted to the right because successes are more likely.
+
+So even within the same Binomial family, changing \(p\) changes the shape and center of the distribution.
+
+<br>
+
+<br>
+
+#### Is it Binomial? {-}
+
+<div class="question-box">
+
+For each situation, decide whether a Binomial distribution would be reasonable.
+
+**A.** Flip a fair coin 20 times and record the number of heads.
+
+<br>
+
+<br>
+
+**B.** Randomly select 20 students and record each student's height.
+
+<br>
+
+<br>
+
+**C.** Roll a die repeatedly until the first 6 appears, and record the number of rolls.
+
+<br>
+
+<br>
+
+**D.** A player takes 15 independent free throws, with the same probability of making each shot, and we record the number made.
+
+</div>
+
+<details>
+<summary>
+Click to show answer.
+</summary>
+
+**A. Yes.** There is a fixed number of independent trials, each with two outcomes, and \(X\) counts successes.
+
+**B. No.** Height is continuous and is not counting successes across repeated trials.
+
+**C. No.** The number of trials is not fixed in advance.
+
+**D. Yes.** This matches the Binomial structure.
+
+</details>
+
+<br>
+
+<br>
+
+
+## The Normal Distribution
+
+The Binomial distribution is useful for a **discrete** random variable. But many variables we study are continuous.
+
+For example, $X=$ height of a randomly selected student, or $Y=$ time required to finish an exam.
+
+For continuous random variables, probabilities correspond to **areas over intervals** rather than probabilities at individual values. So questions such as $P(X<70)$ or $P(65<X<75)$ are more useful.
+
+<br>
+
+
+The **Normal distribution** is one of the most commonly used continuous distributions.
+
+A Normal distribution is
+
+- continuous
+- symmetric
+- bell-shaped
+- centered at its mean
+
+A Normal distribution is described by two parameters: the mean $\mu$ and the standard deviation $\sigma$. We write 
+
+$$X\sim N(\mu,\sigma)$$
+
+
+
+<br>
+
+<div class="example-box">
+
+**Example 3**
+
+Suppose exam scores are approximately Normal with mean 75 and standard deviation 10.
+
+Let $X=$ exam score of a randomly selected student.
+
+Then $X\sim N(75,10)$. The distribution is centered at 75, and the standard deviation of 10 describes how spread out the scores are around that center.
+
+</div>
+
+<br>
+
+<br>
+
+
+### Explore a Normal distribution {-}
+
+The Normal distribution is controlled by two parameters: the mean $\mu$ and the standard deviation $\sigma$.
+
+The two interactive plots below let you change **one parameter at a time**. This makes it easier to see what each parameter controls.
+
+<div class="question-box">
+
+<strong>As you explore:</strong>
+
+- In the first plot, move the slider for the mean while the standard deviation stays fixed at 10. What changes? What stays the same?
+- In the second plot, move the slider for the standard deviation while the mean stays fixed at 75. What changes? What stays the same?
+- Pay attention to the center, spread, symmetry, and height of the curve.
+
+</div>
+
+#### Change the mean {-}
+
+Here the standard deviation stays fixed at $\sigma=10$. Use the slider under the plot to change $\mu$.
+
+```{r normal-mean-explorer, echo=FALSE, message=FALSE, warning=FALSE, fig.height=4.5}
+if (!requireNamespace("plotly", quietly = TRUE)) {
+  cat("This interactive plot requires the **plotly** package. Install it with `install.packages(\"plotly\")`, then knit the file again.")
+} else {
+  normal_curve <- function(x, mu, sigma) {
+    exp(-0.5 * ((x - mu) / sigma)^2) / (sigma * sqrt(2 * pi))
+  }
+
+  mu_values <- seq(55, 95, by = 5)
+  x_values <- seq(20, 130, length.out = 500)
+  mu_labels <- paste0("Mean = ", mu_values)
+
+  mean_data <- do.call(
+    rbind,
+    lapply(seq_along(mu_values), function(i) {
+      data.frame(
+        x = x_values,
+        y = normal_curve(x_values, mu_values[i], 10),
+        setting = factor(mu_labels[i], levels = mu_labels)
+      )
+    })
+  )
+
+  p_mean <- plotly::plot_ly(
+    mean_data,
+    x = ~x,
+    y = ~y,
+    frame = ~setting,
+    type = "scatter",
+    mode = "lines",
+    line = list(width = 3),
+    hoverinfo = "skip"
+  )
+
+  p_mean <- plotly::layout(
+    p_mean,
+    xaxis = list(title = "Value", range = c(20, 130)),
+    yaxis = list(title = "Density", range = c(0, 0.045)),
+    showlegend = FALSE,
+    margin = list(l = 65, r = 20, b = 80, t = 20)
+  )
+
+  p_mean <- plotly::animation_opts(
+    p_mean,
+    frame = 0,
+    transition = 0,
+    redraw = FALSE
+  )
+
+  p_mean <- plotly::animation_slider(
+    p_mean,
+    current = list(prefix = "")
+  )
+
+  p_mean
+}
+```
+
+<br>
+
+#### Change the standard deviation {-}
+
+Here the mean stays fixed at $\mu=75$. Use the slider under the plot to change $\sigma$.
+
+```{r normal-sd-explorer, echo=FALSE, message=FALSE, warning=FALSE, fig.height=4.5}
+if (!requireNamespace("plotly", quietly = TRUE)) {
+  cat("This interactive plot requires the **plotly** package. Install it with `install.packages(\"plotly\")`, then knit the file again.")
+} else {
+  normal_curve <- function(x, mu, sigma) {
+    exp(-0.5 * ((x - mu) / sigma)^2) / (sigma * sqrt(2 * pi))
+  }
+
+  sigma_values <- c(3, 5, 7, 10, 13, 16, 20)
+  x_values <- seq(20, 130, length.out = 500)
+  sigma_labels <- paste0("SD = ", sigma_values)
+
+  sd_data <- do.call(
+    rbind,
+    lapply(seq_along(sigma_values), function(i) {
+      data.frame(
+        x = x_values,
+        y = normal_curve(x_values, 75, sigma_values[i]),
+        setting = factor(sigma_labels[i], levels = sigma_labels)
+      )
+    })
+  )
+
+  p_sd <- plotly::plot_ly(
+    sd_data,
+    x = ~x,
+    y = ~y,
+    frame = ~setting,
+    type = "scatter",
+    mode = "lines",
+    line = list(width = 3),
+    hoverinfo = "skip"
+  )
+
+  p_sd <- plotly::layout(
+    p_sd,
+    xaxis = list(title = "Value", range = c(20, 130)),
+    yaxis = list(title = "Density", range = c(0, 0.14)),
+    showlegend = FALSE,
+    margin = list(l = 65, r = 20, b = 80, t = 20)
+  )
+
+  p_sd <- plotly::animation_opts(
+    p_sd,
+    frame = 0,
+    transition = 0,
+    redraw = FALSE
+  )
+
+  p_sd <- plotly::animation_slider(
+    p_sd,
+    current = list(prefix = "")
+  )
+
+  p_sd
+}
+```
+
+<br>
+
+<br>
+
+
+### The 68–95–99.7 Rule {-}
+
+For a Normal distribution, the standard deviation gives us a very useful way to describe how much of the distribution lies near the mean.
+
+Approximately 68% of the distribution lies within **1 standard deviation** of the mean, 95% lies within **2 standard deviations**, and 99.7% lies within **3 standard deviations**.
+
+<div class="key-box">
+
+For a Normal random variable, $X\sim N(\mu,\sigma)$, approximately 68% of values lie between $\mu-\sigma$ and $\mu+\sigma$.
+
+Approximately 95% of values lie between $\mu-2\sigma$ and $\mu+2\sigma$.
+
+Approximately 99.7% of values lie between $\mu-3\sigma$ and $\mu+3\sigma$.
+
+</div>
+
+<br>
+
+<div class="example-box">
+
+Suppose $X\sim N(75,10)$. Then approximately 68% of values lie between 65 and 85, approximately 95% lie between 55 and 95, and approximately 99.7% lie between 45 and 105.
+
+</div>
+
+```{r, echo=FALSE}
+mu <- 75
+sigma <- 10
+x <- seq(mu - 4 * sigma, mu + 4 * sigma, length.out = 600)
+y <- dnorm(x, mean = mu, sd = sigma)
+
+plot(
+  x, y,
+  type = "l",
+  lwd = 2,
+  xlab = "x",
+  ylab = "Density",
+  main = "The 68–95–99.7 Rule"
+)
+
+abline(v = mu, lty = 2)
+abline(v = c(mu - sigma, mu + sigma), lty = 3)
+abline(v = c(mu - 2 * sigma, mu + 2 * sigma), lty = 3)
+abline(v = c(mu - 3 * sigma, mu + 3 * sigma), lty = 3)
+
+text(mu, max(y) * 0.95, labels = expression(mu))
+text(mu - sigma, max(y) * 0.80, labels = expression(mu-sigma), pos = 2)
+text(mu + sigma, max(y) * 0.80, labels = expression(mu+sigma), pos = 4)
+text(mu - 2 * sigma, max(y) * 0.55, labels = expression(mu-2*sigma), pos = 2)
+text(mu + 2 * sigma, max(y) * 0.55, labels = expression(mu+2*sigma), pos = 4)
+text(mu - 3 * sigma, max(y) * 0.30, labels = expression(mu-3*sigma), pos = 2)
+text(mu + 3 * sigma, max(y) * 0.30, labels = expression(mu+3*sigma), pos = 4)
+```
+
+<br>
+
+#### Quick check {-}
+
+<div class="question-box">
+
+Suppose $X\sim N(50,4)$. Without using R, approximately what percentage of values lie between 42 and 58?
+
+</div>
+
+<details> <summary> Click to show answer. </summary>
+
+Since $42=50-2(4)$ and $58=50+2(4)$, the interval is within 2 standard deviations of the mean.
+
+So approximately $95\%$ of values lie between 42 and 58.
+
+</details>
+
+<br>
+
+<br>
+
+### Probability given by Normal distribution
+
+Just as different Binomial distributions can look different, different Normal distributions can also look different.
+
+The parameter $\mu$ controls the center of a Normal distribution, while $\sigma$ controls its spread.
+
+```{r, echo=FALSE}
+curve(
+  dnorm(x, mean = 75, sd = 10),
+  from = 40, to = 120,
+  lwd = 2,
+  xlab = "x",
+  ylab = "Density",
+  main = "Same spread, different centers"
+)
+curve(dnorm(x, mean = 85, sd = 10), add = TRUE, lwd = 2, lty = 2)
+legend(
+  "topright",
+  legend = c("N(75, 10)", "N(85, 10)"),
+  lwd = 2,
+  lty = c(1, 2),
+  bty = "n"
+)
+```
+
+When the standard deviations are the same, the two curves have the same general shape, but the distribution with the larger mean is shifted to the right.
+
+```{r, echo=FALSE}
+curve(
+  dnorm(x, mean = 75, sd = 10),
+  from = 40, to = 120,
+  lwd = 2,
+  xlab = "x",
+  ylab = "Density",
+  main = "Same center, different spreads"
+)
+curve(dnorm(x, mean = 75, sd = 5), add = TRUE, lwd = 2, lty = 2)
+legend(
+  "topright",
+  legend = c("N(75, 10)", "N(75, 5)"),
+  lwd = 2,
+  lty = c(1, 2),
+  bty = "n"
+)
+```
+
+When the means are the same, the curve with the smaller standard deviation is more concentrated around the center.
+
+<br>
+
+<br>
+
+<div class="example-box">
+
+**Example 4**
+
+Suppose that $X\sim N(75,10)$. What is the probability that $X \le  85$?
+
+To understand $P(X \le 85)$, it helps to picture the area on the plot. This probability corresponds to the shaded area under the Normal curve to the **left of 85**.
+
+```{r, echo=FALSE}
+mu <- 75
+sigma <- 10
+x <- seq(40, 110, length.out = 400)
+y <- dnorm(x, mean = mu, sd = sigma)
+
+plot(
+  x, y, type = "l", lwd = 2,
+  xlab = "Exam score",
+  ylab = "Density",
+  main = "P(X < 85) as area to the left"
+)
+
+x_fill <- seq(40, 85, length.out = 300)
+y_fill <- dnorm(x_fill, mean = mu, sd = sigma)
+
+polygon(
+  c(min(x_fill), x_fill, max(x_fill)),
+  c(0, y_fill, 0),
+  density = 20,
+  angle = 45
+)
+
+abline(v = 85, lty = 2)
+```
+
+</div>
+
+
+
+<div class="question-box">
+
+Is the probability that $X \le 85$ the same as the probability that $X < 85$ (i.e. $P(X \le 85) = P(X < 85)$)?
+
+</div>
+
+In R, we can use:
+
+```{r}
+pnorm(85, mean = 75, sd = 10)
+```
+
+That is exactly what `pnorm(85, mean = 75, sd = 10)` computes.
+
+
+<div class="key-box">
+
+`pnorm()` answers a question of the form $P(X \le x)$. We give R a **value of the random variable**, and R returns a **probability**.
+
+$$
+\boxed{\text{value} \longrightarrow \text{probability}}
+$$
+
+</div>
+
+<br>
+
+<br>
+
+<div class="example-box">
+
+**Example 5**
+
+Suppose $X\sim N(75,10)$. Find $P(X \le 90)$.
+
+```{r}
+pnorm(90, mean = 75, sd = 10)
+```
+
+Interpretation: This is the proportion of the Normal distribution that lies at or below 90.
+
+</div>
+
+<br>
+
+<br>
+
+<div class="example-box">
+
+**Example 6: Probability above a value**
+
+Suppose $X\sim N(75,10)$. Find $P(X > 90)$.
+
+Using the complement rule, we know that
+
+$$
+P(X > 90) = 1 - P(X \le 90).
+$$
+
+Therefore,
+
+```{r}
+1 - pnorm(90, mean = 75, sd = 10)
+```
+
+</div>
+
+<br>
+
+<div class="key-box">
+
+When the question asks for a probability **above** a value, think about the complement rule:
+
+$$P(X > x) = 1 - P(X \le x)$$
+
+</div>
+
+<br>
+
+<br>
+
+<div class="example-box">
+
+**Example 7: Probability between two values**
+
+Suppose $X\sim N(75,10)$. Find $P(65<X<85)$.
+
+$$
+P(65<X<85)
+=
+P(X<85)-P(X\le65).
+$$
+
+In R,
+
+```{r}
+pnorm(85, mean = 75, sd = 10) -
+  pnorm(65, mean = 75, sd = 10)
+```
+
+</div>
+
+<br>
+
+<br>
+
+#### Your turn {-}
+
+<div class="question-box">
+
+Suppose $X\sim N(100,15)$. Use R to find
+
+1. \(P(X<120)\)
+2. \(P(X>120)\)
+3. \(P(90<X<110)\)
+
+</div>
+
+<details>
+<summary>
+Click to show R code.
+</summary>
+
+```{r}
+pnorm(120, mean = 100, sd = 15)
+
+1 - pnorm(120, mean = 100, sd = 15)
+
+pnorm(110, mean = 100, sd = 15) -
+  pnorm(90, mean = 100, sd = 15)
+```
+
+</details>
+
+<br>
+
+<br>
+
+### Reversing the Question - Percentile {-}
+
+So far, we have been given a value such as 85 or 90 and asked for a probability. But sometimes the question works in the opposite direction.
+
+<div class="example-box">
+
+**Example 8**
+
+Suppose $X\sim N(75,10)$. What score separates the **lowest 90%** of students from the highest 10%?
+
+We are looking for a value $x$ such that $P(X \le x)=0.90$. In R,
+
+```{r}
+qnorm(0.90, mean = 75, sd = 10)
+```
+
+</div>
+
+<div class="key-box">
+
+`qnorm()` reverses the direction of `pnorm()`.
+
+We give R a **probability**, and R returns the corresponding **value of the random variable**.
+
+$$
+\boxed{\text{probability} \longrightarrow \text{value}}
+$$
+
+</div>
+
+<br>
+
+
+A **percentile** tells us the value below which a given percentage of the distribution falls.
+
+For example, the 25th percentile is the value $??$ such that $P(X \le \;??)=0.25$.
+
+If $X\sim N(75,10)$, then the 25th percentile is
+
+```{r}
+qnorm(0.25, mean = 75, sd = 10)
+```
+
+Similarly, the 95th percentile is
+
+```{r}
+qnorm(0.95, mean = 75, sd = 10)
+```
+
+<br>
+
+<div class="key-box">
+
+If you know a **value** and want a **probability**, use `pnorm()`.
+
+If you know a **probability or percentile** and want a **value**, use `qnorm()`.
+
+</div>
+
+<br>
+
+<br>
+
+
+## Takeaway
+
+Today we connected probability to random variables and common distributions.
+
+A **random variable** assigns numerical values to outcomes of a random experiment.
+
+Random variables can be
+
+- **discrete**, or
+- **continuous**.
+
+Two common families are the **Binomial** and **Normal** distributions.
+
+The Binomial distribution models a count of successes in a fixed number of independent trials.
+
+The Normal distribution is a continuous, symmetric, bell-shaped distribution described by its mean and standard deviation.
+
+For a Normal random variable,
+
+<div class="key-box">
+
+$$
+\boxed{\texttt{pnorm()}: \text{ value } \longrightarrow \text{ probability}}
+$$
+
+$$
+\boxed{\texttt{qnorm()}: \text{ probability } \longrightarrow \text{ value}}
+$$
+
+</div>
+
+
+<br>
+
+<br>
+
+<br>
+
+
+## In-class Activity
+
+### Question 1
+
+<div class="question-box">
+
+A fair coin is flipped 20 times. We record the number of heads.
+
+Random variable:
+
+<br>
+
+Type:
+
+<br>
+
+Distribution:
+
+<br>
+
+</div>
+
+<details>
+<summary>
+Click to show answer.
+</summary>
+
+Let $X=$ number of heads in 20 flips.
+
+\(X\) is **discrete**.
+
+The appropriate model is $X\sim \text{Binomial}(20,0.5)$.\n\n</details>
+
+<br>
+
+### Question 2
+
+<div class="question-box">
+
+The heights of students at a large college are approximately Normal with mean 67 inches and standard deviation 4 inches. A student is selected at random.
+
+What proportion of students are shorter than 70 inches?
+
+Random variable:
+
+<br>
+
+Type:
+
+<br>
+
+Distribution:
+
+<br>
+
+</div>
+
+<details>
+<summary>
+Click to show answer.
+</summary>
+
+Let $X=$ height of the randomly selected student.
+
+\(X\) is **continuous**.
+
+The appropriate model is $X\sim N(67,4)$. Because we know the height and want a probability, use `pnorm()`.
+
+```{r}
+pnorm(70, mean = 67, sd = 4)
+```
+
+</details>
+
+<br>
+
+
+### Question 3 {-}
+
+<div class="question-box">
+
+Suppose we have the following random variable:
+
+$X \sim \text{N}(10, 3^2)$, a normally distributed measurement with mean 10 and standard deviation 3.
+
++ Use `pnorm` to find $P(X \le 8)$
+
++ Find $P(X < 8)$
+
++ Find $P(X \ge 8)$
+
++ Find $P(X > 8)$
+
++ In class, we discussed why $P(X \le 8) = P(X < 8)$. Use 1 sentence to explain why that's the case in your own words.
+
+</div>
+
+
+### Question 4 {-}
+
+<div class="question-box">
+
+Suppose we have a different random variable:
+
+$Y \sim \text{Binomial}(20, 0.5)$, the number of heads when flipping a fair coin 20 times.
+
++ Use `pbinom` to find $P(Y \le 8)$.
+
++ Find $P(Y = 8)$. 
+
+  + Hint 1: `pnorm(8, 20, 0.5)` gives the probability that the random variable $Y$ is **smaller than or equal to** 8.
+  
+  + Hint 2: $P(Y = 8) = P(Y \le 8) - P(Y \le 7)$
+  
++ Is $1 - P(Y\le 7)$ equivalent to $P(Y > 8)$ or $P(Y > 7)$? Explain in your own words why that's the case.
+  
+
+</div>
+
+
+
+
+

@@ -13,9 +13,12 @@ rmd_files: [
   '5_describe_3_variables.Rmd',
   '6_probability.Rmd',
   '7_Bayes_theorem.Rmd',
+  '8_distribution.Rmd',
+  '9_sampling_distribution.Rmd',
+  '10_CLT.Rmd',
   "11_hypothesis_testing.Rmd", 
-  "16_correlation.Rmd"
-  # "Lab_1.Rmd",
+  "16_correlation.Rmd",
+  "Lab_1.Rmd"
   #"Lab_2.Rmd",
   #"Lab_3.Rmd",
   # "Homework_1.Rmd"

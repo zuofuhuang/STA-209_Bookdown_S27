@@ -1,0 +1,355 @@
+---
+title: 'STA-209 Applied Statistics'
+author: 'Spring 2027, Grinnell College'
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    split_by: chapter
+    config:
+      toc:
+        collapse: chapter
+        scroll_highlight: yes
+documentclass: book  
+github-repo: zuofuhuang/STA-209_Bookdown_S27
+---
+
+# Sampling distribution
+
+
+## Learning Goals {-}
+
+| **Understand the Concept** | **Apply the Concept** |
+|---|---|
+| **1. Explain why statistics vary from sample to sample.** <br> • Distinguish a sample distribution from a sampling distribution. | **1. Use simulation in R to build a sampling distribution of a sample mean.** |
+| **2. Interpret standard error as sampling variability.** <br> • Explain why larger samples produce more precise estimates. | **2. Compare the standard errors produced by different sample sizes.** |
+
+&nbsp;
+
+&nbsp;
+
+## One Population, Many Possible Samples 
+
+Suppose we want to estimate the average exam score of a very large group of students.
+
+We take one random sample and calculate its mean. That sample mean gives us information about the population mean.
+
+But there is an immediate problem:
+
+> If we had randomly selected a different group of students, would we have obtained exactly the same sample mean?
+
+Almost certainly not.
+
+<div class="key-box">
+
+**Sampling variability**
+
+Different random samples from the same population generally produce different values of a statistic.
+
+</div>
+
+Consider a population whose exam scores have a mean of about 75 and a standard deviation of about 12.
+
+```{r}
+set.seed(209)
+population <- rnorm(100000, mean = 75, sd = 12)
+```
+
+Take a sample of 10 students:
+
+```{r first-sample}
+set.seed(209)
+sample_1 <- sample(population, size = 10)
+mean(sample_1)
+```
+
+Now take another sample of 10 students:
+
+```{r second-sample}
+sample_2 <- sample(population, size = 10)
+mean(sample_2)
+```
+
+The population has not changed. The sample size has not changed. The statistic has changed simply because we selected different people.
+
+<div class="question-box">
+
+Suppose three students independently take random samples of 20 people from the same population.
+
+Student A obtains $\bar{x}=73.8$, Student B obtains $\bar{x}=76.1$, and Student C obtains $\bar{x}=74.9$.
+
+1. Does this mean that someone made a mistake?
+2. What would you expect to happen if 1,000 students repeated this process?
+3. Would all possible sample means be equally likely?
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+## From Repeated Samples to a Sampling Distribution
+
+Instead of looking at two or three samples, imagine repeating the process many times.
+
+Each time we:
+
+1. randomly select 10 observations,
+2. calculate the sample mean, and
+3. save that mean.
+
+After 5,000 repetitions, we have 5,000 sample means.
+
+```{r many-samples}
+set.seed(209)
+means_n10 <- replicate(
+  5000,
+  mean(sample(population, size = 10))
+)
+
+head(means_n10)
+
+means_n40 <- replicate(5000, mean(sample(population, size = 40)))
+sd(means_n40)
+
+
+```
+
+Now plot those means.
+
+```{r sampling-distribution}
+ggplot(data.frame(sample_mean = means_n10), aes(x = sample_mean)) +
+  geom_histogram(bins = 35, color = "white") +
+  labs(
+    x = "Sample mean",
+    y = "Count",
+    title = "Sampling Distribution of the Sample Mean, n = 10"
+  ) +
+  theme_minimal(base_size = 15)
+```
+
+<div class="key-box">
+
+**Sampling distribution**
+
+A sampling distribution is the distribution of a **statistic** across many possible samples from the same population.
+
+Here, each value in the histogram is a sample mean, not an individual student's exam score.
+
+</div>
+
+This distinction is important. We now have three different distributions we could talk about:
+
+- the **population distribution**: all individual values in the population,
+- the **sample distribution**: the individual values in one particular sample,
+- the **sampling distribution**: the values of a statistic across many possible samples.
+
+<div class="question-box">
+
+Suppose a population of individual incomes is strongly right-skewed.
+
+We take 2,000 random samples of size 25 and calculate the mean income in every sample.
+
+In the resulting sampling distribution, what does **one observation** represent?
+
+A. One person's income  
+B. One sample of 25 incomes  
+C. The mean income from one sample of 25 people  
+D. The population mean
+
+</div>
+
+&nbsp;
+
+### RStudio Exercise: Build Your Own Sampling Distribution {-}
+
+Run the following code one line at a time.
+
+```{r student-sim-start, eval=FALSE}
+set.seed(209)
+population <- rnorm(100000, mean = 75, sd = 12)
+one_sample <- sample(population, size = 20)
+mean(one_sample)
+
+sample_means <- replicate(
+  1000,
+  mean(sample(population, size = 20))
+)
+
+hist(sample_means)
+```
+
+Then answer:
+
+1. What does each number stored in `sample_means` represent?
+2. Run `mean(sample_means)`. What value is it close to?
+3. Run `sd(sample_means)`. What does this number describe?
+4. Change `size = 20` to `size = 100`, rerun the simulation, and compare the histogram. What changes?
+
+&nbsp;
+
+&nbsp;
+
+## Standard Error: Measuring Sampling Variability
+
+A sampling distribution is still a distribution, so it has a center and a spread.
+
+We already use the standard deviation to describe the spread of a distribution. When the distribution happens to be a **sampling distribution**, its standard deviation gets a special name.
+
+<div class="key-box">
+
+**Standard Error**
+
+The standard error of a statistic is the standard deviation of its sampling distribution.
+
+\[
+SE = SD(\text{sampling distribution})
+\]
+
+</div>
+
+For our 5,000 simulated sample means:
+
+```{r empirical-se}
+sd(means_n10)
+```
+
+This tells us roughly how much sample means vary from sample to sample when $n=10$.
+
+For the sample mean, the theoretical standard error is
+
+\[
+SE(\bar X)=\frac{\sigma}{\sqrt{n}}.
+\]
+
+With $\sigma=12$ and $n=10$,
+
+\[
+SE(\bar X)=\frac{12}{\sqrt{10}}\approx 3.79.
+\]
+
+Compare that with our simulation:
+
+```{r compare-se}
+12 / sqrt(10)
+sd(means_n10)
+```
+
+The two values should be close.
+
+<div class="key-box">
+
+Do not confuse **standard deviation** and **standard error**.
+
+- **SD** describes variability among individual observations.
+- **SE** describes variability of a statistic from sample to sample.
+
+</div>
+
+Now consider what happens when the sample size changes.
+
+```{r compare-n}
+set.seed(209)
+means_n5 <- replicate(5000, mean(sample(population, size = 5)))
+means_n20 <- replicate(5000, mean(sample(population, size = 20)))
+means_n100 <- replicate(5000, mean(sample(population, size = 100)))
+
+c(
+  n5 = sd(means_n5),
+  n20 = sd(means_n20),
+  n100 = sd(means_n100)
+)
+```
+
+As sample size increases, the standard error decreases.
+
+\[
+SE(\bar X)=\frac{\sigma}{\sqrt n}
+\]
+
+The square root matters: quadrupling the sample size cuts the standard error in half.
+
+<div class="question-box">
+
+Suppose two studies estimate the same population mean.
+
+- Study A uses $n=25$.
+- Study B uses $n=100$.
+
+Assume the population standard deviation is the same for both studies.
+
+1. Which study has the smaller standard error?
+2. How many times as large is the standard error in Study A compared with Study B?
+3. Which study should generally produce a more precise estimate of the population mean?
+
+</div>
+
+&nbsp;
+
+**Note on accuracy versus precision**
+
+A sample mean can be close to the population mean in one particular sample simply by luck. What standard error describes is something different: how **precisely** the sampling process tends to estimate the population mean over repeated samples. Two estimators could both be centered at the correct population value but have very different standard errors. The estimator with the smaller standard error will produce estimates that cluster more tightly around the truth.
+
+&nbsp;
+
+
+<div class="question-box">
+
+**Which Study Is More Precise?**
+
+Suppose the population standard deviation is $\sigma=12$. Three researchers plan to estimate the same population mean using sample sizes of 16, 36, and 144.
+
+Before using R:
+
+1. Rank the three studies from **largest** to **smallest** standard error.
+2. Predict the standard error for each study using $SE=\sigma/\sqrt n$.
+3. How much must the sample size increase to cut the standard error in half?
+
+Then check your predictions in R:
+
+```{r precision-challenge, eval=FALSE}
+n <- c(16, 36, 144)
+12 / sqrt(n)
+```
+
+Now try this extension:
+
+```{r precision-extension, eval=FALSE}
+n <- c(25, 100, 400, 1600)
+12 / sqrt(n)
+```
+
+What pattern do you notice? Why does increasing $n$ have **diminishing returns** for precision?
+
+</div>
+
+A useful practical lesson is that larger samples help, but the improvement follows a square-root relationship. Doubling the sample size does **not** cut the standard error in half; to cut the standard error in half, we need four times as many observations.
+
+&nbsp;
+
+&nbsp;
+
+## Main Takeaway and Looking Ahead
+
+<div class="key-box">
+
+\[
+\text{Random samples vary}
+\quad\longrightarrow\quad
+\text{statistics vary}
+\quad\longrightarrow\quad
+\text{statistics have sampling distributions}
+\]
+
+The **standard error** tells us how much a statistic typically varies from sample to sample.
+
+Larger samples usually give us smaller standard errors and therefore more precise estimates.
+
+</div>
+
+Today we focused mainly on the **spread** of the sampling distribution.
+
+Next time we will ask a bigger question:
+
+> Can we describe the **center, spread, and shape** of the sampling distribution of the sample mean?
+
+That question leads to the **Central Limit Theorem**.
