@@ -531,7 +531,4 @@ The original observations can have a very non-normal shape while the **sample me
 
 </div>
 
-&nbsp;
-
-&nbsp;
-
+### Finally, knit the Rmd and submit to Canvas! {-}

@@ -49,3 +49,4 @@ watching-the-central-limit-theorem-happen
 using-the-sampling-distribution-to-calculate-probabilities
 main-takeaway-and-looking-ahead-1
 rstudio-activity-clt-in-a-real-dataset
+intro-to-hypothesis-testing

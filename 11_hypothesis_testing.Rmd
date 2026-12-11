@@ -15,3 +15,5 @@ github-repo: zuofuhuang/STA-209_Bookdown_S27
 
 # (PART) Hypothesis testing {-}
 
+# Intro to hypothesis testing
+

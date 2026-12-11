@@ -1097,5 +1097,5 @@ $Y \sim \text{Binomial}(20, 0.5)$, the number of heads when flipping a fair coin
 
 
 
-
+### Finally, knit the Rmd and submit to Canvas! {-}
 

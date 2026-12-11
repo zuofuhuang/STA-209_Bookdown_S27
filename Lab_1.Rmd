@@ -33,7 +33,7 @@ Suppose `x` is a vector with `n` entries. `x_i` represents the `i`th element of 
   
   + You will never be asked to calculate these by hand (at least in this class).
   
-  + ![](pics/variance.png)
+  ![](pics/variance.png)
 
 + **Z-score** is a quick-and-dirty way to quantify where a value is situated in a bunch of values.
 
