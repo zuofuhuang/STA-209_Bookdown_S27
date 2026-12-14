@@ -50,3 +50,12 @@ using-the-sampling-distribution-to-calculate-probabilities
 main-takeaway-and-looking-ahead-1
 rstudio-activity-clt-in-a-real-dataset
 intro-to-hypothesis-testing
+from-sampling-distributions-to-a-statistical-claim
+null-distribution-and-p-value
+from-z-scores-to-z-test
+reverse-the-question
+two-sided-tests
+looking-ahead
+misconception-1-statistical-significance-vs-effect-size
+misconception-2-statistical-significance-vs-practical-significance
+one-sample-t-test

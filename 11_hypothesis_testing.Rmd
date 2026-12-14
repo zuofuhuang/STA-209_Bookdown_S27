@@ -17,3 +17,1223 @@ github-repo: zuofuhuang/STA-209_Bookdown_S27
 
 # Intro to hypothesis testing
 
+
+## Learning Goals {-}
+
+| **Understand the Concept** | **Apply the Concept** |
+|---|---|
+| **1. Explain the logic of hypothesis testing using a null distribution.** | **1. State null and alternative hypotheses for a research question.** |
+| **2. Interpret a p-value correctly as a probability calculated under $H_0$.** | **2. Use a distribution in R to calculate and interpret a p-value in one-sided and two-sided tests** |
+| **3. Understand the definition of one-sample z-tests.** |  |
+| **4. Distinguish between one-sided and two-sided tests.** |  |
+
+***
+
+<span style="color: purple;"> **Today's stuff is so important!!!** </span>
+
+<span style="color: purple;"> **If you have to pick one class in this semester to pay 100% attention to, it is today!!!** </span>
+
+***
+
+
+&nbsp;
+
+&nbsp;
+
+## From sampling distributions to a statistical claim
+
+Last time we considered a population with
+
+\[
+\mu=50, \qquad \sigma=10,
+\]
+
+and samples of size $n=25$.
+
+The sampling distribution of the sample mean was approximately
+
+\[
+\bar X\sim N(50,2).
+\]
+
+We asked:
+
+> If the population mean is 50, how unusual would a sample mean of 54 be?
+
+That is a question related to the probability. Today we change the question slightly.
+
+&nbsp;
+
+
+Suppose a manufacturer **claims** that the average number of candy in its containers is 50 units. **The standard deviation is known to be $\sigma = 10$.** We collect a sample of 25 containers and observe
+
+\[
+\bar x=54.
+\]
+
+Now our question is:
+
+> Does a sample mean of 54 provide convincing evidence that the population mean is actually greater than 50?
+
+&nbsp;
+
+The sample mean being different from 50 is not enough by itself. We already know from sampling distributions that sample means naturally vary. The issue is whether 54 is **more extreme than we would reasonably expect from ordinary sampling variability**. This moves the question from simply asking a probability to a question of **statistical inference**. At the center of almost every statistical question is the idea of hypothesis testing.
+
+<div class="key-box">
+
+The central logic of hypothesis testing is:
+
+Step 1: Assume a claim is true
+
+Step 2: Observe the data
+
+Step 3: Compare the data against the claim
+
+Step 4: Make a conclusion of whether the data is compatible with the claim
+
+</div>
+
+We formalize the claim being tested as the **null hypothesis**:
+
+\[
+H_0:\mu=50.
+\]
+
+If our research question is whether the true mean is larger than 50, the alternative hypothesis is
+
+\[
+H_A:\mu>50.
+\]
+
+<div class="question-box">
+
+**Question 1**
+
+A coffee shop claims that its large coffee contains an average of 16 ounces. A consumer group suspects that the average is **less than** 16 ounces.
+
+Write:
+
+1. the null hypothesis, and
+2. the alternative hypothesis.
+
+Then explain what it would mean to begin the analysis by **assuming the null hypothesis is true**.
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+## Null Distribution and p-value
+
+Once we write $H_0:\mu=50$, we temporarily assume that this claim is true.
+
+If $H_0$ is true, then from our previous work,
+
+\[
+\bar X\sim N(50,2).
+\]
+
+This is now our **null distribution**.
+
+<div class="key-box">
+
+A **null distribution** is the sampling distribution of a statistic under the assumption that the null hypothesis is true.
+
+</div>
+
+
+
+So far, our question has been:
+
+> If $H_0$ really were true, how unusual would a sample mean of 54 be?
+
+Let's answer that question immediately.
+
+Because our alternative hypothesis is
+
+\[
+H_A:\mu>50,
+\]
+
+results at least as extreme as ours are sample means of 54 or larger.
+
+Under $H_0$,
+
+\[
+\bar X\sim N(50,2).
+\]
+
+So we can calculate:
+
+```{r first-p-value}
+1 - pnorm(54, mean = 50, sd = 2)
+
+pnorm(54, mean = 50, sd = 2, lower.tail = FALSE)
+```
+
+The probability is about
+
+\[
+0.023.
+\]
+
+In other words, **if $H_0$ were true**, a sample mean of 54 or larger would occur only about 2.3% of the time.
+
+This probability has a name: the **p-value**.
+
+
+```{r echo=FALSE}
+x <- seq(42, 60, length.out = 500)
+null_df <- data.frame(
+  x = x,
+  density = dnorm(x, mean = 50, sd = 2)
+)
+
+ggplot(null_df, aes(x = x, y = density)) +
+  geom_area(
+    data = subset(null_df, x >= 54),
+    fill = "green",
+    alpha = 0.35
+  ) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = 54, linetype = 1) +
+  annotate(
+    "text",
+    x = 54,
+    y = 0.205,
+    label = "Observed sample mean",
+    hjust = -0.05,
+    size = 4.5
+  ) +
+  annotate(
+    "text",
+    x = 57.5,
+    y = 0.035,
+    label = "Green area = p-value",
+    color = "green",
+    fontface = "bold",
+    size = 5
+  ) +
+  labs(
+    title = "Distribution if H0: mu = 50 is true",
+    x = "Sample mean",
+    y = "Density"
+  ) +
+  theme_minimal(base_size = 15)
+```
+
+<div class="key-box">
+
+**p-value**
+
+The p-value is the probability, **assuming the null hypothesis is true**, of obtaining the statistic at least as extreme as the one actually observed.
+
+A small p-value means that our observed result would be unusual under $H_0$.
+
+</div>
+
+So our observed sample mean of 54 seems fairly unusual if the population mean really is 50. In this case, we say that we **reject** the null hypothesis. 
+
+If our observed sample mean seems quite plausible if the population mean really is 50, we say that we **fail to reject** the null hypothesis.
+
+&nbsp;
+
+&nbsp;
+
+### How small is small enough? {-}
+
+But this creates another question:
+
+> **How small does the p-value need to be before we decide that the result is sufficiently unusual?**
+
+
+Imagine that a researcher gets
+
+\[
+p=0.047.
+\]
+
+They decide:
+
+> "Anything below 0.05 is convincing enough for me."
+
+Now imagine instead that the researcher gets
+
+\[
+p=0.053.
+\]
+
+After seeing the result, they decide:
+
+> "Actually, anything below 0.06 is convincing enough for me."
+
+What is uncomfortable about this?
+
+&nbsp;
+
+
+If we are allowed to choose the threshold **after seeing the result**, we could change the rule to obtain the conclusion we want.
+
+<div class="key-box">
+
+The threshold for deciding what counts as sufficiently unusual should be chosen **before looking at the result**.
+
+This predetermined threshold is called the **significance level**, written as $\alpha$.
+
+A common choice is
+
+\[
+\alpha=0.05.
+\]
+
+If the p-value from the hypothesis test is smaller than the significance level, we conclude that the result is **statistically significant**.
+
+</div>
+
+&nbsp;
+
+If we choose
+
+\[
+\alpha=0.05,
+\]
+
+then our decision rule is:
+
+\[
+p<0.05
+\quad\Longrightarrow\quad
+\text{reject }H_0.
+\]
+
+For our example,
+
+\[
+p\approx0.023<0.05,
+\]
+
+so we reject $H_0$.
+
+The data provide evidence that the population mean is greater than 50.
+
+<div class="question-box">
+
+**Quick Discussion**
+
+Why is it important to choose $\alpha$ before seeing the p-value?
+
+What could go wrong if researchers were free to change $\alpha$ after seeing their results?
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+
+### Interpret p-value {-}
+
+Because p-values are directly linked to our final decision, a p-value must be interpreted carefully. If $p=0.03$:
+
+  + It does **not** mean that there is a 3% probability that $H_0$ is true.
+  
+  + It also does not mean that there is a 97% probability that the alternative hypothesis is true.
+
+A correct interpretation is:
+
+> If the null hypothesis were true, results at least as extreme as the one we observed would occur about 3% of the time.
+
+&nbsp;
+
+&nbsp;
+
+<div class="question-box">
+
+**Question 2: Quick Decision Practice**
+
+Suppose $\alpha=0.05$. For each p-value, state the statistical decision:
+
+1. $p=0.10$
+2. $p=0.031$
+3. $p=0.004$
+
+Then explain why a smaller p-value represents stronger evidence against the null hypothesis.
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+<div class="question-box">
+
+**Question 3: Diagnose the p-value Interpretation**
+
+Suppose a test gives $p=0.03$. Decide whether each statement is correct or incorrect, and explain why.
+
+1. There is a 3% probability that $H_0$ is true.
+2. If $H_0$ were true, results at least as extreme as ours would occur about 3% of the time.
+3. There is a 97% probability that $H_A$ is true.
+4. The observed result would be relatively unusual if $H_0$ were true.
+5. The result must be practically important because it is statistically significant.
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+<div class="question-box">
+
+**R Activity: Change the observed sample mean**
+
+The following code calculates the p-value for an observed sample mean of 54.
+
+```{r student-pvalue, eval=FALSE}
+observed_mean <- 54
+
+pnorm(observed_mean, mean = 50, sd = 2, lower.tail = FALSE)
+```
+
+Run the code as written. Then change `observed_mean` to:
+
+- 51
+- 52
+- 56
+- 58
+
+For each value, record the p-value.
+
+Then answer:
+
+1. As the observed sample mean moves farther above 50, what happens to the p-value?
+2. Why does that make sense using the null distribution?
+3. Which observed results would lead us to reject $H_0$ at $\alpha = 0.05$?
+
+</div>
+
+
+&nbsp;
+
+&nbsp;
+
+## From z-scores to z-test
+
+You have seen **z-scores** before. A z-score standardizes an individual value by measuring how many standard deviations it is above or below the mean. Recall that a **z-score** tells us where a value falls relative to the center and spread of a distribution.
+
+\[
+\boxed{z=\frac{x-\mu}{\sigma}}
+\]
+
+For example, if an individual observation is 70 in a population with mean 50 and standard deviation 10, then
+
+\[
+z=\frac{70-50}{10}=2.
+\]
+
+So that observation is **2 standard deviations above the population mean**.
+
+
+&nbsp;
+
+
+In hypothesis testing, we use the same standardization idea, but there is an important difference.
+
+We are no longer asking where an **individual observation** falls. We are asking where an **observed sample statistic** falls in its **null distribution**.
+
+For our manufacturer example, under the null hypothesis,
+
+\[
+H_0:\mu=50,
+\]
+
+and the sampling distribution of the sample mean is
+
+\[
+\bar X\sim N(50,2).
+\]
+
+The observed sample mean was
+
+\[
+\bar x=54.
+\]
+
+So we can standardize the observed sample mean relative to its null distribution:
+
+\[
+z=\frac{54-50}{2}=2.
+\]
+
+What does this mean?
+
+> The observed sample mean is **2 standard errors above the mean under the null hypothesis**.
+
+Notice that we say **standard errors**, not standard deviations of individual observations.
+
+Why? The standard deviation of the sampling distribution of $\bar X$ is the **standard error**:
+
+\[
+SE=\frac{\sigma}{\sqrt n}.
+\]
+
+Therefore, for a one-sample mean,
+
+\[
+z = \frac{\bar x-\mu_0}{\text{SE}} = \frac{\bar x-\mu_0}{\sigma/\sqrt n}.
+\]
+
+For our example,
+
+\[
+z=\frac{54-50}{10/\sqrt{25}}
+=\frac{4}{2}
+=2.
+\]
+
+<div class="key-box">
+
+**z-score versus z-test**
+
+A **z-score** standardizes a value relative to a distribution.
+
+A **z-test** uses the same standardization idea to measure how far an observed sample statistic is from what the null hypothesis predicts.
+
+For a one-sample mean when the population standard deviation $\sigma$ is known:
+
+\[
+\boxed{z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}} \sim N(0,1): \text{Standard Normal Distribution}
+\]
+
+Because we know $\sigma$ and compare this standardized statistic to the standard normal distribution, this procedure is called a **one-sample z-test for a population mean**.
+
+$z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}$ is an example of **a test statistic**. A test statistic is a number derived from sample data to measure how far the results are from what one would expect under the null hypothesis.
+
+</div>
+
+### Two equivalent ways to calculate the same p-value {-}
+
+Earlier, we calculated the p-value directly from the null distribution of $\bar X$:
+
+```{r p-value-direct}
+pnorm(54, mean = 50, sd = 2, lower.tail = FALSE)
+```
+
+Alternatively, we can first convert the observed sample mean to a z statistic:
+
+```{r p-value-z}
+z <- (54 - 50) / (10 / sqrt(25))
+z
+
+pnorm(z, mean = 0, sd = 1, lower.tail = FALSE)
+```
+
+Both approaches give the same p-value, about
+
+\[
+0.023.
+\]
+
+<div class="key-box">
+
+These are **not two different hypothesis tests**.
+
+They are two equivalent ways to perform the same test:
+
+\[
+\boxed{\text{Use the null distribution of }\bar X}
+\]
+
+or
+
+\[
+\boxed{\text{standardize to }Z\text{ and use }N(0,1)}.
+\]
+
+Standardizing is useful because it puts the observed result onto a common scale.
+
+</div>
+
+<div class="question-box">
+
+**Question 4**
+
+For our manufacturer example, $z=2$.
+
+1. What does $z=2$ mean in the context of this hypothesis test?
+2. Why would it be inaccurate to say that the sample mean is "2 standard deviations above 50"?
+3. If the observed sample mean moved farther above 50 while $n$ and $\sigma$ stayed the same, what would happen to $z$? What would happen to the p-value?
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+
+## Reverse the Question
+
+The p-value starts with the **observed result** and asks:
+
+> How much probability lies beyond a result this extreme under $H_0$?
+
+Now let's reverse the question.
+
+Suppose that **before seeing the data**, we choose
+
+\[
+\alpha=0.05.
+\]
+
+Instead of starting with an observed result, ask:
+
+> **Where does the most extreme 5% of the null distribution begin?**
+
+For our test,
+
+\[
+H_0:\mu=50
+\qquad \text{versus} \qquad
+H_A:\mu>50,
+\]
+
+large sample means provide evidence against $H_0$.
+
+Under $H_0$,
+
+\[
+\bar X\sim N(50,2).
+\]
+
+We want the sample mean that leaves 5% of the null distribution above it.
+
+This takes us back to `qnorm()`:
+
+```{r alpha-cutoff}
+cutoff <- qnorm(0.95, mean = 50, sd = 2)
+cutoff
+```
+
+The result is approximately
+
+\[
+53.29.
+\]
+
+So if we choose $\alpha=0.05$ **before seeing the data**, we have predetermined that sample means above about 53.29 would be sufficiently unusual under $H_0$.
+
+```{r echo=FALSE}
+cutoff <- qnorm(0.95, mean = 50, sd = 2)
+
+x <- seq(42, 60, length.out = 1000)
+alpha_df <- data.frame(
+  x = x,
+  density = dnorm(x, mean = 50, sd = 2)
+)
+
+ggplot(alpha_df, aes(x = x, y = density)) +
+  geom_line(linewidth = 1) +
+  geom_area(
+    data = subset(alpha_df, x >= cutoff),
+    fill = "purple",
+    alpha = 0.35
+  ) +
+  geom_vline(xintercept = cutoff, linetype = "dotted", color = "purple") +
+  annotate(
+    "text",
+    x = 54,
+    y = 0.205,
+    label = "Observed sample mean",
+    hjust = -0.05,
+    size = 4.5
+  ) +
+  annotate(
+    "text",
+    x = cutoff,
+    y = Inf,
+    color = "purple",
+    label = "Cutoff at alpha = 0.05",
+    vjust = 1.5,
+    hjust = 1.05,
+    size = 4
+  ) +
+  geom_vline(xintercept = 54, linewidth = 1) +
+  labs(
+    title = "The shaded region represents alpha = 0.05",
+    x = "Sample mean",
+    y = "Density"
+  ) +
+  theme_minimal(base_size = 15)
+```
+
+Our observed sample mean of 54 falls in that predetermined 5% region.
+
+This is the same conclusion we reached using the p-value: $p\approx 0.023<0.05$.
+
+<div class="key-box">
+
+These are two ways to think about the same idea:
+
+\[
+\boxed{\texttt{pnorm}: \text{ observed value } \longrightarrow \text{ tail probability}}
+\]
+
+\[
+\boxed{\texttt{qnorm}: \text{ chosen tail probability } \longrightarrow \text{ cutoff}}
+\]
+
+**After seeing the data:** How unusual was our observed result?
+
+**Before seeing the data:** How unusual are we going to require a result to be?
+
+</div>
+
+<div class="question-box">
+
+**Question 5**
+
+Suppose we changed the significance level from $\alpha=0.05$ to $\alpha=0.01$.
+
+Without calculating anything yet:
+
+1. Would the cutoff move closer to 50 or farther away from 50?
+2. Would it become easier or harder to reject $H_0$? Why?
+
+Then use `qnorm()` to find the new cutoff.
+
+</div>
+
+&nbsp;
+
+&nbsp;
+
+## Two-sided Tests
+
+So far our alternative hypothesis has been **one-sided**:
+
+\[
+H_0:\mu=50
+\qquad \text{versus} \qquad
+H_A:\mu>50.
+\]
+
+Our observed sample mean was $\bar x=54$, which gave
+
+\[
+z=\frac{54-50}{10/\sqrt{25}}=2.
+\]
+
+Because the alternative hypothesis says $\mu>50$, only unusually **large** sample means count as evidence in the direction of $H_A$.
+
+Therefore, the one-sided p-value is
+
+\[
+P(Z\ge 2)\approx0.0228.
+\]
+
+```{r one-sided-z-pvalue}
+z <- 2
+pnorm(z, lower.tail = FALSE)
+```
+
+<div class="key-box">
+
+The **alternative hypothesis tells us which results count as extreme**.
+
+For
+
+\[
+H_A:\mu>50,
+\]
+
+we look in the **right tail**.
+
+For
+
+\[
+H_A:\mu<50,
+\]
+
+we look in the **left tail**.
+
+</div>
+
+&nbsp;
+
+### What changes in a two-sided test? {-}
+
+Now suppose the scientific question changes.
+
+Instead of asking whether the population mean is **greater than** 50, suppose we ask whether it is simply **different from** 50:
+
+\[
+H_0:\mu=50
+\qquad \text{versus} \qquad
+H_A:\mu\neq50.
+\]
+
+The data have not changed. We still observed
+
+\[
+\bar x=54,
+\]
+
+so the z statistic is still
+
+\[
+z=2.
+\]
+
+<div class="question-box">
+
+**Before calculating:**
+
+If a sample mean of 54 counts as evidence against $H_0:\mu=50$, what sample mean would be equally far from 50 in the **opposite direction**?
+
+</div>
+
+A sample mean of 46 is equally far from 50:
+
+\[
+54-50=4
+\qquad\text{and}\qquad
+50-46=4.
+\]
+
+On the standardized scale, these correspond to
+
+\[
+z=2
+\qquad\text{and}\qquad
+z=-2.
+\]
+
+For a two-sided test, results at least as extreme as ours can therefore occur in **either direction**:
+
+\[
+Z\ge2
+\qquad\text{or}\qquad
+Z\le-2.
+\]
+
+So the two-sided p-value is
+
+\[
+P(Z\ge2)+P(Z\le-2).
+\]
+
+Because the standard normal distribution is symmetric,
+
+\[
+P(Z\ge2)=P(Z\le-2),
+\]
+
+so
+
+\[
+\text{p-value} =2 * P(Z\ge2).
+\]
+
+```{r two-sided-z-pvalue}
+z <- 2
+
+2 * pnorm(abs(z), lower.tail = FALSE)
+```
+
+The two-sided p-value is approximately
+
+\[
+0.0456.
+\]
+
+<div class="key-box">
+
+**Why do we multiply by 2?**
+
+We do **not** multiply by 2 simply because "two-sided tests always multiply by 2."
+
+We multiply by 2 here because outcomes at least as far from the null value in **either direction** count as evidence against $H_0$, and the normal distribution is symmetric.
+
+For our observed $z=2$:
+
+\[
+\text{right-tail area} + \text{left-tail area}
+\]
+
+\[
+=0.0228+0.0228
+=0.0456.
+\]
+
+</div>
+
+&nbsp;
+
+### Same data, different alternative hypotheses {-}
+
+The observed data determine the test statistic. The **alternative hypothesis** determines which tail or tails are used to calculate the p-value.
+
+For the same observed value $z=2$:
+
+| Alternative hypothesis | Results counted as at least as extreme | p-value |
+|---|---|---:|
+| $H_A:\mu>50$ | $Z\ge2$ | $0.0228$ |
+| $H_A:\mu<50$ | $Z\le2$ | $0.9772$ |
+| $H_A:\mu\neq50$ | $Z\ge2$ or $Z\le-2$ | $0.0456$ |
+
+<div class="question-box">
+
+**Question 6**
+
+Suppose the observed z statistic is $z=-2.5$.
+
+Without using R first, identify which tail or tails you would use for each alternative:
+
+1. $H_A:\mu<\mu_0$
+2. $H_A:\mu>\mu_0$
+3. $H_A:\mu\neq\mu_0$
+
+Then use `pnorm()` to calculate each p-value.
+
+</div>
+
+&nbsp;
+
+### Two-sided tests and $\alpha$ {-}
+
+The same logic applies when we think about the significance level.
+
+For a one-sided right-tailed test with
+
+\[
+\alpha=0.05,
+\]
+
+the entire 5% rejection region is placed in the right tail.
+
+For a two-sided test with
+
+\[
+\alpha=0.05,
+\]
+
+we allow extreme results in either direction, so 2.5% is placed in each tail.
+
+```{r two-sided-critical-values}
+qnorm(c(0.025, 0.975), mean = 50, sd = 2)
+```
+
+Equivalently, on the standardized z scale:
+
+```{r two-sided-z-critical-values}
+qnorm(c(0.025, 0.975))
+```
+
+which gives approximately
+
+\[
+-1.96 \qquad\text{and}\qquad 1.96.
+\]
+
+So for this two-sided z-test at $\alpha=0.05$, a test statistic beyond approximately $-1.96$ or $1.96$ falls in the rejection region.
+
+
+```{r two-sided-rejection-region, echo=FALSE, fig.width=8, fig.height=4.5}
+x <- seq(-4, 4, length.out = 1000)
+y <- dnorm(x)
+critical <- qnorm(0.975)
+
+plot(
+  x, y,
+  type = "l",
+  lwd = 2,
+  xlab = "z",
+  ylab = "Density",
+  main = expression("Two-Sided Rejection Region at " * alpha == 0.05),
+  xaxt = "n"
+)
+
+axis(1, at = c(-4, -critical, 0, critical, 4),
+     labels = c("-4", "-1.96", "0", "1.96", "4"))
+
+left <- x <= -critical
+polygon(
+  c(x[left], rev(x[left])),
+  c(y[left], rep(0, sum(left))),
+  col = adjustcolor("purple", alpha.f = 0.35),
+  border = NA
+)
+
+right <- x >= critical
+polygon(
+  c(x[right], rev(x[right])),
+  c(y[right], rep(0, sum(right))),
+  col = adjustcolor("purple", alpha.f = 0.35),
+  border = NA
+)
+
+lines(x, y, lwd = 2)
+abline(v = c(-critical, critical), lty = 2)
+
+text(-2.7, 0.06, "Reject H0\n2.5%")
+text(2.7, 0.06, "Reject H0\n2.5%")
+text(0, 0.12, "Do not reject H0")
+```
+
+
+
+&nbsp;
+
+&nbsp;
+
+
+## Looking Ahead
+
+There is one important limitation in today's example: we treated the population standard deviation $\sigma$ as known. In most real studies, $\sigma$ is unknown and must be estimated from the data. Next time we will see how that leads us from the **one-sample z-test** to the **one-sample t-test**.
+
+What's gonna happen next class:
+
+  + Talk about two common misconceptions about hypothesis tests below
+  
+  + Get started on one-sample t-tests
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+## Misconception 1: Statistical significance vs effect size
+
+Does the same observed difference provide the same strength of evidence when the sample size changes?
+
+
+Suppose we test
+
+\[
+H_0:\mu=50 \qquad \text{versus} \qquad H_A:\mu>50
+\]
+
+and observe $\bar x=54$. Assume for now that $\sigma=10$.
+
+Run:
+
+```{r pvalue-sample-size, eval=FALSE}
+mu0 <- 50
+xbar <- 54
+sigma <- 10
+
+n <- c(9, 25, 100)
+SE <- sigma / sqrt(n)
+z <- (xbar - mu0) / SE
+p_value <- pnorm(z, lower.tail = FALSE)
+
+data.frame(n, SE, z, p_value)
+```
+
+Before looking at the output, predict what will happen as $n$ increases.
+
+Then answer:
+
+1. The observed difference $54-50=4$ never changes. Why does the p-value change?
+2. Which sample size produces the strongest evidence against $H_0$?
+3. What role is standard error playing?
+4. Does a smaller p-value necessarily mean the **effect itself** is larger?
+
+&nbsp;
+
+
+<div class="key-box">
+
+**The same observed difference can provide very different strength of evidence depending on the sample size.**
+
+A difference between $\bar x$ and the null value is not automatically strong evidence against $H_0$. What matters is the size of that difference **relative to the sampling variability**.
+
+As sample size increases, the standard error decreases. The same observed difference can therefore become more unusual under $H_0$, producing a smaller p-value.
+
+</div>
+
+This activity is useful for separating **statistical significance** from **effect size**. With a very large sample, even a modest difference can be estimated very precisely and therefore produce a small p-value.
+
+
+
+
+&nbsp;
+
+&nbsp;
+
+
+
+## Misconception 2: Statistical significance vs Practical significance
+
+So far, we have used the p-value to ask whether the data provide convincing evidence against a null hypothesis.
+
+But there is another question we should ask:
+
+> Even if a difference is statistically significant, is the difference large enough to actually matter?
+
+To see why these are different questions, consider an artificial example.
+
+Suppose a very large study evaluates a new method of teaching statistics. Historically, students score an average of 75 points on a 100-point exam. The researchers want to know whether students using the new method have a different average score.
+
+We will test
+
+\[
+H_0:\mu=75
+\qquad \text{versus} \qquad
+H_A:\mu\neq75.
+\]
+
+### An Artificial Dataset {-}
+
+The following code creates an artificial dataset containing exam scores for 6,000 students. The scores are constructed to have a sample mean of 75.4 and a standard deviation of 10.
+
+```{r practical-significance-data}
+set.seed(209)
+
+n <- 6000
+scores <- runif(n)
+scores <- 75.4 + 10 * (scores - mean(scores)) / sd(scores)
+
+teaching_data <- data.frame(score = scores)
+
+mean(teaching_data$score)
+sd(teaching_data$score)
+```
+
+The new method therefore has an observed difference of only
+
+\[
+75.4-75=0.4 \text{ points}.
+\]
+
+Let's look at the data.
+
+```{r practical-significance-plot}
+ggplot(teaching_data, aes(x = score)) +
+  geom_histogram(binwidth = 2, boundary = 0, color = "white") +
+  geom_vline(xintercept = 75, linetype = 2, linewidth = 1) +
+  geom_vline(xintercept = mean(teaching_data$score), linewidth = 1) +
+  labs(
+    title = "Artificial Exam Scores Under the New Teaching Method",
+    subtitle = "Dashed line: 75 points; Solid line: observed mean",
+    x = "Exam score",
+    y = "Number of students"
+  ) +
+  theme_minimal(base_size = 15)
+```
+
+Visually, the difference between 75 and 75.4 is tiny.
+
+But because the sample size is so large, the standard error is also very small:
+
+```{r practical-significance-pvalue}
+mu0 <- 75
+xbar <- mean(teaching_data$score)
+sigma <- 10
+SE <- sigma / sqrt(n)
+
+z <- (xbar - mu0) / SE
+p_value <- 2 * pnorm(abs(z), lower.tail = FALSE)
+
+SE
+z
+p_value
+```
+
+The p-value is about 0.002. Therefore, at $\alpha=0.05$, we would reject $H_0$. The result is **statistically significant**.
+
+But the estimated difference is only **0.4 points on a 100-point exam**.
+
+Is that difference large enough to actually matter? Maybe not.
+
+<div class="key-box">
+
+**Statistical significance** asks:
+
+> Is there convincing evidence that an effect or difference exists?
+
+**Practical significance** asks:
+
+> Is the effect or difference large enough to matter in the real world?
+
+These are different questions.
+
+</div>
+
+A small p-value does not necessarily mean that the observed effect is large or important.
+
+With a sufficiently large sample size, even a very small difference can produce a small p-value because the standard error becomes smaller:
+
+\[
+SE=\frac{\sigma}{\sqrt{n}}.
+\]
+
+As $n$ increases, the standard error decreases. This makes it easier to distinguish even very small differences from the null value.
+
+<div class="question-box">
+
+**Question 1**
+
+Consider these two studies:
+
+**Study A**
+
+- Average difference: 8 points
+- $p=0.08$
+
+**Study B**
+
+- Average difference: 0.4 points
+- $p=0.002$
+
+Discuss:
+
+1. Which study provides stronger evidence against its null hypothesis?
+2. Which study has the larger observed effect?
+3. Which result might be more practically important?
+4. Why can't we determine practical importance from the p-value alone?
+
+</div>
+
+&nbsp;
+
+Practical significance always depends on **context**.
+
+A difference of 0.4 units might be trivial in one setting but extremely important in another. We cannot decide whether an effect matters simply by looking at its p-value.
+
+<div class="key-box">
+
+A good statistical analysis should not stop at:
+
+> **Is the result statistically significant?**
+
+We should also ask:
+
+> **How large is the effect, and does that size matter in this context?**
+
+The p-value helps us evaluate the **strength of evidence against $H_0$**.
+
+The size of the observed effect, together with subject-matter context, helps us evaluate **practical significance**.
+
+\[
+\text{strength of evidence}
+\neq
+\text{size of effect}
+\neq
+\text{practical importance}
+\]
+
+</div>
+
+
+

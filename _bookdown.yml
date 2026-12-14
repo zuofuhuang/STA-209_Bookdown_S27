@@ -17,6 +17,7 @@ rmd_files: [
   '9_sampling_distribution.Rmd',
   '10_CLT.Rmd',
   "11_hypothesis_testing.Rmd", 
+  "12_one_sample_t_test.Rmd", 
   "16_correlation.Rmd",
   "Lab_1.Rmd"
   #"Lab_2.Rmd",

@@ -30,7 +30,7 @@
   
   
 <link rel="prev" href="central-limit-theorem.html"/>
-<link rel="next" href="lab-1.html"/>
+<link rel="next" href="one-sample-t-test.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -152,7 +152,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="2" data-path="intro-to-r.html"><a href="intro-to-r.html"><i class="fa fa-check"></i><b>2</b> Intro to R</a></li>
 <li class="chapter" data-level="3" data-path="describe-1-variable.html"><a href="describe-1-variable.html"><i class="fa fa-check"></i><b>3</b> Describe 1 variable</a></li>
 <li class="chapter" data-level="4" data-path="describe-2-variables.html"><a href="describe-2-variables.html"><i class="fa fa-check"></i><b>4</b> Describe 2 variables</a></li>
-<li class="chapter" data-level="5" data-path="describe-3-variables.html"><a href="describe-3-variables.html"><i class="fa fa-check"></i><b>5</b> Describe 3 variables</a></li>
+<li class="chapter" data-level="5" data-path="describe-3-variables.html"><a href="describe-3-variables.html"><i class="fa fa-check"></i><b>5</b> Describe 3+ variables</a></li>
 <li class="chapter" data-level="6" data-path="probability.html"><a href="probability.html"><i class="fa fa-check"></i><b>6</b> Probability</a></li>
 <li class="chapter" data-level="7" data-path="bayes-theorem.html"><a href="bayes-theorem.html"><i class="fa fa-check"></i><b>7</b> Bayes’ Theorem</a></li>
 <li class="chapter" data-level="8" data-path="distributions.html"><a href="distributions.html"><i class="fa fa-check"></i><b>8</b> Distributions</a></li>
@@ -160,6 +160,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="10" data-path="central-limit-theorem.html"><a href="central-limit-theorem.html"><i class="fa fa-check"></i><b>10</b> Central Limit Theorem</a></li>
 <li class="part"><span><b>II Hypothesis testing</b></span></li>
 <li class="chapter" data-level="11" data-path="intro-to-hypothesis-testing.html"><a href="intro-to-hypothesis-testing.html"><i class="fa fa-check"></i><b>11</b> Intro to hypothesis testing</a></li>
+<li class="chapter" data-level="12" data-path="one-sample-t-test.html"><a href="one-sample-t-test.html"><i class="fa fa-check"></i><b>12</b> One-sample t-test</a></li>
 <li class="part"><span><b>III Regression</b></span></li>
 <li class="part"><span><b>IV Labs</b></span></li>
 <li class="chapter" data-level="" data-path="lab-1.html"><a href="lab-1.html"><i class="fa fa-check"></i>Lab 1</a></li>
@@ -182,22 +183,805 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
             <section class="normal" id="section-">
 <div id="intro-to-hypothesis-testing" class="section level1 hasAnchor" number="11">
 <h1><span class="header-section-number">Lecture 11</span> Intro to hypothesis testing<a href="intro-to-hypothesis-testing.html#intro-to-hypothesis-testing" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-
+<div id="learning-goals-5" class="section level2 unnumbered hasAnchor">
+<h2>Learning Goals<a href="intro-to-hypothesis-testing.html#learning-goals-5" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Understand the Concept</strong></th>
+<th><strong>Apply the Concept</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Explain the logic of hypothesis testing using a null distribution.</strong></td>
+<td><strong>1. State null and alternative hypotheses for a research question.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>2. Interpret a p-value correctly as a probability calculated under <span class="math inline">\(H_0\)</span>.</strong></td>
+<td><strong>2. Use a distribution in R to calculate and interpret a p-value in one-sided and two-sided tests</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>3. Understand the definition of one-sample z-tests.</strong></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>4. Distinguish between one-sided and two-sided tests.</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><span style="color: purple;"> <strong>Today’s stuff is so important!!!</strong> </span></p>
+<p><span style="color: purple;"> <strong>If you have to pick one class in this semester to pay 100% attention to, it is today!!!</strong> </span></p>
+<hr />
+<p> </p>
+<p> </p>
+</div>
+<div id="from-sampling-distributions-to-a-statistical-claim" class="section level2 hasAnchor" number="11.1">
+<h2><span class="header-section-number">11.1</span> From sampling distributions to a statistical claim<a href="intro-to-hypothesis-testing.html#from-sampling-distributions-to-a-statistical-claim" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Last time we considered a population with</p>
+<p><span class="math display">\[
+\mu=50, \qquad \sigma=10,
+\]</span></p>
+<p>and samples of size <span class="math inline">\(n=25\)</span>.</p>
+<p>The sampling distribution of the sample mean was approximately</p>
+<p><span class="math display">\[
+\bar X\sim N(50,2).
+\]</span></p>
+<p>We asked:</p>
+<blockquote>
+<p>If the population mean is 50, how unusual would a sample mean of 54 be?</p>
+</blockquote>
+<p>That is a question related to the probability. Today we change the question slightly.</p>
+<p> </p>
+<p>Suppose a manufacturer <strong>claims</strong> that the average number of candy in its containers is 50 units. <strong>The standard deviation is known to be <span class="math inline">\(\sigma = 10\)</span>.</strong> We collect a sample of 25 containers and observe</p>
+<p><span class="math display">\[
+\bar x=54.
+\]</span></p>
+<p>Now our question is:</p>
+<blockquote>
+<p>Does a sample mean of 54 provide convincing evidence that the population mean is actually greater than 50?</p>
+</blockquote>
+<p> </p>
+<p>The sample mean being different from 50 is not enough by itself. We already know from sampling distributions that sample means naturally vary. The issue is whether 54 is <strong>more extreme than we would reasonably expect from ordinary sampling variability</strong>. This moves the question from simply asking a probability to a question of <strong>statistical inference</strong>. At the center of almost every statistical question is the idea of hypothesis testing.</p>
+<div class="key-box">
+<p>The central logic of hypothesis testing is:</p>
+<p>Step 1: Assume a claim is true</p>
+<p>Step 2: Observe the data</p>
+<p>Step 3: Compare the data against the claim</p>
+<p>Step 4: Make a conclusion of whether the data is compatible with the claim</p>
+</div>
+<p>We formalize the claim being tested as the <strong>null hypothesis</strong>:</p>
+<p><span class="math display">\[
+H_0:\mu=50.
+\]</span></p>
+<p>If our research question is whether the true mean is larger than 50, the alternative hypothesis is</p>
+<p><span class="math display">\[
+H_A:\mu&gt;50.
+\]</span></p>
+<div class="question-box">
+<p><strong>Question 1</strong></p>
+<p>A coffee shop claims that its large coffee contains an average of 16 ounces. A consumer group suspects that the average is <strong>less than</strong> 16 ounces.</p>
+<p>Write:</p>
+<ol style="list-style-type: decimal">
+<li>the null hypothesis, and</li>
+<li>the alternative hypothesis.</li>
+</ol>
+<p>Then explain what it would mean to begin the analysis by <strong>assuming the null hypothesis is true</strong>.</p>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="null-distribution-and-p-value" class="section level2 hasAnchor" number="11.2">
+<h2><span class="header-section-number">11.2</span> Null Distribution and p-value<a href="intro-to-hypothesis-testing.html#null-distribution-and-p-value" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Once we write <span class="math inline">\(H_0:\mu=50\)</span>, we temporarily assume that this claim is true.</p>
+<p>If <span class="math inline">\(H_0\)</span> is true, then from our previous work,</p>
+<p><span class="math display">\[
+\bar X\sim N(50,2).
+\]</span></p>
+<p>This is now our <strong>null distribution</strong>.</p>
+<div class="key-box">
+<p>A <strong>null distribution</strong> is the sampling distribution of a statistic under the assumption that the null hypothesis is true.</p>
+</div>
+<p>So far, our question has been:</p>
+<blockquote>
+<p>If <span class="math inline">\(H_0\)</span> really were true, how unusual would a sample mean of 54 be?</p>
+</blockquote>
+<p>Let’s answer that question immediately.</p>
+<p>Because our alternative hypothesis is</p>
+<p><span class="math display">\[
+H_A:\mu&gt;50,
+\]</span></p>
+<p>results at least as extreme as ours are sample means of 54 or larger.</p>
+<p>Under <span class="math inline">\(H_0\)</span>,</p>
+<p><span class="math display">\[
+\bar X\sim N(50,2).
+\]</span></p>
+<p>So we can calculate:</p>
+<div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="intro-to-hypothesis-testing.html#cb146-1" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">54</span>, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<pre><code>## [1] 0.02275013</code></pre>
+<div class="sourceCode" id="cb148"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb148-1"><a href="intro-to-hypothesis-testing.html#cb148-1" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">54</span>, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">2</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<pre><code>## [1] 0.02275013</code></pre>
+<p>The probability is about</p>
+<p><span class="math display">\[
+0.023.
+\]</span></p>
+<p>In other words, <strong>if <span class="math inline">\(H_0\)</span> were true</strong>, a sample mean of 54 or larger would occur only about 2.3% of the time.</p>
+<p>This probability has a name: the <strong>p-value</strong>.</p>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-83-1.png" alt="" width="672" /></p>
+<div class="key-box">
+<p><strong>p-value</strong></p>
+<p>The p-value is the probability, <strong>assuming the null hypothesis is true</strong>, of obtaining the statistic at least as extreme as the one actually observed.</p>
+<p>A small p-value means that our observed result would be unusual under <span class="math inline">\(H_0\)</span>.</p>
+</div>
+<p>So our observed sample mean of 54 seems fairly unusual if the population mean really is 50. In this case, we say that we <strong>reject</strong> the null hypothesis.</p>
+<p>If our observed sample mean seems quite plausible if the population mean really is 50, we say that we <strong>fail to reject</strong> the null hypothesis.</p>
+<p> </p>
+<p> </p>
+<div id="how-small-is-small-enough" class="section level3 unnumbered hasAnchor">
+<h3>How small is small enough?<a href="intro-to-hypothesis-testing.html#how-small-is-small-enough" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>But this creates another question:</p>
+<blockquote>
+<p><strong>How small does the p-value need to be before we decide that the result is sufficiently unusual?</strong></p>
+</blockquote>
+<p>Imagine that a researcher gets</p>
+<p><span class="math display">\[
+p=0.047.
+\]</span></p>
+<p>They decide:</p>
+<blockquote>
+<p>“Anything below 0.05 is convincing enough for me.”</p>
+</blockquote>
+<p>Now imagine instead that the researcher gets</p>
+<p><span class="math display">\[
+p=0.053.
+\]</span></p>
+<p>After seeing the result, they decide:</p>
+<blockquote>
+<p>“Actually, anything below 0.06 is convincing enough for me.”</p>
+</blockquote>
+<p>What is uncomfortable about this?</p>
+<p> </p>
+<p>If we are allowed to choose the threshold <strong>after seeing the result</strong>, we could change the rule to obtain the conclusion we want.</p>
+<div class="key-box">
+<p>The threshold for deciding what counts as sufficiently unusual should be chosen <strong>before looking at the result</strong>.</p>
+<p>This predetermined threshold is called the <strong>significance level</strong>, written as <span class="math inline">\(\alpha\)</span>.</p>
+<p>A common choice is</p>
+<p><span class="math display">\[
+\alpha=0.05.
+\]</span></p>
+<p>If the p-value from the hypothesis test is smaller than the significance level, we conclude that the result is <strong>statistically significant</strong>.</p>
+</div>
+<p> </p>
+<p>If we choose</p>
+<p><span class="math display">\[
+\alpha=0.05,
+\]</span></p>
+<p>then our decision rule is:</p>
+<p><span class="math display">\[
+p&lt;0.05
+\quad\Longrightarrow\quad
+\text{reject }H_0.
+\]</span></p>
+<p>For our example,</p>
+<p><span class="math display">\[
+p\approx0.023&lt;0.05,
+\]</span></p>
+<p>so we reject <span class="math inline">\(H_0\)</span>.</p>
+<p>The data provide evidence that the population mean is greater than 50.</p>
+<div class="question-box">
+<p><strong>Quick Discussion</strong></p>
+<p>Why is it important to choose <span class="math inline">\(\alpha\)</span> before seeing the p-value?</p>
+<p>What could go wrong if researchers were free to change <span class="math inline">\(\alpha\)</span> after seeing their results?</p>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="interpret-p-value" class="section level3 unnumbered hasAnchor">
+<h3>Interpret p-value<a href="intro-to-hypothesis-testing.html#interpret-p-value" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Because p-values are directly linked to our final decision, a p-value must be interpreted carefully. If <span class="math inline">\(p=0.03\)</span>:</p>
+<ul>
+<li><p>It does <strong>not</strong> mean that there is a 3% probability that <span class="math inline">\(H_0\)</span> is true.</p></li>
+<li><p>It also does not mean that there is a 97% probability that the alternative hypothesis is true.</p></li>
+</ul>
+<p>A correct interpretation is:</p>
+<blockquote>
+<p>If the null hypothesis were true, results at least as extreme as the one we observed would occur about 3% of the time.</p>
+</blockquote>
+<p> </p>
+<p> </p>
+<div class="question-box">
+<p><strong>Question 2: Quick Decision Practice</strong></p>
+<p>Suppose <span class="math inline">\(\alpha=0.05\)</span>. For each p-value, state the statistical decision:</p>
+<ol style="list-style-type: decimal">
+<li><span class="math inline">\(p=0.10\)</span></li>
+<li><span class="math inline">\(p=0.031\)</span></li>
+<li><span class="math inline">\(p=0.004\)</span></li>
+</ol>
+<p>Then explain why a smaller p-value represents stronger evidence against the null hypothesis.</p>
+</div>
+<p> </p>
+<p> </p>
+<div class="question-box">
+<p><strong>Question 3: Diagnose the p-value Interpretation</strong></p>
+<p>Suppose a test gives <span class="math inline">\(p=0.03\)</span>. Decide whether each statement is correct or incorrect, and explain why.</p>
+<ol style="list-style-type: decimal">
+<li>There is a 3% probability that <span class="math inline">\(H_0\)</span> is true.</li>
+<li>If <span class="math inline">\(H_0\)</span> were true, results at least as extreme as ours would occur about 3% of the time.</li>
+<li>There is a 97% probability that <span class="math inline">\(H_A\)</span> is true.</li>
+<li>The observed result would be relatively unusual if <span class="math inline">\(H_0\)</span> were true.</li>
+<li>The result must be practically important because it is statistically significant.</li>
+</ol>
+</div>
+<p> </p>
+<p> </p>
+<div class="question-box">
+<p><strong>R Activity: Change the observed sample mean</strong></p>
+<p>The following code calculates the p-value for an observed sample mean of 54.</p>
+<div class="sourceCode" id="cb150"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb150-1"><a href="intro-to-hypothesis-testing.html#cb150-1" tabindex="-1"></a>observed_mean <span class="ot">&lt;-</span> <span class="dv">54</span></span>
+<span id="cb150-2"><a href="intro-to-hypothesis-testing.html#cb150-2" tabindex="-1"></a></span>
+<span id="cb150-3"><a href="intro-to-hypothesis-testing.html#cb150-3" tabindex="-1"></a><span class="fu">pnorm</span>(observed_mean, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">2</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<p>Run the code as written. Then change <code>observed_mean</code> to:</p>
+<ul>
+<li>51</li>
+<li>52</li>
+<li>56</li>
+<li>58</li>
+</ul>
+<p>For each value, record the p-value.</p>
+<p>Then answer:</p>
+<ol style="list-style-type: decimal">
+<li>As the observed sample mean moves farther above 50, what happens to the p-value?</li>
+<li>Why does that make sense using the null distribution?</li>
+<li>Which observed results would lead us to reject <span class="math inline">\(H_0\)</span> at <span class="math inline">\(\alpha = 0.05\)</span>?</li>
+</ol>
+</div>
+<p> </p>
+<p> </p>
+</div>
+</div>
+<div id="from-z-scores-to-z-test" class="section level2 hasAnchor" number="11.3">
+<h2><span class="header-section-number">11.3</span> From z-scores to z-test<a href="intro-to-hypothesis-testing.html#from-z-scores-to-z-test" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>You have seen <strong>z-scores</strong> before. A z-score standardizes an individual value by measuring how many standard deviations it is above or below the mean. Recall that a <strong>z-score</strong> tells us where a value falls relative to the center and spread of a distribution.</p>
+<p><span class="math display">\[
+\boxed{z=\frac{x-\mu}{\sigma}}
+\]</span></p>
+<p>For example, if an individual observation is 70 in a population with mean 50 and standard deviation 10, then</p>
+<p><span class="math display">\[
+z=\frac{70-50}{10}=2.
+\]</span></p>
+<p>So that observation is <strong>2 standard deviations above the population mean</strong>.</p>
+<p> </p>
+<p>In hypothesis testing, we use the same standardization idea, but there is an important difference.</p>
+<p>We are no longer asking where an <strong>individual observation</strong> falls. We are asking where an <strong>observed sample statistic</strong> falls in its <strong>null distribution</strong>.</p>
+<p>For our manufacturer example, under the null hypothesis,</p>
+<p><span class="math display">\[
+H_0:\mu=50,
+\]</span></p>
+<p>and the sampling distribution of the sample mean is</p>
+<p><span class="math display">\[
+\bar X\sim N(50,2).
+\]</span></p>
+<p>The observed sample mean was</p>
+<p><span class="math display">\[
+\bar x=54.
+\]</span></p>
+<p>So we can standardize the observed sample mean relative to its null distribution:</p>
+<p><span class="math display">\[
+z=\frac{54-50}{2}=2.
+\]</span></p>
+<p>What does this mean?</p>
+<blockquote>
+<p>The observed sample mean is <strong>2 standard errors above the mean under the null hypothesis</strong>.</p>
+</blockquote>
+<p>Notice that we say <strong>standard errors</strong>, not standard deviations of individual observations.</p>
+<p>Why? The standard deviation of the sampling distribution of <span class="math inline">\(\bar X\)</span> is the <strong>standard error</strong>:</p>
+<p><span class="math display">\[
+SE=\frac{\sigma}{\sqrt n}.
+\]</span></p>
+<p>Therefore, for a one-sample mean,</p>
+<p><span class="math display">\[
+z = \frac{\bar x-\mu_0}{\text{SE}} = \frac{\bar x-\mu_0}{\sigma/\sqrt n}.
+\]</span></p>
+<p>For our example,</p>
+<p><span class="math display">\[
+z=\frac{54-50}{10/\sqrt{25}}
+=\frac{4}{2}
+=2.
+\]</span></p>
+<div class="key-box">
+<p><strong>z-score versus z-test</strong></p>
+<p>A <strong>z-score</strong> standardizes a value relative to a distribution.</p>
+<p>A <strong>z-test</strong> uses the same standardization idea to measure how far an observed sample statistic is from what the null hypothesis predicts.</p>
+<p>For a one-sample mean when the population standard deviation <span class="math inline">\(\sigma\)</span> is known:</p>
+<p><span class="math display">\[
+\boxed{z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}} \sim N(0,1): \text{Standard Normal Distribution}
+\]</span></p>
+<p>Because we know <span class="math inline">\(\sigma\)</span> and compare this standardized statistic to the standard normal distribution, this procedure is called a <strong>one-sample z-test for a population mean</strong>.</p>
+<p><span class="math inline">\(z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}\)</span> is an example of <strong>a test statistic</strong>. A test statistic is a number derived from sample data to measure how far the results are from what one would expect under the null hypothesis.</p>
+</div>
+<div id="two-equivalent-ways-to-calculate-the-same-p-value" class="section level3 unnumbered hasAnchor">
+<h3>Two equivalent ways to calculate the same p-value<a href="intro-to-hypothesis-testing.html#two-equivalent-ways-to-calculate-the-same-p-value" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Earlier, we calculated the p-value directly from the null distribution of <span class="math inline">\(\bar X\)</span>:</p>
+<div class="sourceCode" id="cb151"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb151-1"><a href="intro-to-hypothesis-testing.html#cb151-1" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">54</span>, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">2</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<pre><code>## [1] 0.02275013</code></pre>
+<p>Alternatively, we can first convert the observed sample mean to a z statistic:</p>
+<div class="sourceCode" id="cb153"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb153-1"><a href="intro-to-hypothesis-testing.html#cb153-1" tabindex="-1"></a>z <span class="ot">&lt;-</span> (<span class="dv">54</span> <span class="sc">-</span> <span class="dv">50</span>) <span class="sc">/</span> (<span class="dv">10</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">25</span>))</span>
+<span id="cb153-2"><a href="intro-to-hypothesis-testing.html#cb153-2" tabindex="-1"></a>z</span></code></pre></div>
+<pre><code>## [1] 2</code></pre>
+<div class="sourceCode" id="cb155"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb155-1"><a href="intro-to-hypothesis-testing.html#cb155-1" tabindex="-1"></a><span class="fu">pnorm</span>(z, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<pre><code>## [1] 0.02275013</code></pre>
+<p>Both approaches give the same p-value, about</p>
+<p><span class="math display">\[
+0.023.
+\]</span></p>
+<div class="key-box">
+<p>These are <strong>not two different hypothesis tests</strong>.</p>
+<p>They are two equivalent ways to perform the same test:</p>
+<p><span class="math display">\[
+\boxed{\text{Use the null distribution of }\bar X}
+\]</span></p>
+<p>or</p>
+<p><span class="math display">\[
+\boxed{\text{standardize to }Z\text{ and use }N(0,1)}.
+\]</span></p>
+<p>Standardizing is useful because it puts the observed result onto a common scale.</p>
+</div>
+<div class="question-box">
+<p><strong>Question 4</strong></p>
+<p>For our manufacturer example, <span class="math inline">\(z=2\)</span>.</p>
+<ol style="list-style-type: decimal">
+<li>What does <span class="math inline">\(z=2\)</span> mean in the context of this hypothesis test?</li>
+<li>Why would it be inaccurate to say that the sample mean is “2 standard deviations above 50”?</li>
+<li>If the observed sample mean moved farther above 50 while <span class="math inline">\(n\)</span> and <span class="math inline">\(\sigma\)</span> stayed the same, what would happen to <span class="math inline">\(z\)</span>? What would happen to the p-value?</li>
+</ol>
+</div>
+<p> </p>
+<p> </p>
+</div>
+</div>
+<div id="reverse-the-question" class="section level2 hasAnchor" number="11.4">
+<h2><span class="header-section-number">11.4</span> Reverse the Question<a href="intro-to-hypothesis-testing.html#reverse-the-question" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The p-value starts with the <strong>observed result</strong> and asks:</p>
+<blockquote>
+<p>How much probability lies beyond a result this extreme under <span class="math inline">\(H_0\)</span>?</p>
+</blockquote>
+<p>Now let’s reverse the question.</p>
+<p>Suppose that <strong>before seeing the data</strong>, we choose</p>
+<p><span class="math display">\[
+\alpha=0.05.
+\]</span></p>
+<p>Instead of starting with an observed result, ask:</p>
+<blockquote>
+<p><strong>Where does the most extreme 5% of the null distribution begin?</strong></p>
+</blockquote>
+<p>For our test,</p>
+<p><span class="math display">\[
+H_0:\mu=50
+\qquad \text{versus} \qquad
+H_A:\mu&gt;50,
+\]</span></p>
+<p>large sample means provide evidence against <span class="math inline">\(H_0\)</span>.</p>
+<p>Under <span class="math inline">\(H_0\)</span>,</p>
+<p><span class="math display">\[
+\bar X\sim N(50,2).
+\]</span></p>
+<p>We want the sample mean that leaves 5% of the null distribution above it.</p>
+<p>This takes us back to <code>qnorm()</code>:</p>
+<div class="sourceCode" id="cb157"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb157-1"><a href="intro-to-hypothesis-testing.html#cb157-1" tabindex="-1"></a>cutoff <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.95</span>, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">2</span>)</span>
+<span id="cb157-2"><a href="intro-to-hypothesis-testing.html#cb157-2" tabindex="-1"></a>cutoff</span></code></pre></div>
+<pre><code>## [1] 53.28971</code></pre>
+<p>The result is approximately</p>
+<p><span class="math display">\[
+53.29.
+\]</span></p>
+<p>So if we choose <span class="math inline">\(\alpha=0.05\)</span> <strong>before seeing the data</strong>, we have predetermined that sample means above about 53.29 would be sufficiently unusual under <span class="math inline">\(H_0\)</span>.</p>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/unnamed-chunk-84-1.png" alt="" width="672" /></p>
+<p>Our observed sample mean of 54 falls in that predetermined 5% region.</p>
+<p>This is the same conclusion we reached using the p-value: <span class="math inline">\(p\approx 0.023&lt;0.05\)</span>.</p>
+<div class="key-box">
+<p>These are two ways to think about the same idea:</p>
+<p><span class="math display">\[
+\boxed{\texttt{pnorm}: \text{ observed value } \longrightarrow \text{ tail probability}}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{\texttt{qnorm}: \text{ chosen tail probability } \longrightarrow \text{ cutoff}}
+\]</span></p>
+<p><strong>After seeing the data:</strong> How unusual was our observed result?</p>
+<p><strong>Before seeing the data:</strong> How unusual are we going to require a result to be?</p>
+</div>
+<div class="question-box">
+<p><strong>Question 5</strong></p>
+<p>Suppose we changed the significance level from <span class="math inline">\(\alpha=0.05\)</span> to <span class="math inline">\(\alpha=0.01\)</span>.</p>
+<p>Without calculating anything yet:</p>
+<ol style="list-style-type: decimal">
+<li>Would the cutoff move closer to 50 or farther away from 50?</li>
+<li>Would it become easier or harder to reject <span class="math inline">\(H_0\)</span>? Why?</li>
+</ol>
+<p>Then use <code>qnorm()</code> to find the new cutoff.</p>
+</div>
+<p> </p>
+<p> </p>
+</div>
+<div id="two-sided-tests" class="section level2 hasAnchor" number="11.5">
+<h2><span class="header-section-number">11.5</span> Two-sided Tests<a href="intro-to-hypothesis-testing.html#two-sided-tests" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>So far our alternative hypothesis has been <strong>one-sided</strong>:</p>
+<p><span class="math display">\[
+H_0:\mu=50
+\qquad \text{versus} \qquad
+H_A:\mu&gt;50.
+\]</span></p>
+<p>Our observed sample mean was <span class="math inline">\(\bar x=54\)</span>, which gave</p>
+<p><span class="math display">\[
+z=\frac{54-50}{10/\sqrt{25}}=2.
+\]</span></p>
+<p>Because the alternative hypothesis says <span class="math inline">\(\mu&gt;50\)</span>, only unusually <strong>large</strong> sample means count as evidence in the direction of <span class="math inline">\(H_A\)</span>.</p>
+<p>Therefore, the one-sided p-value is</p>
+<p><span class="math display">\[
+P(Z\ge 2)\approx0.0228.
+\]</span></p>
+<div class="sourceCode" id="cb159"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb159-1"><a href="intro-to-hypothesis-testing.html#cb159-1" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb159-2"><a href="intro-to-hypothesis-testing.html#cb159-2" tabindex="-1"></a><span class="fu">pnorm</span>(z, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<pre><code>## [1] 0.02275013</code></pre>
+<div class="key-box">
+<p>The <strong>alternative hypothesis tells us which results count as extreme</strong>.</p>
+<p>For</p>
+<p><span class="math display">\[
+H_A:\mu&gt;50,
+\]</span></p>
+<p>we look in the <strong>right tail</strong>.</p>
+<p>For</p>
+<p><span class="math display">\[
+H_A:\mu&lt;50,
+\]</span></p>
+<p>we look in the <strong>left tail</strong>.</p>
+</div>
+<p> </p>
+<div id="what-changes-in-a-two-sided-test" class="section level3 unnumbered hasAnchor">
+<h3>What changes in a two-sided test?<a href="intro-to-hypothesis-testing.html#what-changes-in-a-two-sided-test" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Now suppose the scientific question changes.</p>
+<p>Instead of asking whether the population mean is <strong>greater than</strong> 50, suppose we ask whether it is simply <strong>different from</strong> 50:</p>
+<p><span class="math display">\[
+H_0:\mu=50
+\qquad \text{versus} \qquad
+H_A:\mu\neq50.
+\]</span></p>
+<p>The data have not changed. We still observed</p>
+<p><span class="math display">\[
+\bar x=54,
+\]</span></p>
+<p>so the z statistic is still</p>
+<p><span class="math display">\[
+z=2.
+\]</span></p>
+<div class="question-box">
+<p><strong>Before calculating:</strong></p>
+<p>If a sample mean of 54 counts as evidence against <span class="math inline">\(H_0:\mu=50\)</span>, what sample mean would be equally far from 50 in the <strong>opposite direction</strong>?</p>
+</div>
+<p>A sample mean of 46 is equally far from 50:</p>
+<p><span class="math display">\[
+54-50=4
+\qquad\text{and}\qquad
+50-46=4.
+\]</span></p>
+<p>On the standardized scale, these correspond to</p>
+<p><span class="math display">\[
+z=2
+\qquad\text{and}\qquad
+z=-2.
+\]</span></p>
+<p>For a two-sided test, results at least as extreme as ours can therefore occur in <strong>either direction</strong>:</p>
+<p><span class="math display">\[
+Z\ge2
+\qquad\text{or}\qquad
+Z\le-2.
+\]</span></p>
+<p>So the two-sided p-value is</p>
+<p><span class="math display">\[
+P(Z\ge2)+P(Z\le-2).
+\]</span></p>
+<p>Because the standard normal distribution is symmetric,</p>
+<p><span class="math display">\[
+P(Z\ge2)=P(Z\le-2),
+\]</span></p>
+<p>so</p>
+<p><span class="math display">\[
+\text{p-value} =2 * P(Z\ge2).
+\]</span></p>
+<div class="sourceCode" id="cb161"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb161-1"><a href="intro-to-hypothesis-testing.html#cb161-1" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb161-2"><a href="intro-to-hypothesis-testing.html#cb161-2" tabindex="-1"></a></span>
+<span id="cb161-3"><a href="intro-to-hypothesis-testing.html#cb161-3" tabindex="-1"></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="fu">abs</span>(z), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<pre><code>## [1] 0.04550026</code></pre>
+<p>The two-sided p-value is approximately</p>
+<p><span class="math display">\[
+0.0456.
+\]</span></p>
+<div class="key-box">
+<p><strong>Why do we multiply by 2?</strong></p>
+<p>We do <strong>not</strong> multiply by 2 simply because “two-sided tests always multiply by 2.”</p>
+<p>We multiply by 2 here because outcomes at least as far from the null value in <strong>either direction</strong> count as evidence against <span class="math inline">\(H_0\)</span>, and the normal distribution is symmetric.</p>
+<p>For our observed <span class="math inline">\(z=2\)</span>:</p>
+<p><span class="math display">\[
+\text{right-tail area} + \text{left-tail area}
+\]</span></p>
+<p><span class="math display">\[
+=0.0228+0.0228
+=0.0456.
+\]</span></p>
+</div>
+<p> </p>
+</div>
+<div id="same-data-different-alternative-hypotheses" class="section level3 unnumbered hasAnchor">
+<h3>Same data, different alternative hypotheses<a href="intro-to-hypothesis-testing.html#same-data-different-alternative-hypotheses" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The observed data determine the test statistic. The <strong>alternative hypothesis</strong> determines which tail or tails are used to calculate the p-value.</p>
+<p>For the same observed value <span class="math inline">\(z=2\)</span>:</p>
+<table>
+<colgroup>
+<col width="30%" />
+<col width="30%" />
+<col width="40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Alternative hypothesis</th>
+<th>Results counted as at least as extreme</th>
+<th align="right">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(H_A:\mu&gt;50\)</span></td>
+<td><span class="math inline">\(Z\ge2\)</span></td>
+<td align="right"><span class="math inline">\(0.0228\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(H_A:\mu&lt;50\)</span></td>
+<td><span class="math inline">\(Z\le2\)</span></td>
+<td align="right"><span class="math inline">\(0.9772\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(H_A:\mu\neq50\)</span></td>
+<td><span class="math inline">\(Z\ge2\)</span> or <span class="math inline">\(Z\le-2\)</span></td>
+<td align="right"><span class="math inline">\(0.0456\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="question-box">
+<p><strong>Question 6</strong></p>
+<p>Suppose the observed z statistic is <span class="math inline">\(z=-2.5\)</span>.</p>
+<p>Without using R first, identify which tail or tails you would use for each alternative:</p>
+<ol style="list-style-type: decimal">
+<li><span class="math inline">\(H_A:\mu&lt;\mu_0\)</span></li>
+<li><span class="math inline">\(H_A:\mu&gt;\mu_0\)</span></li>
+<li><span class="math inline">\(H_A:\mu\neq\mu_0\)</span></li>
+</ol>
+<p>Then use <code>pnorm()</code> to calculate each p-value.</p>
+</div>
+<p> </p>
+</div>
+<div id="two-sided-tests-and-alpha" class="section level3 unnumbered hasAnchor">
+<h3>Two-sided tests and <span class="math inline">\(\alpha\)</span><a href="intro-to-hypothesis-testing.html#two-sided-tests-and-alpha" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The same logic applies when we think about the significance level.</p>
+<p>For a one-sided right-tailed test with</p>
+<p><span class="math display">\[
+\alpha=0.05,
+\]</span></p>
+<p>the entire 5% rejection region is placed in the right tail.</p>
+<p>For a two-sided test with</p>
+<p><span class="math display">\[
+\alpha=0.05,
+\]</span></p>
+<p>we allow extreme results in either direction, so 2.5% is placed in each tail.</p>
+<div class="sourceCode" id="cb163"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb163-1"><a href="intro-to-hypothesis-testing.html#cb163-1" tabindex="-1"></a><span class="fu">qnorm</span>(<span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>), <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<pre><code>## [1] 46.08007 53.91993</code></pre>
+<p>Equivalently, on the standardized z scale:</p>
+<div class="sourceCode" id="cb165"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb165-1"><a href="intro-to-hypothesis-testing.html#cb165-1" tabindex="-1"></a><span class="fu">qnorm</span>(<span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span></code></pre></div>
+<pre><code>## [1] -1.959964  1.959964</code></pre>
+<p>which gives approximately</p>
+<p><span class="math display">\[
+-1.96 \qquad\text{and}\qquad 1.96.
+\]</span></p>
+<p>So for this two-sided z-test at <span class="math inline">\(\alpha=0.05\)</span>, a test statistic beyond approximately <span class="math inline">\(-1.96\)</span> or <span class="math inline">\(1.96\)</span> falls in the rejection region.</p>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/two-sided-rejection-region-1.png" alt="" width="768" /></p>
+<p> </p>
+<p> </p>
+</div>
+</div>
+<div id="looking-ahead" class="section level2 hasAnchor" number="11.6">
+<h2><span class="header-section-number">11.6</span> Looking Ahead<a href="intro-to-hypothesis-testing.html#looking-ahead" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>There is one important limitation in today’s example: we treated the population standard deviation <span class="math inline">\(\sigma\)</span> as known. In most real studies, <span class="math inline">\(\sigma\)</span> is unknown and must be estimated from the data. Next time we will see how that leads us from the <strong>one-sample z-test</strong> to the <strong>one-sample t-test</strong>.</p>
+<p>What’s gonna happen next class:</p>
+<ul>
+<li><p>Talk about two common misconceptions about hypothesis tests below</p></li>
+<li><p>Get started on one-sample t-tests</p></li>
+</ul>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+</div>
+<div id="misconception-1-statistical-significance-vs-effect-size" class="section level2 hasAnchor" number="11.7">
+<h2><span class="header-section-number">11.7</span> Misconception 1: Statistical significance vs effect size<a href="intro-to-hypothesis-testing.html#misconception-1-statistical-significance-vs-effect-size" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Does the same observed difference provide the same strength of evidence when the sample size changes?</p>
+<p>Suppose we test</p>
+<p><span class="math display">\[
+H_0:\mu=50 \qquad \text{versus} \qquad H_A:\mu&gt;50
+\]</span></p>
+<p>and observe <span class="math inline">\(\bar x=54\)</span>. Assume for now that <span class="math inline">\(\sigma=10\)</span>.</p>
+<p>Run:</p>
+<div class="sourceCode" id="cb167"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb167-1"><a href="intro-to-hypothesis-testing.html#cb167-1" tabindex="-1"></a>mu0 <span class="ot">&lt;-</span> <span class="dv">50</span></span>
+<span id="cb167-2"><a href="intro-to-hypothesis-testing.html#cb167-2" tabindex="-1"></a>xbar <span class="ot">&lt;-</span> <span class="dv">54</span></span>
+<span id="cb167-3"><a href="intro-to-hypothesis-testing.html#cb167-3" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb167-4"><a href="intro-to-hypothesis-testing.html#cb167-4" tabindex="-1"></a></span>
+<span id="cb167-5"><a href="intro-to-hypothesis-testing.html#cb167-5" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="dv">25</span>, <span class="dv">100</span>)</span>
+<span id="cb167-6"><a href="intro-to-hypothesis-testing.html#cb167-6" tabindex="-1"></a>SE <span class="ot">&lt;-</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb167-7"><a href="intro-to-hypothesis-testing.html#cb167-7" tabindex="-1"></a>z <span class="ot">&lt;-</span> (xbar <span class="sc">-</span> mu0) <span class="sc">/</span> SE</span>
+<span id="cb167-8"><a href="intro-to-hypothesis-testing.html#cb167-8" tabindex="-1"></a>p_value <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(z, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb167-9"><a href="intro-to-hypothesis-testing.html#cb167-9" tabindex="-1"></a></span>
+<span id="cb167-10"><a href="intro-to-hypothesis-testing.html#cb167-10" tabindex="-1"></a><span class="fu">data.frame</span>(n, SE, z, p_value)</span></code></pre></div>
+<p>Before looking at the output, predict what will happen as <span class="math inline">\(n\)</span> increases.</p>
+<p>Then answer:</p>
+<ol style="list-style-type: decimal">
+<li>The observed difference <span class="math inline">\(54-50=4\)</span> never changes. Why does the p-value change?</li>
+<li>Which sample size produces the strongest evidence against <span class="math inline">\(H_0\)</span>?</li>
+<li>What role is standard error playing?</li>
+<li>Does a smaller p-value necessarily mean the <strong>effect itself</strong> is larger?</li>
+</ol>
+<p> </p>
+<div class="key-box">
+<p><strong>The same observed difference can provide very different strength of evidence depending on the sample size.</strong></p>
+<p>A difference between <span class="math inline">\(\bar x\)</span> and the null value is not automatically strong evidence against <span class="math inline">\(H_0\)</span>. What matters is the size of that difference <strong>relative to the sampling variability</strong>.</p>
+<p>As sample size increases, the standard error decreases. The same observed difference can therefore become more unusual under <span class="math inline">\(H_0\)</span>, producing a smaller p-value.</p>
+</div>
+<p>This activity is useful for separating <strong>statistical significance</strong> from <strong>effect size</strong>. With a very large sample, even a modest difference can be estimated very precisely and therefore produce a small p-value.</p>
+<p> </p>
+<p> </p>
+</div>
+<div id="misconception-2-statistical-significance-vs-practical-significance" class="section level2 hasAnchor" number="11.8">
+<h2><span class="header-section-number">11.8</span> Misconception 2: Statistical significance vs Practical significance<a href="intro-to-hypothesis-testing.html#misconception-2-statistical-significance-vs-practical-significance" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>So far, we have used the p-value to ask whether the data provide convincing evidence against a null hypothesis.</p>
+<p>But there is another question we should ask:</p>
+<blockquote>
+<p>Even if a difference is statistically significant, is the difference large enough to actually matter?</p>
+</blockquote>
+<p>To see why these are different questions, consider an artificial example.</p>
+<p>Suppose a very large study evaluates a new method of teaching statistics. Historically, students score an average of 75 points on a 100-point exam. The researchers want to know whether students using the new method have a different average score.</p>
+<p>We will test</p>
+<p><span class="math display">\[
+H_0:\mu=75
+\qquad \text{versus} \qquad
+H_A:\mu\neq75.
+\]</span></p>
+<div id="an-artificial-dataset" class="section level3 unnumbered hasAnchor">
+<h3>An Artificial Dataset<a href="intro-to-hypothesis-testing.html#an-artificial-dataset" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The following code creates an artificial dataset containing exam scores for 6,000 students. The scores are constructed to have a sample mean of 75.4 and a standard deviation of 10.</p>
+<div class="sourceCode" id="cb168"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb168-1"><a href="intro-to-hypothesis-testing.html#cb168-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">209</span>)</span>
+<span id="cb168-2"><a href="intro-to-hypothesis-testing.html#cb168-2" tabindex="-1"></a></span>
+<span id="cb168-3"><a href="intro-to-hypothesis-testing.html#cb168-3" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">6000</span></span>
+<span id="cb168-4"><a href="intro-to-hypothesis-testing.html#cb168-4" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">runif</span>(n)</span>
+<span id="cb168-5"><a href="intro-to-hypothesis-testing.html#cb168-5" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fl">75.4</span> <span class="sc">+</span> <span class="dv">10</span> <span class="sc">*</span> (scores <span class="sc">-</span> <span class="fu">mean</span>(scores)) <span class="sc">/</span> <span class="fu">sd</span>(scores)</span>
+<span id="cb168-6"><a href="intro-to-hypothesis-testing.html#cb168-6" tabindex="-1"></a></span>
+<span id="cb168-7"><a href="intro-to-hypothesis-testing.html#cb168-7" tabindex="-1"></a>teaching_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">score =</span> scores)</span>
+<span id="cb168-8"><a href="intro-to-hypothesis-testing.html#cb168-8" tabindex="-1"></a></span>
+<span id="cb168-9"><a href="intro-to-hypothesis-testing.html#cb168-9" tabindex="-1"></a><span class="fu">mean</span>(teaching_data<span class="sc">$</span>score)</span></code></pre></div>
+<pre><code>## [1] 75.4</code></pre>
+<div class="sourceCode" id="cb170"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="intro-to-hypothesis-testing.html#cb170-1" tabindex="-1"></a><span class="fu">sd</span>(teaching_data<span class="sc">$</span>score)</span></code></pre></div>
+<pre><code>## [1] 10</code></pre>
+<p>The new method therefore has an observed difference of only</p>
+<p><span class="math display">\[
+75.4-75=0.4 \text{ points}.
+\]</span></p>
+<p>Let’s look at the data.</p>
+<div class="sourceCode" id="cb172"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb172-1"><a href="intro-to-hypothesis-testing.html#cb172-1" tabindex="-1"></a><span class="fu">ggplot</span>(teaching_data, <span class="fu">aes</span>(<span class="at">x =</span> score)) <span class="sc">+</span></span>
+<span id="cb172-2"><a href="intro-to-hypothesis-testing.html#cb172-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">2</span>, <span class="at">boundary =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb172-3"><a href="intro-to-hypothesis-testing.html#cb172-3" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">75</span>, <span class="at">linetype =</span> <span class="dv">2</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb172-4"><a href="intro-to-hypothesis-testing.html#cb172-4" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">mean</span>(teaching_data<span class="sc">$</span>score), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb172-5"><a href="intro-to-hypothesis-testing.html#cb172-5" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb172-6"><a href="intro-to-hypothesis-testing.html#cb172-6" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Artificial Exam Scores Under the New Teaching Method&quot;</span>,</span>
+<span id="cb172-7"><a href="intro-to-hypothesis-testing.html#cb172-7" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">&quot;Dashed line: 75 points; Solid line: observed mean&quot;</span>,</span>
+<span id="cb172-8"><a href="intro-to-hypothesis-testing.html#cb172-8" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Exam score&quot;</span>,</span>
+<span id="cb172-9"><a href="intro-to-hypothesis-testing.html#cb172-9" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Number of students&quot;</span></span>
+<span id="cb172-10"><a href="intro-to-hypothesis-testing.html#cb172-10" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb172-11"><a href="intro-to-hypothesis-testing.html#cb172-11" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div>
+<p><img src="STA-209_Bookdown_S27_files/figure-html/practical-significance-plot-1.png" alt="" width="672" /></p>
+<p>Visually, the difference between 75 and 75.4 is tiny.</p>
+<p>But because the sample size is so large, the standard error is also very small:</p>
+<div class="sourceCode" id="cb173"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb173-1"><a href="intro-to-hypothesis-testing.html#cb173-1" tabindex="-1"></a>mu0 <span class="ot">&lt;-</span> <span class="dv">75</span></span>
+<span id="cb173-2"><a href="intro-to-hypothesis-testing.html#cb173-2" tabindex="-1"></a>xbar <span class="ot">&lt;-</span> <span class="fu">mean</span>(teaching_data<span class="sc">$</span>score)</span>
+<span id="cb173-3"><a href="intro-to-hypothesis-testing.html#cb173-3" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb173-4"><a href="intro-to-hypothesis-testing.html#cb173-4" tabindex="-1"></a>SE <span class="ot">&lt;-</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb173-5"><a href="intro-to-hypothesis-testing.html#cb173-5" tabindex="-1"></a></span>
+<span id="cb173-6"><a href="intro-to-hypothesis-testing.html#cb173-6" tabindex="-1"></a>z <span class="ot">&lt;-</span> (xbar <span class="sc">-</span> mu0) <span class="sc">/</span> SE</span>
+<span id="cb173-7"><a href="intro-to-hypothesis-testing.html#cb173-7" tabindex="-1"></a>p_value <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="fu">abs</span>(z), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb173-8"><a href="intro-to-hypothesis-testing.html#cb173-8" tabindex="-1"></a></span>
+<span id="cb173-9"><a href="intro-to-hypothesis-testing.html#cb173-9" tabindex="-1"></a>SE</span></code></pre></div>
+<pre><code>## [1] 0.1290994</code></pre>
+<div class="sourceCode" id="cb175"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb175-1"><a href="intro-to-hypothesis-testing.html#cb175-1" tabindex="-1"></a>z</span></code></pre></div>
+<pre><code>## [1] 3.098387</code></pre>
+<div class="sourceCode" id="cb177"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb177-1"><a href="intro-to-hypothesis-testing.html#cb177-1" tabindex="-1"></a>p_value</span></code></pre></div>
+<pre><code>## [1] 0.001945774</code></pre>
+<p>The p-value is about 0.002. Therefore, at <span class="math inline">\(\alpha=0.05\)</span>, we would reject <span class="math inline">\(H_0\)</span>. The result is <strong>statistically significant</strong>.</p>
+<p>But the estimated difference is only <strong>0.4 points on a 100-point exam</strong>.</p>
+<p>Is that difference large enough to actually matter? Maybe not.</p>
+<div class="key-box">
+<p><strong>Statistical significance</strong> asks:</p>
+<blockquote>
+<p>Is there convincing evidence that an effect or difference exists?</p>
+</blockquote>
+<p><strong>Practical significance</strong> asks:</p>
+<blockquote>
+<p>Is the effect or difference large enough to matter in the real world?</p>
+</blockquote>
+<p>These are different questions.</p>
+</div>
+<p>A small p-value does not necessarily mean that the observed effect is large or important.</p>
+<p>With a sufficiently large sample size, even a very small difference can produce a small p-value because the standard error becomes smaller:</p>
+<p><span class="math display">\[
+SE=\frac{\sigma}{\sqrt{n}}.
+\]</span></p>
+<p>As <span class="math inline">\(n\)</span> increases, the standard error decreases. This makes it easier to distinguish even very small differences from the null value.</p>
+<div class="question-box">
+<p><strong>Question 1</strong></p>
+<p>Consider these two studies:</p>
+<p><strong>Study A</strong></p>
+<ul>
+<li>Average difference: 8 points</li>
+<li><span class="math inline">\(p=0.08\)</span></li>
+</ul>
+<p><strong>Study B</strong></p>
+<ul>
+<li>Average difference: 0.4 points</li>
+<li><span class="math inline">\(p=0.002\)</span></li>
+</ul>
+<p>Discuss:</p>
+<ol style="list-style-type: decimal">
+<li>Which study provides stronger evidence against its null hypothesis?</li>
+<li>Which study has the larger observed effect?</li>
+<li>Which result might be more practically important?</li>
+<li>Why can’t we determine practical importance from the p-value alone?</li>
+</ol>
+</div>
+<p> </p>
+<p>Practical significance always depends on <strong>context</strong>.</p>
+<p>A difference of 0.4 units might be trivial in one setting but extremely important in another. We cannot decide whether an effect matters simply by looking at its p-value.</p>
+<div class="key-box">
+<p>A good statistical analysis should not stop at:</p>
+<blockquote>
+<p><strong>Is the result statistically significant?</strong></p>
+</blockquote>
+<p>We should also ask:</p>
+<blockquote>
+<p><strong>How large is the effect, and does that size matter in this context?</strong></p>
+</blockquote>
+<p>The p-value helps us evaluate the <strong>strength of evidence against <span class="math inline">\(H_0\)</span></strong>.</p>
+<p>The size of the observed effect, together with subject-matter context, helps us evaluate <strong>practical significance</strong>.</p>
+<p><span class="math display">\[
+\text{strength of evidence}
+\neq
+\text{size of effect}
+\neq
+\text{practical importance}
+\]</span></p>
 </div>
 
-
-
 </div>
-
-
-
+</div>
+</div>
             </section>
 
           </div>
         </div>
       </div>
 <a href="central-limit-theorem.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="lab-1.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="one-sample-t-test.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>

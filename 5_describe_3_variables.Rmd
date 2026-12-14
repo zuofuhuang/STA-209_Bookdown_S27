@@ -13,7 +13,7 @@ documentclass: book
 github-repo: zuofuhuang/STA-209_Bookdown_S27
 ---
 
-# Describe 3 variables
+# Describe 3+ variables
 
 ****
 
