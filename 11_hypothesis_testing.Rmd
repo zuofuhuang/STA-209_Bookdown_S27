@@ -508,6 +508,8 @@ For a one-sample mean when the population standard deviation $\sigma$ is known:
 
 Because we know $\sigma$ and compare this standardized statistic to the standard normal distribution, this procedure is called a **one-sample z-test for a population mean**.
 
+&nbsp;
+
 $z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}$ is an example of **a test statistic**. A test statistic is a number derived from sample data to measure how far the results are from what one would expect under the null hypothesis.
 
 </div>
